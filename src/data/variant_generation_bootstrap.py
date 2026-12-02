@@ -16,6 +16,7 @@ from src.data.variant_pipeline_orchestrator import VariantPipelineOrchestrator
 from src.data.variant_output_writer import VariantOutputWriter
 from src.data.variant_registry import VariantRegistry
 from src.data.variant_source_loader import VariantSourceLoader
+from src.data.unified_pipeline_config import UnifiedPipelineConfig
 
 from src.transformations import (
     CommentsTransformation,
@@ -27,16 +28,7 @@ from src.transformations.variant_generator import (
     VariantValidationOutcome,
 )
 from src.transformations.validation.validator import VariantValidator
-
-
-TARGET_VARIANTS = 2
-MAX_ATTEMPTS_PER_VARIANT = 5
-
-TRANSFORMATION_WEIGHTS = {
-    "whitespace": 1 / 3,
-    "formatting": 1 / 3,
-    "comments": 1 / 3,
-}
+from src.transformations.validation.v3_syntax import SyntaxValidator
 
 
 def build_default_loader(
@@ -44,25 +36,31 @@ def build_default_loader(
     metadata_path: Path,
     splits_path: Path,
     source_root: Path,
+    language: str | None = None,
 ) -> VariantSourceLoader:
     return VariantSourceLoader(
         metadata_path=metadata_path,
         splits_path=splits_path,
         source_root=source_root,
+        language=language,
     )
 
 
 def build_default_runner(
     *,
-    master_seed: int,
-    variants_root: Path,
-    registry_path: Path,
-    report_path: Path,
+    pipeline_config: UnifiedPipelineConfig,
 ) -> VariantGenerationRunner:
+    available_transformations = {
+        transformation.name: transformation
+        for transformation in (
+            WhitespaceTransformation(),
+            FormattingTransformation(),
+            CommentsTransformation(),
+        )
+    }
     transformations = [
-        WhitespaceTransformation(),
-        FormattingTransformation(),
-        CommentsTransformation(),
+        available_transformations[name]
+        for name in pipeline_config.enabled_transformations
     ]
 
     transformation_by_name = {
@@ -70,7 +68,15 @@ def build_default_runner(
         for transformation in transformations
     }
 
-    validator = VariantValidator()
+    compiler_profile = pipeline_config.compiler_profile
+    validator = VariantValidator(
+        v3=SyntaxValidator(
+            compiler=compiler_profile["name"],
+            standard=compiler_profile["standard"],
+            timeout_seconds=compiler_profile["timeout_seconds"],
+            language=pipeline_config.language,
+        )
+    )
 
     def validation_adapter(
         original: str,
@@ -106,18 +112,26 @@ def build_default_runner(
 
     generator = VariantGenerator(
         transformations=transformations,
-        probabilities=TRANSFORMATION_WEIGHTS,
+        probabilities=pipeline_config.transformation_probabilities,
         validator=validation_adapter,
-        target_variants=TARGET_VARIANTS,
-        max_attempts_per_variant=MAX_ATTEMPTS_PER_VARIANT,
+        target_variants=(
+            pipeline_config.variant_quota.target_per_original
+        ),
+        max_attempts_per_variant=(
+            pipeline_config.variant_quota.max_attempts_per_variant
+        ),
     )
 
-    writer = VariantOutputWriter(variants_root=variants_root)
-    registry = VariantRegistry(registry_path=registry_path)
+    writer = VariantOutputWriter(
+        variants_root=pipeline_config.variants_root
+    )
+    registry = VariantRegistry(
+        registry_path=pipeline_config.registry_path
+    )
 
     generation_report = VariantGenerationReport(
-        dataset=variants_root.parent.name,
-        quota_target=TARGET_VARIANTS,
+        dataset=pipeline_config.dataset_name,
+        quota_target=pipeline_config.variant_quota.target_per_original,
     )
 
     orchestrator = VariantPipelineOrchestrator(
@@ -130,21 +144,25 @@ def build_default_runner(
 
     return VariantGenerationRunner(
         orchestrator=orchestrator,
-        master_seed=master_seed,
+        master_seed=pipeline_config.random_seed,
     )
 
 
 def build_baseline_aware_runner(
     *,
-    master_seed: int,
-    variants_root: Path,
-    registry_path: Path,
-    report_path: Path,
+    pipeline_config: UnifiedPipelineConfig,
 ) -> VariantGenerationRunner:
+    available_transformations = {
+        transformation.name: transformation
+        for transformation in (
+            WhitespaceTransformation(),
+            FormattingTransformation(),
+            CommentsTransformation(),
+        )
+    }
     transformations = [
-        WhitespaceTransformation(),
-        FormattingTransformation(),
-        CommentsTransformation(),
+        available_transformations[name]
+        for name in pipeline_config.enabled_transformations
     ]
 
     transformation_by_name = {
@@ -152,10 +170,13 @@ def build_baseline_aware_runner(
         for transformation in transformations
     }
 
+    compiler_profile = pipeline_config.compiler_profile
     validator = BaselineAwareVariantValidator(
         v3=BaselineAwareSyntaxValidator(
-            compiler="g++",
-            standard="c++17",
+            compiler=compiler_profile["name"],
+            standard=compiler_profile["standard"],
+            timeout_seconds=compiler_profile["timeout_seconds"],
+            language=pipeline_config.language,
         )
     )
 
@@ -218,18 +239,26 @@ def build_baseline_aware_runner(
 
     generator = VariantGenerator(
         transformations=transformations,
-        probabilities=TRANSFORMATION_WEIGHTS,
+        probabilities=pipeline_config.transformation_probabilities,
         validator=validation_adapter,
-        target_variants=TARGET_VARIANTS,
-        max_attempts_per_variant=MAX_ATTEMPTS_PER_VARIANT,
+        target_variants=(
+            pipeline_config.variant_quota.target_per_original
+        ),
+        max_attempts_per_variant=(
+            pipeline_config.variant_quota.max_attempts_per_variant
+        ),
     )
 
-    writer = VariantOutputWriter(variants_root=variants_root)
-    registry = VariantRegistry(registry_path=registry_path)
+    writer = VariantOutputWriter(
+        variants_root=pipeline_config.variants_root
+    )
+    registry = VariantRegistry(
+        registry_path=pipeline_config.registry_path
+    )
 
     generation_report = VariantGenerationReport(
-        dataset=variants_root.parent.name,
-        quota_target=TARGET_VARIANTS,
+        dataset=pipeline_config.dataset_name,
+        quota_target=pipeline_config.variant_quota.target_per_original,
     )
 
     orchestrator = VariantPipelineOrchestrator(
@@ -242,7 +271,7 @@ def build_baseline_aware_runner(
 
     return VariantGenerationRunner(
         orchestrator=orchestrator,
-        master_seed=master_seed,
+        master_seed=pipeline_config.random_seed,
     )
 
 

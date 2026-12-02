@@ -1,11 +1,20 @@
+import hashlib
+import re
+
 import pytest
 from src.data.final_dataset_validation_models import (
     FinalDatasetValidationStatus,
 )
 from src.data.pair_models import PairRecord, PairSplit, PairType
-from src.data.final_dataset_validator import FinalDatasetValidator
+from src.data.final_dataset_validator import (
+    FinalDatasetValidator as _FinalDatasetValidator,
+)
 from src.data.final_dataset_validation_config import (
     FinalDatasetValidationConfig,
+)
+from src.data.final_dataset_contract import (
+    FINAL_DATASET_CONTRACT_VERSION,
+    dataset_payload_fingerprint,
 )
 
 def make_pair(
@@ -18,6 +27,7 @@ def make_pair(
     source_b_id: str = "source_shared",
     problem_a_id: str = "problem_001",
     problem_b_id: str = "problem_001",
+    language: str | None = "CPP",
 ) -> PairRecord:
     if pair_type == PairType.NEGATIVE:
         source_a_id = "source_a"
@@ -32,12 +42,74 @@ def make_pair(
         label=1 if pair_type == PairType.POSITIVE else 0,
         pair_type=pair_type,
         split=split,
+        language=language,
         source_a_id=source_a_id,
         source_b_id=source_b_id,
         problem_a_id=problem_a_id,
         problem_b_id=problem_b_id,
         generation_method="original",
     )
+
+
+def canonical_metadata_for_pairs(pairs):
+    rows_by_sample_id = {}
+    for pair in pairs:
+        for endpoint in ("a", "b"):
+            sample_id = getattr(pair, f"sample_{endpoint}_id")
+            problem_id = getattr(pair, f"problem_{endpoint}_id")
+            source_id = getattr(pair, f"source_{endpoint}_id")
+            original_sample_id = (
+                pair.sample_a_id
+                if (
+                    pair.pair_type == PairType.POSITIVE
+                    and endpoint == "b"
+                )
+                else None
+            )
+            rows_by_sample_id.setdefault(
+                sample_id,
+                {
+                    "sample_id": sample_id,
+                    "problem_id": problem_id,
+                    "source_id": source_id,
+                    "original_sample_id": original_sample_id,
+                    "language": pair.language or "CPP",
+                    "split": pair.split.value,
+                    "source_path": (
+                        "sources/"
+                        f"{hashlib.sha256(problem_id.encode()).hexdigest()}/"
+                        f"{hashlib.sha256(sample_id.encode()).hexdigest()}.cpp"
+                    ),
+                    "status": "success",
+                    "sha256": hashlib.sha256(
+                        sample_id.encode("utf-8")
+                    ).hexdigest(),
+                    "schema_version": "1.0.0",
+                },
+            )
+    return tuple(rows_by_sample_id.values())
+
+
+class FinalDatasetValidator(_FinalDatasetValidator):
+    def validate(
+        self,
+        pairs,
+        selection_result=None,
+        *,
+        canonical_metadata=None,
+        config_fingerprint=None,
+    ):
+        pair_list = tuple(pairs)
+        if canonical_metadata is None and all(
+            isinstance(pair, PairRecord) for pair in pair_list
+        ):
+            canonical_metadata = canonical_metadata_for_pairs(pair_list)
+        return super().validate(
+            pair_list,
+            selection_result,
+            canonical_metadata=canonical_metadata,
+            config_fingerprint=config_fingerprint,
+        )
 
 
 def test_final_dataset_rejects_duplicate_pair_ids():
@@ -80,6 +152,158 @@ def test_validator_accepts_valid_pair_iterable():
 
     assert result.status.value == "PASS"
     assert result.total_pairs == 2
+    assert result.dataset_fingerprint == dataset_payload_fingerprint(pairs)
+    assert result.contract_version == FINAL_DATASET_CONTRACT_VERSION
+    assert re.fullmatch(r"[0-9a-f]{64}", result.config_fingerprint)
+
+
+def test_validator_binds_explicit_pipeline_config_fingerprint():
+    pairs = (make_pair(),)
+    config_fingerprint = hashlib.sha256(b"pipeline-config").hexdigest()
+    report = FinalDatasetValidator(
+        FinalDatasetValidationConfig(
+            require_both_labels=False,
+        )
+    ).validate(
+        pairs,
+        config_fingerprint=config_fingerprint,
+    )
+
+    assert report.config_fingerprint == config_fingerprint
+    assert report.dataset_fingerprint == dataset_payload_fingerprint(pairs)
+
+
+def test_validator_rejects_pair_missing_language():
+    validator = FinalDatasetValidator(
+        FinalDatasetValidationConfig(
+            require_both_labels=False,
+            check_selection_integrity=False,
+        )
+    )
+
+    report = validator.validate([make_pair(language=None)])
+
+    assert report.status == FinalDatasetValidationStatus.FAIL
+    assert any(issue.code == "PAIR_LANGUAGE_MISSING" for issue in report.issues)
+
+
+def test_final_validation_rejects_missing_canonical_metadata_field():
+    pair = make_pair()
+    metadata = list(canonical_metadata_for_pairs((pair,)))
+    del metadata[0]["sha256"]
+
+    report = _FinalDatasetValidator(
+        FinalDatasetValidationConfig(require_both_labels=False)
+    ).validate((pair,), canonical_metadata=metadata)
+
+    assert report.status == FinalDatasetValidationStatus.FAIL
+    assert any(
+        issue.code == "CANONICAL_METADATA_INVALID"
+        for issue in report.issues
+    )
+
+
+def test_final_validation_reports_missing_pair_required_field():
+    pair = make_pair()
+    object.__delattr__(pair, "generation_method")
+
+    report = _FinalDatasetValidator(
+        FinalDatasetValidationConfig(require_both_labels=False)
+    ).validate(
+        (pair,),
+        canonical_metadata=canonical_metadata_for_pairs((pair,)),
+    )
+
+    assert report.status == FinalDatasetValidationStatus.FAIL
+    assert any(
+        issue.code == "SCHEMA_MISSING_FIELD"
+        and issue.field == "generation_method"
+        and issue.pair_id == pair.pair_id
+        for issue in report.issues
+    )
+
+
+def test_final_validation_rejects_invalid_pair_label():
+    pair = make_pair()
+    object.__setattr__(pair, "label", 2)
+
+    report = _FinalDatasetValidator(
+        FinalDatasetValidationConfig(require_both_labels=False)
+    ).validate(
+        (pair,),
+        canonical_metadata=canonical_metadata_for_pairs((pair,)),
+    )
+
+    assert report.status == FinalDatasetValidationStatus.FAIL
+    assert any(
+        issue.code == "SCHEMA_INVALID_LABEL"
+        for issue in report.issues
+    )
+
+
+def test_final_validation_rejects_endpoint_language_mismatch():
+    pair = make_pair()
+    metadata = list(canonical_metadata_for_pairs((pair,)))
+    metadata[0]["language"] = "C"
+
+    report = _FinalDatasetValidator(
+        FinalDatasetValidationConfig(require_both_labels=False)
+    ).validate((pair,), canonical_metadata=metadata)
+
+    assert report.status == FinalDatasetValidationStatus.FAIL
+    assert any(
+        issue.code in {
+            "CONTRACT_CROSS_LANGUAGE_PAIR",
+            "CONTRACT_PAIR_LANGUAGE_MISMATCH",
+        }
+        for issue in report.issues
+    )
+
+
+def test_final_validation_rejects_endpoint_lineage_mismatch():
+    pair = make_pair()
+    metadata = list(canonical_metadata_for_pairs((pair,)))
+    metadata[0]["source_id"] = "other-lineage"
+
+    report = _FinalDatasetValidator(
+        FinalDatasetValidationConfig(require_both_labels=False)
+    ).validate((pair,), canonical_metadata=metadata)
+
+    assert report.status == FinalDatasetValidationStatus.FAIL
+    assert any(
+        issue.code == "REFERENCE_SOURCE_MISMATCH"
+        for issue in report.issues
+    )
+
+
+def test_positive_pair_variant_must_reference_the_paired_original():
+    pair = make_pair()
+    metadata = list(canonical_metadata_for_pairs((pair,)))
+    original = metadata[0]
+    other_original = dict(original)
+    other_original.update(
+        sample_id="other-original",
+        source_path="sources/problem/other-original.cpp",
+    )
+    variant = dict(metadata[1])
+    variant.update(
+        sample_id=pair.sample_b_id,
+        source_id=original["source_id"],
+        original_sample_id="other-original",
+        source_path="sources/problem/variant.cpp",
+    )
+    metadata = [original, other_original, variant]
+
+    report = _FinalDatasetValidator(
+        FinalDatasetValidationConfig(require_both_labels=False)
+    ).validate((pair,), canonical_metadata=metadata)
+
+    assert report.status == FinalDatasetValidationStatus.FAIL
+    assert any(
+        issue.code == "PAIR_POSITIVE_LINEAGE_MISMATCH"
+        for issue in report.issues
+    )
+
 
 def test_validator_rejects_empty_dataset():
     validator = FinalDatasetValidator()

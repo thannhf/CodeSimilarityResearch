@@ -160,6 +160,21 @@ def test_gate_passes_empty_payload_when_sync_completed(tmp_path):
         release_temp(temp)
 
 
+def test_gate_rejects_same_size_content_changed_after_sync(tmp_path):
+    temp = create_owned_temp_file(tmp_path / "output.bin")
+
+    try:
+        prepare_gate_evidence(temp)
+        temp.path.write_bytes(b"y" * 10)
+
+        result = evaluate_valid(temp)
+
+        assert result.state is PreCommitGateState.DENIED
+        assert result.reason is PreCommitDenialReason.CONTENT_MISMATCH
+    finally:
+        release_temp(temp)
+
+
 @pytest.mark.parametrize(
     ("expected_bytes", "bytes_written"),
     [

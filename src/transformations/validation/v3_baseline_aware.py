@@ -5,6 +5,10 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from src.data.canonical_metadata import (
+    CanonicalMetadataError,
+    normalize_language,
+)
 from src.transformations.validation.models import (
     ValidationResult,
     ValidationStatus,
@@ -19,7 +23,14 @@ class BaselineAwareSyntaxValidator:
         compiler: str = "clang++",
         standard: str = "c++17",
         timeout_seconds: int = 10,
+        language: str = "CPP",
     ) -> None:
+        try:
+            self.language = normalize_language(language)
+        except CanonicalMetadataError as exc:
+            raise ValueError(
+                f"Unsupported syntax language: {language!r}."
+            ) from exc
         self.compiler = compiler
         self.standard = standard
         self.timeout_seconds = timeout_seconds
@@ -34,7 +45,10 @@ class BaselineAwareSyntaxValidator:
         with tempfile.TemporaryDirectory(
             prefix="baseline_aware_v3_"
         ) as temp_dir:
-            source_path = Path(temp_dir) / "candidate.cpp"
+            is_cpp = self.language == "CPP"
+            source_path = Path(temp_dir) / (
+                "candidate.cpp" if is_cpp else "candidate.c"
+            )
             source_path.write_text(
                 source,
                 encoding="utf-8",
@@ -46,7 +60,7 @@ class BaselineAwareSyntaxValidator:
                     f"-std={self.standard}",
                     "-fsyntax-only",
                     "-x",
-                    "c++",
+                    "c++" if is_cpp else "c",
                     str(source_path),
                 ],
                 capture_output=True,
@@ -98,6 +112,7 @@ class BaselineAwareSyntaxValidator:
             "candidate_pass": candidate_pass,
             "compiler": self.compiler,
             "standard": self.standard,
+            "language": self.language,
         }
 
         if baseline_pass and candidate_pass:

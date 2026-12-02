@@ -14,6 +14,32 @@ class PairValidationStatus(str, Enum):
     PASS = "PASS"
     FAIL = "FAIL"
     WARNING = "WARNING"
+    NOT_RUN = "NOT_RUN"
+
+
+@dataclass(frozen=True)
+class PairValidationExecutionError:
+    validator_name: str
+    exception_type: str
+    message: str
+    pair_id: str | None = None
+
+    def __post_init__(self) -> None:
+        for name, value in (
+            ("validator_name", self.validator_name),
+            ("exception_type", self.exception_type),
+            ("message", self.message),
+        ):
+            if not isinstance(value, str):
+                raise TypeError(f"{name} must be a string")
+            if not value.strip():
+                raise ValueError(f"{name} must not be empty")
+
+        if self.pair_id is not None:
+            if not isinstance(self.pair_id, str):
+                raise TypeError("pair_id must be a string")
+            if not self.pair_id.strip():
+                raise ValueError("pair_id must not be empty")
 
 
 @dataclass(frozen=True)
@@ -26,23 +52,48 @@ class PairValidationIssue:
     details: tuple[tuple[str, str], ...] = ()
 
     def __post_init__(self) -> None:
-        if not self.rule_id.strip():
-            raise ValueError("rule_id must not be empty")
+        for name, value in (
+            ("rule_id", self.rule_id),
+            ("message", self.message),
+        ):
+            if not isinstance(value, str):
+                raise TypeError(f"{name} must be a string")
+            if not value.strip():
+                raise ValueError(f"{name} must not be empty")
 
-        if not self.message.strip():
-            raise ValueError("message must not be empty")
+        if self.pair_id is not None:
+            if not isinstance(self.pair_id, str):
+                raise TypeError("pair_id must be a string")
+            if not self.pair_id.strip():
+                raise ValueError("pair_id must not be empty")
 
-        if self.pair_id is not None and not self.pair_id.strip():
-            raise ValueError("pair_id must not be empty")
-
-        if self.field is not None and not self.field.strip():
-            raise ValueError("field must not be empty")
+        if self.field is not None:
+            if not isinstance(self.field, str):
+                raise TypeError("field must be a string")
+            if not self.field.strip():
+                raise ValueError("field must not be empty")
 
         if not isinstance(self.severity, ValidationSeverity):
             raise TypeError("severity must be ValidationSeverity")
 
         if not isinstance(self.details, tuple):
             raise TypeError("details must be a tuple")
+
+        for item in self.details:
+            if not isinstance(item, tuple) or len(item) != 2:
+                raise TypeError(
+                    "details entries must be (key, value) tuples"
+                )
+            key, value = item
+            if not isinstance(key, str) or not key.strip():
+                raise TypeError("details keys must be non-empty strings")
+            if not isinstance(value, str):
+                raise TypeError("details values must be strings")
+
+        keys = [key for key, _ in self.details]
+
+        if len(keys) != len(set(keys)):
+            raise ValueError("details must not contain duplicate keys")
 
     @property
     def is_error(self) -> bool:
@@ -59,6 +110,8 @@ class PairValidationResult:
     issues: tuple[PairValidationIssue, ...] = ()
 
     def __post_init__(self) -> None:
+        if not isinstance(self.pair_id, str):
+            raise TypeError("pair_id must be a string")
         if not self.pair_id.strip():
             raise ValueError("pair_id must not be empty")
 
@@ -70,11 +123,8 @@ class PairValidationResult:
                 raise TypeError(
                     "issues must contain PairValidationIssue instances"
                 )
-
             if issue.pair_id is not None and issue.pair_id != self.pair_id:
-                raise ValueError(
-                    "issue pair_id must match result pair_id"
-                )
+                raise ValueError("issue pair_id must match result pair_id")
 
     @property
     def error_count(self) -> int:
@@ -86,12 +136,10 @@ class PairValidationResult:
 
     @property
     def status(self) -> PairValidationStatus:
-        if self.error_count > 0:
+        if self.error_count:
             return PairValidationStatus.FAIL
-
-        if self.warning_count > 0:
+        if self.warning_count:
             return PairValidationStatus.WARNING
-
         return PairValidationStatus.PASS
 
     @property
@@ -103,21 +151,18 @@ class PairValidationResult:
 class PairValidationReport:
     validator_version: str
     pair_results: tuple[PairValidationResult, ...]
+    execution_errors: tuple[PairValidationExecutionError, ...] = ()
 
     def __post_init__(self) -> None:
+        if not isinstance(self.validator_version, str):
+            raise TypeError("validator_version must be a string")
         if not self.validator_version.strip():
             raise ValueError("validator_version must not be empty")
 
         if not isinstance(self.pair_results, tuple):
             raise TypeError("pair_results must be a tuple")
-
-        pair_ids = [
-            result.pair_id
-            for result in self.pair_results
-        ]
-
-        if len(pair_ids) != len(set(pair_ids)):
-            raise ValueError("pair_results contain duplicate pair_id")
+        if not isinstance(self.execution_errors, tuple):
+            raise TypeError("execution_errors must be a tuple")
 
         for result in self.pair_results:
             if not isinstance(result, PairValidationResult):
@@ -125,20 +170,46 @@ class PairValidationReport:
                     "pair_results must contain PairValidationResult instances"
                 )
 
+        for error in self.execution_errors:
+            if not isinstance(error, PairValidationExecutionError):
+                raise TypeError(
+                    "execution_errors must contain "
+                    "PairValidationExecutionError instances"
+                )
+
+        pair_ids = [result.pair_id for result in self.pair_results]
+        if len(pair_ids) != len(set(pair_ids)):
+            raise ValueError("pair_results contain duplicate pair_id")
+
     @classmethod
     def from_results(
         cls,
         results: Iterable[PairValidationResult],
         validator_version: str = "1.0.0",
+        execution_errors: Iterable[PairValidationExecutionError] = (),
     ) -> PairValidationReport:
-        # Stable ordering for reproducible report output.
-        ordered_results = tuple(
-            sorted(results, key=lambda result: result.pair_id)
-        )
+        result_list = tuple(results)
+        errors = tuple(execution_errors)
+
+        for result in result_list:
+            if not isinstance(result, PairValidationResult):
+                raise TypeError(
+                    "results must contain PairValidationResult instances"
+                )
+
+        for error in errors:
+            if not isinstance(error, PairValidationExecutionError):
+                raise TypeError(
+                    "execution_errors must contain "
+                    "PairValidationExecutionError instances"
+                )
 
         return cls(
             validator_version=validator_version,
-            pair_results=ordered_results,
+            pair_results=tuple(
+                sorted(result_list, key=lambda result: result.pair_id)
+            ),
+            execution_errors=errors,
         )
 
     @property
@@ -165,6 +236,10 @@ class PairValidationReport:
         return sum(result.warning_count for result in self.pair_results)
 
     @property
+    def execution_error_count(self) -> int:
+        return len(self.execution_errors)
+
+    @property
     def pass_pair_count(self) -> int:
         return sum(
             result.status == PairValidationStatus.PASS
@@ -180,12 +255,12 @@ class PairValidationReport:
 
     @property
     def status(self) -> PairValidationStatus:
-        if self.invalid_pair_count > 0:
+        if self.execution_errors or self.invalid_pair_count:
             return PairValidationStatus.FAIL
-
-        if self.warning_count > 0:
+        if self.total_pair_count == 0:
+            return PairValidationStatus.NOT_RUN
+        if self.warning_count:
             return PairValidationStatus.WARNING
-
         return PairValidationStatus.PASS
 
     def to_dict(self) -> dict:
@@ -199,4 +274,14 @@ class PairValidationReport:
             "warning_pair_count": self.warning_pair_count,
             "error_count": self.error_count,
             "warning_count": self.warning_count,
+            "execution_error_count": self.execution_error_count,
+            "execution_errors": [
+                {
+                    "validator_name": error.validator_name,
+                    "exception_type": error.exception_type,
+                    "message": error.message,
+                    "pair_id": error.pair_id,
+                }
+                for error in self.execution_errors
+            ],
         }

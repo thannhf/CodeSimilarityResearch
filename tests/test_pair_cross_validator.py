@@ -1,3 +1,4 @@
+from dataclasses import dataclass
 from src.data.pair_cross_validator import PairCrossValidator
 from src.data.pair_validation_models import (
     PairValidationIssue,
@@ -8,6 +9,12 @@ from src.data.pair_validation_models import (
 from types import SimpleNamespace
 from src.data.positive_pair_generator import PositivePairGenerator
 from src.data.pair_validation_models import PairValidationStatus
+
+@dataclass
+class Pair:
+    pair_id: str
+    sample_a_id: str
+    sample_b_id: str
 
 class StubValidator:
     def __init__(self, report):
@@ -57,10 +64,13 @@ def test_cross_validator_preserves_all_issues():
         )
     ])
 
+    contract_report = make_report([])
+
     validator = PairCrossValidator(
         schema_validator=StubValidator(schema_report),
         semantic_validator=StubValidator(semantic_report),
         integrity_validator=StubValidator(integrity_report),
+        contract_validator=StubValidator(contract_report),
     )
 
     report = validator.validate_batch(
@@ -83,7 +93,6 @@ def test_cross_validator_preserves_all_issues():
         "SEMANTIC_ERROR",
         "INTEGRITY_ERROR",
     }
-
 
 def test_cross_validator_aggregates_multiple_pair_ids():
     report_a = make_report([
@@ -179,21 +188,25 @@ def make_real_integration_fixtures():
     samples = {
         "orig_001": {
             "sample_id": "orig_001",
-            "source_id": "orig_001",
+            "source_id": "lineage_001",
             "problem_id": "1",
             "split": "train",
+            "language": "CPP",
         },
         "variant_001": {
             "sample_id": "variant_001",
+            "source_id": "lineage_001",
             "original_sample_id": "orig_001",
             "problem_id": "1",
             "split": "train",
+            "language": "CPP",
         },
         "orig_002": {
             "sample_id": "orig_002",
-            "source_id": "orig_002",
+            "source_id": "lineage_002",
             "problem_id": "2",
             "split": "train",
+            "language": "CPP",
         },
     }
 
@@ -216,8 +229,9 @@ def make_real_integration_fixtures():
         label=1,
         pair_type="positive",
         split="train",
-        source_a_id="orig_001",
-        source_b_id="orig_001",
+        language="CPP",
+        source_a_id="lineage_001",
+        source_b_id="lineage_001",
         problem_a_id="1",
         problem_b_id="1",
         generation_method="transformation:whitespace",
@@ -272,3 +286,168 @@ def test_real_validators_integration_preserves_schema_and_integrity_issues():
     assert result.status.value == "FAIL"
     assert any("SCHEMA" in rule_id for rule_id in rule_ids)
     assert any("PAIR_ID" in rule_id for rule_id in rule_ids)
+
+def test_cross_validator_aggregates_language_contract_issues():
+    from src.data.pair_cross_validator import PairCrossValidator
+
+    pair = Pair(
+        pair_id="pair_1",
+        sample_a_id="s1",
+        sample_b_id="s2",
+    )
+
+    samples = {
+        "s1": {"language": "C"},
+        "s2": {"language": "CPP"},
+    }
+
+    validator = PairCrossValidator()
+
+    report = validator.validate_batch(
+        pairs=[pair],
+        samples=samples,
+        variants={},
+    )
+
+    result = next(
+        item for item in report.pair_results
+        if item.pair_id == "pair_1"
+    )
+
+    assert "CONTRACT_CROSS_LANGUAGE_PAIR" in {
+        issue.rule_id for issue in result.issues
+    }
+
+class RaisingValidator:
+    def __init__(self, exception):
+        self.exception = exception
+        self.calls = 0
+
+    def validate_batch(self, **kwargs):
+        self.calls += 1
+        raise self.exception
+
+
+def test_cross_validator_records_execution_error():
+    broken = RaisingValidator(RuntimeError("semantic crash"))
+    empty = StubValidator(make_report([]))
+
+    validator = PairCrossValidator(
+        schema_validator=empty,
+        semantic_validator=broken,
+        integrity_validator=empty,
+        contract_validator=empty,
+    )
+
+    report = validator.validate_batch(
+        pairs=[{"pair_id": "pair_001"}],
+        samples={},
+        variants={},
+    )
+
+    assert report.status == PairValidationStatus.FAIL
+    assert report.execution_error_count == 1
+
+    error = report.execution_errors[0]
+
+    assert error.validator_name == "PairSemanticValidator"
+    assert error.exception_type == "RuntimeError"
+    assert error.message == "semantic crash"
+
+
+def test_cross_validator_continues_after_validator_exception():
+    broken = RaisingValidator(RuntimeError("crash"))
+    later_validator = StubValidator(make_report([]))
+
+    validator = PairCrossValidator(
+        schema_validator=broken,
+        semantic_validator=later_validator,
+        integrity_validator=later_validator,
+        contract_validator=later_validator,
+    )
+
+    report = validator.validate_batch(
+        pairs=[],
+        samples={},
+        variants={},
+    )
+
+    assert broken.calls == 1
+    assert report.execution_error_count == 1
+    assert report.status == PairValidationStatus.FAIL
+
+
+def test_validate_pair_never_returns_pass_on_execution_error():
+    pair_id = "pair_001"
+
+    passing_report = make_report([
+        PairValidationResult(pair_id=pair_id),
+    ])
+
+    broken = RaisingValidator(RuntimeError("validator crash"))
+
+    validator = PairCrossValidator(
+        schema_validator=StubValidator(passing_report),
+        semantic_validator=broken,
+        integrity_validator=StubValidator(make_report([])),
+        contract_validator=StubValidator(make_report([])),
+    )
+
+    result = validator.validate_pair(
+        pair={"pair_id": pair_id},
+        samples={},
+        variants={},
+    )
+
+    assert result.status == PairValidationStatus.FAIL
+    assert any(
+        issue.rule_id == "VALIDATOR_EXECUTION_ERROR"
+        for issue in result.issues
+    )
+
+
+def test_validate_pair_fails_when_result_missing():
+    validator = PairCrossValidator(
+        schema_validator=StubValidator(make_report([])),
+        semantic_validator=StubValidator(make_report([])),
+        integrity_validator=StubValidator(make_report([])),
+        contract_validator=StubValidator(make_report([])),
+    )
+
+    result = validator.validate_pair(
+        pair={"pair_id": "pair_missing"},
+        samples={},
+        variants={},
+    )
+
+    assert result.status == PairValidationStatus.FAIL
+    assert any(
+        issue.rule_id == "VALIDATION_RESULT_MISSING"
+        for issue in result.issues
+    )
+
+
+def test_cross_validator_execution_errors_appear_in_to_dict():
+    broken = RaisingValidator(ValueError("broken schema"))
+    empty = StubValidator(make_report([]))
+
+    validator = PairCrossValidator(
+        schema_validator=broken,
+        semantic_validator=empty,
+        integrity_validator=empty,
+        contract_validator=empty,
+    )
+
+    report = validator.validate_batch(
+        pairs=[],
+        samples={},
+        variants={},
+    )
+
+    output = report.to_dict()
+
+    assert output["status"] == "FAIL"
+    assert output["execution_error_count"] == 1
+    assert output["execution_errors"][0]["validator_name"] == (
+        "PairSchemaReferenceValidator"
+    )

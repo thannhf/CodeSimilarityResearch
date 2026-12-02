@@ -10,7 +10,6 @@ from src.data.source_compile_audit_models import (
     SourceCompileStatus,
 )
 
-
 class SourceCompileAuditExporter:
     AUDIT_FIELDS = (
         "sample_id",

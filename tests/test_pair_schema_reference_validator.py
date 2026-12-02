@@ -11,19 +11,20 @@ from src.data.pair_validation_models import (
 SAMPLES = {
     "orig_001": {
         "sample_id": "orig_001",
-        "source_id": "orig_001",
+        "source_id": "lineage_001",
         "problem_id": "1",
         "split": "train",
     },
     "variant_001": {
         "sample_id": "variant_001",
+        "source_id": "lineage_001",
         "original_sample_id": "orig_001",
         "problem_id": "1",
         "split": "train",
     },
     "orig_002": {
         "sample_id": "orig_002",
-        "source_id": "orig_002",
+        "source_id": "lineage_002",
         "problem_id": "2",
         "split": "train",
     },
@@ -38,8 +39,9 @@ def make_positive_pair(**overrides):
         "label": 1,
         "pair_type": "positive",
         "split": "train",
-        "source_a_id": "orig_001",
-        "source_b_id": "orig_001",
+        "language": "CPP",
+        "source_a_id": "lineage_001",
+        "source_b_id": "lineage_001",
         "problem_a_id": "1",
         "problem_b_id": "1",
         "generation_method": "transformation:whitespace",
@@ -79,6 +81,34 @@ def test_missing_required_field_fails(validator):
     assert result.status == PairValidationStatus.FAIL
     assert any(
         issue.rule_id == "SCHEMA_MISSING_FIELD"
+        for issue in result.issues
+    )
+
+
+def test_missing_pair_language_fails_schema_validation(validator):
+    pair = make_positive_pair()
+    del pair["language"]
+
+    result = validator.validate_pair(pair, SAMPLES)
+
+    assert result.status == PairValidationStatus.FAIL
+    assert any(
+        issue.rule_id == "SCHEMA_MISSING_FIELD"
+        and issue.field == "language"
+        for issue in result.issues
+    )
+
+
+@pytest.mark.parametrize("language", [None, "", "Java", 17])
+def test_invalid_pair_language_fails_schema_validation(validator, language):
+    result = validator.validate_pair(
+        make_positive_pair(language=language),
+        SAMPLES,
+    )
+
+    assert result.status == PairValidationStatus.FAIL
+    assert any(
+        issue.rule_id == "SCHEMA_INVALID_LANGUAGE"
         for issue in result.issues
     )
 
@@ -209,6 +239,60 @@ def test_problem_metadata_mismatch_fails(validator):
         for issue in result.issues
     )
 
+def test_missing_endpoint_problem_id_fails(validator):
+    samples = {
+        sample_id: metadata.copy()
+        for sample_id, metadata in SAMPLES.items()
+    }
+    samples["orig_001"].pop("problem_id")
+
+    result = validator.validate_pair(
+        make_positive_pair(),
+        samples,
+    )
+
+    assert result.status == PairValidationStatus.FAIL
+    assert any(
+        issue.rule_id == "REFERENCE_METADATA_PROBLEM_MISSING"
+        for issue in result.issues
+    )
+
+def test_missing_endpoint_source_id_fails(validator):
+    samples = {
+        sample_id: metadata.copy()
+        for sample_id, metadata in SAMPLES.items()
+    }
+    samples["variant_001"].pop("source_id")
+
+    result = validator.validate_pair(
+        make_positive_pair(),
+        samples,
+    )
+
+    assert result.status == PairValidationStatus.FAIL
+    assert any(
+        issue.rule_id == "REFERENCE_METADATA_SOURCE_INVALID"
+        for issue in result.issues
+    )
+
+
+def test_missing_endpoint_split_fails(validator):
+    samples = {
+        sample_id: metadata.copy()
+        for sample_id, metadata in SAMPLES.items()
+    }
+    samples["orig_001"].pop("split")
+
+    result = validator.validate_pair(
+        make_positive_pair(),
+        samples,
+    )
+
+    assert result.status == PairValidationStatus.FAIL
+    assert any(
+        issue.rule_id == "REFERENCE_METADATA_SPLIT_INVALID"
+        for issue in result.issues
+    )
 
 def test_pair_split_mismatch_fails(validator):
     result = validator.validate_pair(
@@ -233,8 +317,8 @@ def test_batch_validates_multiple_pairs(validator):
         pair_id="pair_002",
         sample_a_id="orig_002",
         sample_b_id="orig_002",
-        source_a_id="orig_002",
-        source_b_id="orig_002",
+        source_a_id="lineage_002",
+        source_b_id="lineage_002",
         problem_a_id="2",
         problem_b_id="2",
     )
@@ -254,8 +338,8 @@ def test_batch_duplicate_pair_id_is_reported(validator):
     pair2 = make_positive_pair(
         sample_a_id="orig_002",
         sample_b_id="orig_002",
-        source_a_id="orig_002",
-        source_b_id="orig_002",
+        source_a_id="lineage_002",
+        source_b_id="lineage_002",
         problem_a_id="2",
         problem_b_id="2",
     )

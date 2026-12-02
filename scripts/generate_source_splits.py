@@ -12,11 +12,19 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.data.duplicate_detector import detect_exact_duplicates
-from src.data.pair_generation_config import PairGenerationConfig
+from src.data.canonical_metadata import (
+    CanonicalMetadataError,
+    normalize_language,
+)
 from src.data.source_splitter import assign_source_splits
+from src.data.unified_pipeline_config import UnifiedPipelineConfig
+from src.data.pipeline_artifacts import (
+    PipelineArtifact,
+    PipelineArtifactStore,
+)
 
 
-def load_samples(metadata_path: Path) -> list[dict]:
+def load_samples(metadata_path: Path, language: str) -> list[dict]:
     with metadata_path.open("r", encoding="utf-8-sig", newline="") as file:
         reader = csv.DictReader(file)
         samples = list(reader)
@@ -29,6 +37,7 @@ def load_samples(metadata_path: Path) -> list[dict]:
         "problem_id",
         "source_path",
         "status",
+        "language",
     }
 
     actual_columns = set(samples[0].keys())
@@ -44,11 +53,27 @@ def load_samples(metadata_path: Path) -> list[dict]:
         for sample in samples
         if sample["status"].strip().lower() == "success"
     ]
+    for sample in valid_samples:
+        try:
+            sample["language"] = normalize_language(sample["language"])
+        except CanonicalMetadataError as exc:
+            raise RuntimeError(
+                f"Invalid language for sample {sample['sample_id']!r}."
+            ) from exc
+
+    valid_samples = [
+        sample for sample in valid_samples
+        if sample["language"] == language
+    ]
 
     if len(valid_samples) != len(samples):
         print(
-            f"WARNING: Excluded {len(samples) - len(valid_samples)} "
-            "samples with non-success status."
+            f"INFO: Excluded {len(samples) - len(valid_samples)} samples "
+            "outside the configured successful language selection."
+        )
+    if not valid_samples:
+        raise RuntimeError(
+            f"Metadata contains no successful {language} samples."
         )
 
     return valid_samples
@@ -96,17 +121,17 @@ def write_csv(path: Path, rows: list[dict], fieldnames: list[str]) -> None:
         writer.writerows(rows)
 
 
-def main() -> None:
-    config = PairGenerationConfig(ROOT / "config" / "pair_generation_config.json")
+def run_source_split(
+    config: UnifiedPipelineConfig,
+) -> dict[str, PipelineArtifact]:
+    config.validate_runtime_inputs(require_split_file=False)
+    artifact_store = PipelineArtifactStore(config)
+    source_metadata_artifact = artifact_store.prepare_source_split()
 
-    metadata_path = config.resolve_path(
-        "dataset",
-        "source_metadata_file",
-    )
+    metadata_path = config.metadata_path
+    source_root = config.source_root
 
-    source_root = config.resolve_path("dataset", "processed_dir")
-
-    samples = load_samples(metadata_path)
+    samples = load_samples(metadata_path, config.language)
 
     print(f"Loaded valid samples: {len(samples):,}")
 
@@ -120,8 +145,8 @@ def main() -> None:
     assignments, report = assign_source_splits(
         samples=samples,
         duplicate_groups=duplicate_groups,
-        ratios=config.get("split", "ratios"),
-        seed=config.seed,
+        ratios=config.raw["split"]["ratios"],
+        seed=config.random_seed,
     )
 
     validate_assignments(
@@ -132,7 +157,7 @@ def main() -> None:
 
     metadata_dir = metadata_path.parent
     duplicate_groups_path = metadata_dir / "duplicate_groups.csv"
-    source_splits_path = metadata_dir / "source_splits.csv"
+    source_splits_path = config.splits_path
 
     duplicate_rows = [
         {
@@ -178,10 +203,10 @@ def main() -> None:
                 "sample_id": sample_id,
                 "problem_id": sample["problem_id"],
                 "split": assignments[sample_id],
-                "seed": config.seed,
+                "seed": config.random_seed,
                 "method": "group_aware_stratified_greedy",
                 "duplicate_group_id": matching_group,
-                "split_version": config.get("config_version"),
+                "split_version": config.pipeline_version,
                 "content_sha256": sample_hashes[sample_id],
             }
         )
@@ -207,13 +232,25 @@ def main() -> None:
     report["duplicate_groups_path"] = str(duplicate_groups_path)
     report["source_splits_path"] = str(source_splits_path)
 
-    reports_dir = config.resolve_path("output", "reports_dir")
-    reports_dir.mkdir(parents=True, exist_ok=True)
-
-    report_path = reports_dir / "split_report.json"
+    report_path = (
+        artifact_store.expected_output_paths("source_split")[
+            "split_report"
+        ]
+    )
+    report_path.parent.mkdir(parents=True, exist_ok=True)
 
     with report_path.open("w", encoding="utf-8") as file:
         json.dump(report, file, indent=2, ensure_ascii=False)
+
+    artifacts = artifact_store.publish_stage(
+        stage="source_split",
+        inputs={"source_metadata": source_metadata_artifact},
+        outputs=artifact_store.expected_output_paths("source_split"),
+        counts={
+            "source_samples": len(split_rows),
+            "duplicate_groups": len(duplicate_groups),
+        },
+    )
 
     print("\nSource split completed successfully.")
     print(f"Source splits: {source_splits_path}")
@@ -224,6 +261,14 @@ def main() -> None:
     for split, count in report["split_counts"].items():
         ratio = report["split_actual_ratios"][split]
         print(f"  {split:10s}: {count:6,} ({ratio:.2%})")
+    return artifacts
+
+
+def main() -> None:
+    config = UnifiedPipelineConfig.load(
+        ROOT / "config" / "pair_generation_config.json"
+    )
+    run_source_split(config)
 
 
 if __name__ == "__main__":

@@ -39,6 +39,9 @@ class PairCandidatePartition:
 
         actual_total = sum(len(group) for group in pair_groups)
 
+        if type(self.total_count) is not int:
+            raise TypeError("total_count must be an integer")
+
         if self.total_count != actual_total:
             raise ValueError(
                 "total_count must equal the number of partitioned pairs"
@@ -52,6 +55,9 @@ class PairCandidatePartition:
             self.test_positive_count,
             self.test_negative_count,
         )
+
+        if any(type(count) is not int for count in count_fields):
+            raise TypeError("pair counts must be integers")
 
         if any(count < 0 for count in count_fields):
             raise ValueError("pair counts cannot be negative")

@@ -1,16 +1,26 @@
 from __future__ import annotations
+
 import hashlib
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Any, Callable, Iterable
+
+from src.data.negative_pair_metadata_adapter import (
+    NegativePairMetadataError,
+    normalize_negative_pair_metadata,
+)
 from src.data.pair_models import PairRecord, PairSplit, PairType
 
+
 SimilarityScreener = Callable[[Any, Any], bool]
+
 
 @dataclass(frozen=True)
 class NegativePairRejection:
     anchor_id: str
     candidate_id: str
     reason: str
+
 
 @dataclass
 class NegativePairGenerationResult:
@@ -24,8 +34,9 @@ class NegativePairGenerationResult:
     def pairs_generated(self) -> int:
         return len(self.pairs)
 
+
 class NegativePairGenerator:
-    """Generate eligible cross-problem negative pairs from original samples."""
+    """Generate fail-closed cross-problem negative pairs."""
 
     def __init__(
         self,
@@ -35,6 +46,10 @@ class NegativePairGenerator:
             raise TypeError("similarity_screener must be callable.")
 
         self.similarity_screener = similarity_screener
+
+    # =========================
+    # Utilities
+    # =========================
 
     @staticmethod
     def create_pair_id(
@@ -63,82 +78,213 @@ class NegativePairGenerator:
         )
 
     @staticmethod
-    def _duplicate_group(
-        sample: Any,
-        duplicate_groups: dict[str, str],
-    ) -> str | None:
-        return duplicate_groups.get(sample.sample_id)
+    def _get(sample: Any, field: str) -> Any:
+        if isinstance(sample, Mapping):
+            return sample.get(field)
+        return getattr(sample, field, None)
 
     @staticmethod
-    def _split_value(value: Any) -> str:
-        return value.value if hasattr(value, "value") else str(value)
+    def _valid_duplicate_group_value(value: Any) -> bool:
+        return value is None or (
+            isinstance(value, str) and bool(value.strip())
+        )
+
+    # =========================
+    # Generation
+    # =========================
 
     def generate(
         self,
         anchor: Any,
         candidates: Iterable[Any],
         *,
-        duplicate_groups: dict[str, str] | None = None,
+        duplicate_groups: Mapping[str, str | None] | None = None,
         seed: int | None = None,
+        metadata_context: Iterable[Any] = (),
     ) -> NegativePairGenerationResult:
         result = NegativePairGenerationResult()
-        duplicate_groups = duplicate_groups or {}
+        raw_candidates = list(candidates)
+
+        anchor_id = self._get(anchor, "sample_id")
+        anchor_id = anchor_id if isinstance(anchor_id, str) else ""
+
+        # Duplicate audit must be explicitly supplied.
+        if not isinstance(duplicate_groups, Mapping):
+            for candidate in raw_candidates:
+                candidate_id = self._get(candidate, "sample_id")
+                candidate_id = (
+                    candidate_id if isinstance(candidate_id, str) else ""
+                )
+
+                result.candidates_seen += 1
+                self._reject(
+                    result,
+                    anchor_id,
+                    candidate_id,
+                    "Duplicate-group audit is missing or invalid.",
+                )
+
+            return result
+
+        try:
+            normalized = normalize_negative_pair_metadata(
+                [anchor, *raw_candidates],
+                metadata_context=metadata_context,
+            )
+        except NegativePairMetadataError as exc:
+            for candidate in raw_candidates:
+                candidate_id = self._get(candidate, "sample_id")
+                candidate_id = (
+                    candidate_id if isinstance(candidate_id, str) else ""
+                )
+
+                result.candidates_seen += 1
+                self._reject(
+                    result,
+                    anchor_id,
+                    candidate_id,
+                    f"Invalid canonical metadata: {exc}",
+                )
+
+            return result
+
+        anchor_metadata = normalized[0]
+        candidate_metadata = normalized[1:]
+        anchor_id = anchor_metadata.sample_id
+        anchor_problem = anchor_metadata.problem_id
+        anchor_lineage = anchor_metadata.source_id
+        anchor_split = anchor_metadata.split
+        anchor_language = anchor_metadata.language
+
+        if anchor_metadata.status != "success":
+            for candidate in raw_candidates:
+                candidate_id = self._get(candidate, "sample_id")
+                candidate_id = (
+                    candidate_id if isinstance(candidate_id, str) else ""
+                )
+                result.candidates_seen += 1
+                self._reject(
+                    result,
+                    anchor_id,
+                    candidate_id,
+                    "Invalid anchor metadata: status is not success.",
+                )
+            return result
+
+        # Anchor must have an explicit duplicate audit entry.
+        if (
+            anchor_id not in duplicate_groups
+            or not self._valid_duplicate_group_value(
+                duplicate_groups.get(anchor_id)
+            )
+        ):
+            for candidate in raw_candidates:
+                candidate_id = self._get(candidate, "sample_id")
+                candidate_id = (
+                    candidate_id if isinstance(candidate_id, str) else ""
+                )
+
+                result.candidates_seen += 1
+                self._reject(
+                    result,
+                    anchor_id,
+                    candidate_id,
+                    "Anchor duplicate-group audit is incomplete or invalid.",
+                )
+
+            return result
 
         seen_pair_keys: set[tuple[str, str]] = set()
 
-        anchor_id = anchor.sample_id
-        anchor_problem = str(anchor.problem_id)
-        anchor_lineage = str(
-            getattr(anchor, "source_id", anchor.sample_id)
-        )
-        # anchor_split = str(anchor.split)
-        anchor_split = self._split_value(anchor.split)
-
-        for candidate in candidates:
+        for candidate, candidate_metadata_record in zip(
+            raw_candidates,
+            candidate_metadata,
+        ):
             result.candidates_seen += 1
 
-            candidate_id = candidate.sample_id
-            candidate_problem = str(candidate.problem_id)
-            candidate_lineage = str(
-                getattr(candidate, "source_id", candidate.sample_id)
-            )
-            # candidate_split = str(candidate.split)
-            candidate_split = self._split_value(candidate.split)
+            candidate_id = candidate_metadata_record.sample_id
+
+            if candidate_metadata_record.status != "success":
+                self._reject(
+                    result,
+                    anchor_id,
+                    candidate_id,
+                    "Invalid candidate metadata: status is not success.",
+                )
+                continue
+
+            candidate_problem = candidate_metadata_record.problem_id
+            candidate_lineage = candidate_metadata_record.source_id
+            candidate_split = candidate_metadata_record.split
+            candidate_language = candidate_metadata_record.language
+
+            # Candidate must have an explicit duplicate audit entry.
+            if (
+                candidate_id not in duplicate_groups
+                or not self._valid_duplicate_group_value(
+                    duplicate_groups.get(candidate_id)
+                )
+            ):
+                self._reject(
+                    result,
+                    anchor_id,
+                    candidate_id,
+                    "Candidate duplicate-group audit is incomplete or invalid.",
+                )
+                continue
+
+            # =========================
+            # Eligibility checks
+            # =========================
 
             if candidate_id == anchor_id:
                 self._reject(
-                    result, anchor_id, candidate_id,
+                    result,
+                    anchor_id,
+                    candidate_id,
                     "Self-pair is not allowed.",
                 )
                 continue
 
             if candidate_problem == anchor_problem:
                 self._reject(
-                    result, anchor_id, candidate_id,
+                    result,
+                    anchor_id,
+                    candidate_id,
                     "Same-problem negative candidate is excluded.",
                 )
                 continue
 
             if candidate_lineage == anchor_lineage:
                 self._reject(
-                    result, anchor_id, candidate_id,
+                    result,
+                    anchor_id,
+                    candidate_id,
                     "Shared source lineage is excluded.",
                 )
                 continue
 
             if candidate_split != anchor_split:
                 self._reject(
-                    result, anchor_id, candidate_id,
+                    result,
+                    anchor_id,
+                    candidate_id,
                     "Cross-split candidate is prohibited.",
                 )
                 continue
 
-            anchor_group = self._duplicate_group(
-                anchor, duplicate_groups
-            )
-            candidate_group = self._duplicate_group(
-                candidate, duplicate_groups
-            )
+            if candidate_language != anchor_language:
+                self._reject(
+                    result,
+                    anchor_id,
+                    candidate_id,
+                    "Cross-language candidate is prohibited.",
+                )
+                continue
+
+            # Exact duplicate-group relationship.
+            anchor_group = duplicate_groups[anchor_id]
+            candidate_group = duplicate_groups[candidate_id]
 
             if (
                 anchor_group is not None
@@ -146,37 +292,55 @@ class NegativePairGenerator:
                 and anchor_group == candidate_group
             ):
                 self._reject(
-                    result, anchor_id, candidate_id,
+                    result,
+                    anchor_id,
+                    candidate_id,
                     "Known exact-duplicate group relationship.",
                 )
                 continue
 
+            # Deduplicate unordered candidate pairs.
             canonical_key = tuple(sorted((anchor_id, candidate_id)))
 
             if canonical_key in seen_pair_keys:
                 self._reject(
-                    result, anchor_id, candidate_id,
+                    result,
+                    anchor_id,
+                    candidate_id,
                     "Duplicate pair candidate.",
                 )
                 continue
 
+            # =========================
+            # Similarity screening
+            # =========================
+
             try:
                 passes_similarity = self.similarity_screener(
-                    anchor, candidate
-            )
+                    anchor,
+                candidate,
+                )
             except Exception as exc:
                 self._reject(
-                    result, anchor_id, candidate_id,
-                    f"Similarity screening error: {type(exc).__name__}: {exc}",
+                    result,
+                    anchor_id,
+                    candidate_id,
+                    f"Similarity screening error: {type(exc).__name__}",
                 )
                 continue
 
             if passes_similarity is not True:
                 self._reject(
-                    result, anchor_id, candidate_id,
+                    result,
+                    anchor_id,
+                    candidate_id,
                     "Candidate rejected by similarity screening.",
                 )
                 continue
+
+            # =========================
+            # Pair creation
+            # =========================
 
             seen_pair_keys.add(canonical_key)
             result.candidates_eligible += 1
@@ -194,6 +358,7 @@ class NegativePairGenerator:
                 problem_b_id=candidate_problem,
                 generation_method="cross_problem_sampling",
                 created_seed=seed,
+                language=anchor_language,
             )
 
             result.pairs.append(pair)

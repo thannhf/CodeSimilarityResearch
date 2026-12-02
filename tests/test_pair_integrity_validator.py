@@ -381,7 +381,7 @@ def test_batch_report_is_deterministically_sorted(validator, samples):
 def test_empty_batch_returns_pass_report(validator, samples):
     report = validator.validate_batch([], samples)
 
-    assert report.status == PairValidationStatus.PASS
+    assert report.status == PairValidationStatus.NOT_RUN
     assert report.total_pair_count == 0
     assert report.error_count == 0
 

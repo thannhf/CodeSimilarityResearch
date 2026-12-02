@@ -1,14 +1,11 @@
 
 from __future__ import annotations
-
 from dataclasses import dataclass, field
 from pathlib import Path
-
 from src.data.variant_registry import (
     VariantRegistry,
     VariantRegistrySchemaError,
 )
-
 
 @dataclass(frozen=True)
 class IntegrityIssue:

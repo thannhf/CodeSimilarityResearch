@@ -1,11 +1,17 @@
 ﻿from __future__ import annotations
 
 import csv
+import hashlib
 import io
 from collections.abc import Iterable
 from pathlib import Path
 
 from src.data.pair_models import PairRecord
+from src.data.final_dataset_contract import (
+    FINAL_DATASET_CONTRACT_VERSION,
+    PAIR_EXPORT_FIELDS,
+    serialize_pairs as serialize_pair_payload,
+)
 from src.data.final_dataset_validation_models import (
     FinalDatasetValidationReport,
     FinalDatasetValidationStatus,
@@ -14,23 +20,23 @@ from src.safety.safe_persistence import (
     SafePersistence,
     CollisionMode,
     PersistenceResult,
+    PersistenceStatus,
+    CommitState,
+    VerificationState,
 )
 
 
-PAIR_EXPORT_FIELDS = (
-    "pair_id",
-    "sample_a_id",
-    "sample_b_id",
-    "label",
-    "pair_type",
-    "split",
-    "source_a_id",
-    "source_b_id",
-    "problem_a_id",
-    "problem_b_id",
-    "generation_method",
-    "created_seed",
-)
+class FinalDatasetExportError(RuntimeError):
+    def __init__(
+        self,
+        persistence_result: PersistenceResult,
+        reason: str,
+    ) -> None:
+        self.persistence_result = persistence_result
+        super().__init__(
+            f"Final dataset export {persistence_result.status.value}: "
+            f"{reason}"
+        )
 
 
 class FinalDatasetExporter:
@@ -38,45 +44,7 @@ class FinalDatasetExporter:
     def serialize_pairs(
         pairs: Iterable[PairRecord],
     ) -> str:
-        pair_list = tuple(pairs)
-
-        if any(not isinstance(pair, PairRecord) for pair in pair_list):
-            raise TypeError(
-                "pairs must contain only PairRecord instances."
-            )
-
-        buffer = io.StringIO(newline="")
-        writer = csv.DictWriter(
-            buffer,
-            fieldnames=PAIR_EXPORT_FIELDS,
-            extrasaction="raise",
-            lineterminator="\n",
-        )
-        writer.writeheader()
-
-        for pair in pair_list:
-            writer.writerow(
-                {
-                    "pair_id": pair.pair_id,
-                    "sample_a_id": pair.sample_a_id,
-                    "sample_b_id": pair.sample_b_id,
-                    "label": pair.label,
-                    "pair_type": pair.pair_type.value,
-                    "split": pair.split.value,
-                    "source_a_id": pair.source_a_id,
-                    "source_b_id": pair.source_b_id,
-                    "problem_a_id": pair.problem_a_id,
-                    "problem_b_id": pair.problem_b_id,
-                    "generation_method": pair.generation_method,
-                    "created_seed": (
-                        ""
-                        if pair.created_seed is None
-                        else pair.created_seed
-                    ),
-                }
-            )
-
-        return buffer.getvalue()
+        return serialize_pair_payload(pairs).decode("utf-8")
 
     @staticmethod
     def ensure_export_allowed(
@@ -106,6 +74,44 @@ class FinalDatasetExporter:
             )
 
     @staticmethod
+    def _validate_persistence_outcome(
+        result: PersistenceResult,
+    ) -> PersistenceResult:
+        if result.status is PersistenceStatus.COMMIT_UNKNOWN:
+            raise FinalDatasetExportError(
+                result,
+                "commit outcome is unknown; do not retry automatically.",
+            )
+
+        if result.status is PersistenceStatus.VERIFY_FAILED:
+            raise FinalDatasetExportError(
+                result,
+                "committed artifact verification failed.",
+            )
+
+        if result.status not in (
+            PersistenceStatus.COMMITTED,
+            PersistenceStatus.COMMITTED_WITH_WARNINGS,
+        ):
+            raise FinalDatasetExportError(
+                result,
+                result.primary_error or "export was not committed.",
+            )
+
+        if (
+            result.commit_state is not CommitState.COMMITTED
+            or result.verification_state is not VerificationState.PASSED
+            or not result.verified
+        ):
+            raise FinalDatasetExportError(
+                result,
+                "export did not satisfy the required commit and "
+                "verification checks.",
+            )
+
+        return result
+
+    @staticmethod
     def export_csv(
         pairs: Iterable[PairRecord],
         validation_report: FinalDatasetValidationReport,
@@ -113,6 +119,8 @@ class FinalDatasetExporter:
         destination: str | Path,
         authorized_root: str | Path,
         collision_mode: CollisionMode,
+        config_fingerprint: str,
+        contract_version: str = FINAL_DATASET_CONTRACT_VERSION,
         allow_warnings: bool = False,
     ) -> PersistenceResult:
         FinalDatasetExporter.ensure_export_allowed(
@@ -121,10 +129,38 @@ class FinalDatasetExporter:
         )
 
         pair_list = tuple(pairs)
-        csv_payload = (
-            FinalDatasetExporter.serialize_pairs(pair_list)
-            .encode("utf-8")
-        )
+        if (
+            not isinstance(config_fingerprint, str)
+            or len(config_fingerprint) != 64
+            or any(
+                character not in "0123456789abcdef"
+                for character in config_fingerprint
+            )
+        ):
+            raise ValueError(
+                "config_fingerprint must be a lowercase SHA-256 digest."
+            )
+        if validation_report.config_fingerprint != config_fingerprint:
+            raise ValueError(
+                "Export blocked: validation config fingerprint mismatch."
+            )
+        if (
+            not isinstance(contract_version, str)
+            or validation_report.contract_version != contract_version
+        ):
+            raise ValueError(
+                "Export blocked: dataset contract version mismatch."
+            )
+
+        csv_payload = serialize_pair_payload(pair_list)
+        actual_fingerprint = hashlib.sha256(csv_payload).hexdigest()
+        if (
+            not validation_report.dataset_fingerprint
+            or actual_fingerprint != validation_report.dataset_fingerprint
+        ):
+            raise ValueError(
+                "Export blocked: validated dataset fingerprint mismatch."
+            )
 
         expected_count = len(pair_list)
 
@@ -155,7 +191,7 @@ class FinalDatasetExporter:
             except (OSError, UnicodeDecodeError, csv.Error):
                 return False
 
-        return SafePersistence.persist_bytes(
+        result = SafePersistence.persist_bytes(
             destination=Path(destination),
             payload=csv_payload,
             authorized_root=Path(authorized_root),
@@ -163,3 +199,4 @@ class FinalDatasetExporter:
             validator=validate_csv_artifact,
             verification_required=True,
         )
+        return FinalDatasetExporter._validate_persistence_outcome(result)

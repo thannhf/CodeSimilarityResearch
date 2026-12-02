@@ -5,6 +5,10 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
+from src.data.canonical_metadata import (
+    CanonicalMetadataError,
+    normalize_language,
+)
 from src.data.pair_validation_models import (
     PairValidationIssue,
     PairValidationReport,
@@ -20,6 +24,7 @@ REQUIRED_FIELDS = (
     "label",
     "pair_type",
     "split",
+    "language",
     "source_a_id",
     "source_b_id",
     "problem_a_id",
@@ -68,24 +73,86 @@ class PairSchemaReferenceValidator:
         return cls._get(metadata, field)
 
     @classmethod
-    def _expected_source_id(cls, metadata: Any, sample_id: str):
-        """
-        Source lineage normalization:
-        - source_id, if already normalized
-        - original_sample_id, for generated variants
-        - sample_id, for original samples
-        """
-        source_id = cls._metadata_value(metadata, "source_id")
-        if source_id is not None:
-            return source_id
+    def _expected_source_id(cls, metadata: Any):
+        return cls._metadata_value(metadata, "source_id")
 
+    @classmethod
+    def _validate_endpoint_metadata(
+        cls,
+        metadata: Any,
+        pair_id: str,
+        endpoint: str,
+    ) -> list[PairValidationIssue]:
+        issues: list[PairValidationIssue] = []
+
+        problem_id = cls._metadata_value(metadata, "problem_id")
+        if not isinstance(problem_id, str) or not problem_id.strip():
+            issues.append(
+                cls._issue(
+                    "REFERENCE_METADATA_PROBLEM_MISSING",
+                    f"sample_{endpoint} metadata requires a non-empty problem_id",
+                    pair_id,
+                    f"sample_{endpoint}_problem_id",
+                )
+            )
+
+        split = cls._metadata_value(metadata, "split")
+        if not isinstance(split, str) or split not in VALID_SPLITS:
+            issues.append(
+                cls._issue(
+                    "REFERENCE_METADATA_SPLIT_INVALID",
+                    f"sample_{endpoint} metadata has missing or invalid split",
+                    pair_id,
+                    f"sample_{endpoint}_split",
+                )
+            )
+
+        source_id = cls._metadata_value(metadata, "source_id")
         original_sample_id = cls._metadata_value(
             metadata, "original_sample_id"
         )
-        if original_sample_id is not None:
-            return original_sample_id
 
-        return sample_id
+        if not isinstance(source_id, str) or not source_id.strip():
+            issues.append(
+                cls._issue(
+                    "REFERENCE_METADATA_SOURCE_INVALID",
+                    f"sample_{endpoint} metadata requires a non-empty source_id",
+                    pair_id,
+                    f"sample_{endpoint}_source_id",
+                )
+            )
+
+        for field, value in (
+            ("source_id", source_id),
+            ("original_sample_id", original_sample_id),
+        ):
+            if value is not None and (
+                not isinstance(value, str) or not value.strip()
+            ):
+                issues.append(
+                    cls._issue(
+                        "REFERENCE_METADATA_SOURCE_INVALID",
+                        f"sample_{endpoint} metadata has invalid {field}",
+                        pair_id,
+                        f"sample_{endpoint}_{field}",
+                    )
+                )
+
+        if (
+            original_sample_id is not None
+            and source_id == original_sample_id
+        ):
+            issues.append(
+                cls._issue(
+                    "REFERENCE_METADATA_SOURCE_INVALID",
+                    f"sample_{endpoint} source_id must be distinct from "
+                    "original_sample_id",
+                    pair_id,
+                    f"sample_{endpoint}_source_id",
+                )
+            )
+
+        return issues
 
     @staticmethod
     def _issue(
@@ -146,6 +213,7 @@ class PairSchemaReferenceValidator:
             "sample_b_id",
             "pair_type",
             "split",
+            "language",
             "source_a_id",
             "source_b_id",
             "problem_a_id",
@@ -165,6 +233,19 @@ class PairSchemaReferenceValidator:
                         field,
                     )
                 )
+
+        language = self._get(pair, "language")
+        try:
+            normalize_language(language)
+        except CanonicalMetadataError:
+            issues.append(
+                self._issue(
+                    "SCHEMA_INVALID_LANGUAGE",
+                    "language must be C or CPP.",
+                    pair_id,
+                    "language",
+                )
+            )
 
         # -------------------------
         # 3. Label
@@ -195,7 +276,16 @@ class PairSchemaReferenceValidator:
         # -------------------------
         pair_type = self._get(pair, "pair_type")
 
-        if isinstance(pair_type, str) and pair_type not in VALID_PAIR_TYPES:
+        if not isinstance(pair_type, str):
+            issues.append(
+                self._issue(
+                    "SCHEMA_INVALID_PAIR_TYPE",
+                    "pair_type must be a string with value positive or negative",
+                    pair_id,
+                    "pair_type",
+                )
+            )
+        elif pair_type not in VALID_PAIR_TYPES:
             issues.append(
                 self._issue(
                     "SCHEMA_INVALID_PAIR_TYPE",
@@ -312,8 +402,15 @@ class PairSchemaReferenceValidator:
         # 10. Metadata consistency
         # -------------------------
         if metadata_a is not None:
+            issues.extend(
+                self._validate_endpoint_metadata(
+                    metadata_a,
+                    pair_id,
+                    "a",
+                )
+            )
             expected_source_a = self._expected_source_id(
-                metadata_a, sample_a_id
+                metadata_a
             )
             expected_problem_a = self._metadata_value(
                 metadata_a, "problem_id"
@@ -360,8 +457,15 @@ class PairSchemaReferenceValidator:
                 )
 
         if metadata_b is not None:
+            issues.extend(
+                self._validate_endpoint_metadata(
+                    metadata_b,
+                    pair_id,
+                    "b",
+                )
+            )
             expected_source_b = self._expected_source_id(
-                metadata_b, sample_b_id
+                metadata_b
             )
             expected_problem_b = self._metadata_value(
                 metadata_b, "problem_id"

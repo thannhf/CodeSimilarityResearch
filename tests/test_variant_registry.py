@@ -6,6 +6,7 @@ import pytest
 
 from src.data.variant_registry import (
     DuplicateVariantError,
+    VariantRegistryHashError,
     VariantRegistry,
     VariantRegistryRecord,
     VariantRegistrySchemaError,
@@ -117,7 +118,7 @@ def test_registry_rejects_hash_mismatch(tmp_path):
         source_hash="0" * 64,
     )
 
-    with pytest.raises(VariantRegistrySchemaError):
+    with pytest.raises(VariantRegistryHashError):
         registry.register(record)
 
 
@@ -140,7 +141,7 @@ def test_registry_rejects_missing_source_file(tmp_path):
 
     record = make_record(missing_source)
 
-    with pytest.raises(VariantRegistrySchemaError):
+    with pytest.raises(VariantRegistryHashError):
         registry.register(record)
 
 

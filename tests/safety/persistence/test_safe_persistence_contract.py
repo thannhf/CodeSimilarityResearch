@@ -475,7 +475,8 @@ def test_persist_bytes_replace_succeeds_then_raises(
 
     def replace_then_raise(source, target, *args, **kwargs):
         original_replace(source, target, *args, **kwargs)
-        raise OSError("Simulated error after successful replace.")
+        if target == destination:
+            raise OSError("Simulated error after successful replace.")
 
     monkeypatch.setattr(
         "src.safety.persistence_temp.os.replace",

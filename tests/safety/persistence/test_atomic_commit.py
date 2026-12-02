@@ -90,6 +90,39 @@ def test_replace_commit_succeeds_and_replaces_existing_content(tmp_path):
         ownership.path.unlink(missing_ok=True)
 
 
+def test_commit_rejects_content_changed_after_gate(tmp_path):
+    destination = tmp_path / "artifact.bin"
+    payload = b"original-content"
+    ownership = create_owned_temp_file(destination)
+
+    try:
+        bytes_written = write_owned_temp_bytes(ownership, payload)
+        sync_owned_temp_file(ownership)
+        gate = evaluate_pre_commit_gate(
+            ownership=ownership,
+            expected_bytes=len(payload),
+            bytes_written=bytes_written,
+            sync_completed=True,
+        )
+        assert gate.allowed
+
+        ownership.path.write_bytes(b"tampered-content")
+        result = commit_owned_temp_file(
+            ownership=ownership,
+            destination=destination,
+            mode=AtomicCommitMode.REPLACE,
+            gate=gate,
+        )
+
+        assert result.outcome is AtomicCommitOutcome.NOT_COMMITTED
+        assert isinstance(result.error, RuntimeError)
+        assert "changed after" in str(result.error)
+        assert not destination.exists()
+        assert ownership.path.read_bytes() == b"tampered-content"
+    finally:
+        os.close(ownership.fd)
+        ownership.path.unlink(missing_ok=True)
+
 
 def test_fail_if_exists_commit_does_not_overwrite_existing_destination(
     tmp_path,
@@ -1034,7 +1067,6 @@ def test_temp_path_hardlink_substitution_before_verification_is_blocked(
 
 def test_temp_content_mutation_after_gate_before_commit(
     tmp_path,
-    monkeypatch,
 ):
     destination = tmp_path / "artifact.bin"
 
@@ -1042,16 +1074,6 @@ def test_temp_content_mutation_after_gate_before_commit(
     mutated_payload = b"X" * len(owned_payload)
 
     ownership = create_owned_temp_file(destination)
-    real_link = os.link
-    mutation_calls = []
-
-    def mutate_content_then_link(src, dst, *args, **kwargs):
-        mutation_calls.append((src, dst))
-
-        # Preserve pathname and file identity, but mutate content.
-        Path(src).write_bytes(mutated_payload)
-
-        return real_link(src, dst, *args, **kwargs)
 
     try:
         bytes_written = write_owned_temp_bytes(
@@ -1069,7 +1091,7 @@ def test_temp_content_mutation_after_gate_before_commit(
 
         assert gate.state is PreCommitGateState.PASSED
 
-        monkeypatch.setattr(os, "link", mutate_content_then_link)
+        ownership.path.write_bytes(mutated_payload)
 
         result = commit_owned_temp_file(
             ownership=ownership,
@@ -1078,15 +1100,11 @@ def test_temp_content_mutation_after_gate_before_commit(
             gate=gate,
         )
 
-        # Characterize content-integrity exposure at mutation boundary.
-        assert result.outcome is AtomicCommitOutcome.COMMITTED
-        assert destination.exists()
-        assert destination.read_bytes() == mutated_payload
-        assert destination.read_bytes() != owned_payload
-        assert len(mutation_calls) == 1
+        assert result.outcome is AtomicCommitOutcome.NOT_COMMITTED
+        assert not destination.exists()
+        assert ownership.path.read_bytes() == mutated_payload
 
     finally:
-        monkeypatch.undo()
         os.close(ownership.fd)
         ownership.path.unlink(missing_ok=True)
 
@@ -1120,19 +1138,10 @@ def test_temp_content_mutation_after_sync_before_gate(
             sync_completed=True,
         )
 
-        # Characterize whether the gate accepts same-length mutation.
-        assert gate.state is PreCommitGateState.PASSED
-
-        result = commit_owned_temp_file(
-            ownership=ownership,
-            destination=destination,
-            mode=AtomicCommitMode.FAIL_IF_EXISTS,
-            gate=gate,
-        )
-
-        assert result.outcome is AtomicCommitOutcome.COMMITTED
-        assert destination.read_bytes() == mutated_payload
-        assert destination.read_bytes() != owned_payload
+        assert gate.state is PreCommitGateState.DENIED
+        assert gate.reason is PreCommitDenialReason.CONTENT_MISMATCH
+        assert not destination.exists()
+        assert ownership.path.read_bytes() == mutated_payload
 
     finally:
         os.close(ownership.fd)
@@ -1476,9 +1485,9 @@ def test_stale_gate_reuse_after_temp_content_mutation(
             gate=gate,
         )
 
-        assert result.outcome is AtomicCommitOutcome.COMMITTED
-        assert destination.read_bytes() == mutated_payload
-        assert destination.read_bytes() != original_payload
+        assert result.outcome is AtomicCommitOutcome.NOT_COMMITTED
+        assert not destination.exists()
+        assert ownership.path.read_bytes() == mutated_payload
 
     finally:
         os.close(ownership.fd)

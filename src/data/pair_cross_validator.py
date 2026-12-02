@@ -6,9 +6,11 @@ from dataclasses import dataclass
 from typing import Any
 
 from src.data.pair_validation_models import (
+    PairValidationExecutionError,
     PairValidationIssue,
     PairValidationReport,
     PairValidationResult,
+    ValidationSeverity,
 )
 from src.data.pair_schema_reference_validator import (
     PairSchemaReferenceValidator,
@@ -19,6 +21,9 @@ from src.data.pair_semantic_validator import (
 from src.data.pair_integrity_validator import (
     PairIntegrityValidator,
 )
+from src.data.dataset_language_contract_validator import (
+    DatasetLanguageContractValidator,
+)
 
 
 @dataclass(frozen=True)
@@ -28,10 +33,11 @@ class PairCrossValidationConfig:
 
 class PairCrossValidator:
     """
-    Coordinates schema/reference, semantic, and integrity validation.
+    Coordinates schema/reference, semantic, integrity, and dataset-language
+    validation.
 
-    This class only aggregates validation issues. It does not repair,
-    filter, or mutate pairs.
+    Validation issues and execution errors are aggregated separately.
+    Input pairs are not repaired, filtered, or mutated.
     """
 
     def __init__(
@@ -40,6 +46,7 @@ class PairCrossValidator:
         schema_validator: PairSchemaReferenceValidator | None = None,
         semantic_validator: PairSemanticValidator | None = None,
         integrity_validator: PairIntegrityValidator | None = None,
+        contract_validator: DatasetLanguageContractValidator | None = None,
     ) -> None:
         self.config = config or PairCrossValidationConfig()
 
@@ -52,6 +59,9 @@ class PairCrossValidator:
         self.integrity_validator = (
             integrity_validator or PairIntegrityValidator()
         )
+        self.contract_validator = (
+            contract_validator or DatasetLanguageContractValidator()
+        )
 
     @staticmethod
     def _get(record: Any, key: str, default=None):
@@ -59,10 +69,41 @@ class PairCrossValidator:
             return record.get(key, default)
         return getattr(record, key, default)
 
+    @classmethod
+    def _pair_id(cls, pair: Any) -> str | None:
+        pair_id = cls._get(pair, "pair_id")
+        if isinstance(pair_id, str) and pair_id.strip():
+            return pair_id
+        return None
+
+    @classmethod
+    def _execution_issue(
+        cls,
+        pair_id: str,
+        error: PairValidationExecutionError,
+    ) -> PairValidationIssue:
+        details = (
+            ("validator_name", error.validator_name),
+            ("exception_type", error.exception_type),
+            ("exception_message", error.message),
+        )
+
+        return PairValidationIssue(
+            rule_id="VALIDATOR_EXECUTION_ERROR",
+            severity=ValidationSeverity.ERROR,
+            message=(
+                f"Validator '{error.validator_name}' failed to execute: "
+                f"{error.exception_type}: {error.message}"
+            ),
+            pair_id=pair_id,
+            details=details,
+        )
+
     @staticmethod
     def _aggregate_reports(
         reports: Sequence[PairValidationReport],
         validator_version: str,
+        execution_errors: Sequence[PairValidationExecutionError] = (),
     ) -> PairValidationReport:
         issues_by_pair_id: dict[
             str, list[PairValidationIssue]
@@ -85,6 +126,7 @@ class PairCrossValidator:
         return PairValidationReport.from_results(
             results,
             validator_version=validator_version,
+            execution_errors=execution_errors,
         )
 
     def validate_pair(
@@ -95,9 +137,6 @@ class PairCrossValidator:
         screening_records: Mapping | None = None,
         duplicate_groups: Mapping | None = None,
     ) -> PairValidationResult:
-        """
-        Validate a single pair using all three validators.
-        """
         report = self.validate_batch(
             pairs=[pair],
             samples=samples,
@@ -106,14 +145,45 @@ class PairCrossValidator:
             duplicate_groups=duplicate_groups,
         )
 
-        if report.pair_results:
-            return report.pair_results[0]
+        pair_id = self._pair_id(pair)
 
-        pair_id = self._get(pair, "pair_id") or "__invalid_pair_id__"
+        if pair_id is None:
+            pair_id = "__invalid_pair_id__"
+
+        for result in report.pair_results:
+            if result.pair_id == pair_id:
+                execution_issues = tuple(
+                    self._execution_issue(pair_id, error)
+                    for error in report.execution_errors
+                )
+
+                return PairValidationResult(
+                    pair_id=pair_id,
+                    issues=result.issues + execution_issues,
+                )
+
+        # An empty or incomplete report is never silently treated as PASS.
+        issues = tuple(
+            self._execution_issue(pair_id, error)
+            for error in report.execution_errors
+        )
+
+        if not issues:
+            issues = (
+                PairValidationIssue(
+                    rule_id="VALIDATION_RESULT_MISSING",
+                    severity=ValidationSeverity.ERROR,
+                    message=(
+                        "Cross-validator completed without producing "
+                        "a result for the requested pair"
+                    ),
+                    pair_id=pair_id,
+                ),
+            )
 
         return PairValidationResult(
             pair_id=pair_id,
-            issues=(),
+            issues=issues,
         )
 
     def validate_batch(
@@ -124,42 +194,82 @@ class PairCrossValidator:
         screening_records: Mapping | None = None,
         duplicate_groups: Mapping | None = None,
     ) -> PairValidationReport:
-        """
-        Run all validators and aggregate their issues.
-
-        The input pairs are not modified and are not filtered.
-        """
-        screening_records = screening_records or {}
-        duplicate_groups = duplicate_groups or {}
-
-        # 1. Schema and sample-reference validation
-        schema_report = self.schema_validator.validate_batch(
-            pairs=pairs,
-            samples=samples,
+        screening_records = (
+            {} if screening_records is None else screening_records
+        )
+        duplicate_groups = (
+            {} if duplicate_groups is None else duplicate_groups
         )
 
-        # 2. Positive/negative semantic validation
-        semantic_report = self.semantic_validator.validate_batch(
-            pairs=pairs,
-            samples=samples,
-            variants=variants,
-            screening_records=screening_records,
-            duplicate_groups=duplicate_groups,
+        validator_calls = (
+            (
+                "PairSchemaReferenceValidator",
+                self.schema_validator.validate_batch,
+                {
+                    "pairs": pairs,
+                    "samples": samples,
+                },
+            ),
+            (
+                "PairSemanticValidator",
+                self.semantic_validator.validate_batch,
+                {
+                    "pairs": pairs,
+                    "samples": samples,
+                    "variants": variants,
+                    "screening_records": screening_records,
+                    "duplicate_groups": duplicate_groups,
+                },
+            ),
+            (
+                "PairIntegrityValidator",
+                self.integrity_validator.validate_batch,
+                {
+                    "pairs": pairs,
+                    "samples": samples,
+                    "duplicate_groups": duplicate_groups,
+                },
+            ),
+            (
+                "DatasetLanguageContractValidator",
+                self.contract_validator.validate_batch,
+                {
+                    "pairs": pairs,
+                    "samples": samples,
+                },
+            ),
         )
 
-        # 3. Pair identity, duplicates, split/group integrity
-        integrity_report = self.integrity_validator.validate_batch(
-            pairs=pairs,
-            samples=samples,
-            duplicate_groups=duplicate_groups,
-        )
+        reports: list[PairValidationReport] = []
+        execution_errors: list[PairValidationExecutionError] = []
 
-        # 4. Aggregate all issues
-        return self._aggregate_reports(
-            reports=[
-                schema_report,
-                semantic_report,
-                integrity_report,
-            ],
+        for validator_name, validate_method, kwargs in validator_calls:
+            try:
+                report = validate_method(**kwargs)
+
+                if not isinstance(report, PairValidationReport):
+                    raise TypeError(
+                        f"{validator_name} returned "
+                        f"{type(report).__name__}, expected PairValidationReport"
+                    )
+
+                reports.append(report)
+
+            except Exception as exc:
+                execution_errors.append(
+                    PairValidationExecutionError(
+                        validator_name=validator_name,
+                        exception_type=type(exc).__name__,
+                        message=str(exc) or repr(exc),
+                    )
+                )
+
+        # Preserve successful validator reports even when another validator fails.
+        # Execution errors force aggregate status to FAIL.
+        aggregate = self._aggregate_reports(
+            reports=reports,
             validator_version=self.config.validator_version,
+            execution_errors=execution_errors,
         )
+
+        return aggregate

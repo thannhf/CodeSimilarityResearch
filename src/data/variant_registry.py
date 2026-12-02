@@ -36,6 +36,11 @@ class VariantRegistryError(Exception):
 class VariantRegistrySchemaError(VariantRegistryError):
     """Invalid registry schema or record."""
 
+
+class VariantRegistryHashError(VariantRegistrySchemaError):
+    """Variant source is missing or its content hash does not match."""
+
+
 class DuplicateVariantError(VariantRegistryError):
     """Variant ID already exists in registry."""
 
@@ -232,14 +237,14 @@ class VariantRegistry:
         source_file = Path(record.source_path)
 
         if not source_file.is_file():
-            raise VariantRegistrySchemaError(
+            raise VariantRegistryHashError(
                 f"Variant source file does not exist: {source_file}"
             )
 
         actual_hash = self.compute_sha256(source_file)
 
         if actual_hash != record.source_hash:
-            raise VariantRegistrySchemaError(
+            raise VariantRegistryHashError(
                 "source_hash does not match variant source file."
             )
 

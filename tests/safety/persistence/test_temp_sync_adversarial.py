@@ -148,3 +148,21 @@ def test_sync_failure_preserves_temp_destination_and_fd(
         assert fsync_calls == [temp.fd]
     finally:
         cleanup_temp(temp)
+
+
+def test_sync_rejects_content_changed_during_fsync(tmp_path, monkeypatch):
+    temp = create_owned_temp_file(tmp_path / "destination.bin")
+    write_owned_temp_bytes(temp, b"original-data")
+
+    def tampering_fsync(fd):
+        temp.path.write_bytes(b"tampered-data")
+
+    monkeypatch.setattr(os, "fsync", tampering_fsync)
+
+    try:
+        with pytest.raises(TempSyncError, match="content changed"):
+            sync_owned_temp_file(temp)
+
+        assert temp.path.read_bytes() == b"tampered-data"
+    finally:
+        cleanup_temp(temp)

@@ -29,6 +29,7 @@ class VariantGenerationRunSummary:
     errors: list[dict[str, Any]]
     started_at: str
     finished_at: str
+    samples_partial: int = 0
 
     @property
     def error_count(self) -> int:
@@ -58,23 +59,84 @@ class VariantGenerationRunSummaryBuilder:
             timezone.utc
         ).isoformat()
 
-        errors = [
-            {
+        errors = []
+        for error in batch_result.errors:
+            serialized_error = {
                 "sample_id": error.sample_id,
                 "error_type": error.error_type,
                 "message": error.message,
             }
-            for error in batch_result.errors
-        ]
+            persistence_failures = []
+            for failure in getattr(error, "persistence_failures", ()):
+                details = getattr(failure, "error_details", None)
+                if details is None:
+                    persistence_failures.append(
+                        {
+                            "variant_id": getattr(
+                                failure,
+                                "variant_id",
+                                None,
+                            ),
+                            "error": getattr(failure, "error", None),
+                        }
+                    )
+                    continue
+                cause = details.cause
+                persistence_failures.append(
+                    {
+                        "variant_id": getattr(
+                            failure,
+                            "variant_id",
+                            None,
+                        ),
+                        "state": getattr(
+                            getattr(failure, "state", None),
+                            "value",
+                            getattr(failure, "state", None),
+                        ),
+                        "written": getattr(failure, "written", None),
+                        "registered": getattr(failure, "registered", None),
+                        "error": getattr(failure, "error", None),
+                        "error_details": {
+                            "error_type": details.error_type,
+                            "stage": getattr(
+                                details.stage,
+                                "value",
+                                details.stage,
+                            ),
+                            "transaction_id": details.transaction_id,
+                            "artifact_path": details.artifact_path,
+                            "message": details.message,
+                            "cause_type": (
+                                type(cause).__name__
+                                if cause is not None
+                                else None
+                            ),
+                            "cause_message": (
+                                str(cause) if cause is not None else None
+                            ),
+                        },
+                    }
+                )
+            if persistence_failures:
+                serialized_error["persistence_failures"] = (
+                    persistence_failures
+                )
+            errors.append(serialized_error)
+
+        status = batch_result.status
+        if status == "COMPLETED":
+            status = "SUCCESS"
 
         return VariantGenerationRunSummary(
             dataset=dataset,
             split=split,
             master_seed=batch_result.master_seed,
-            status=batch_result.status,
+            status=status,
             samples_processed=batch_result.samples_processed,
             samples_succeeded=batch_result.samples_succeeded,
             samples_failed=batch_result.samples_failed,
+            samples_partial=getattr(batch_result, "samples_partial", 0),
             variants_written=batch_result.variants_written,
             variants_registered=batch_result.variants_registered,
             success_rate=batch_result.success_rate,

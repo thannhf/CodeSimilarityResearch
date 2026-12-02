@@ -72,6 +72,18 @@ Reported checks after change:
 
 **Important:** these are targeted test reports, not a full-suite run, formal proof, or complete security audit.
 
+### Durable file-transaction journal
+- Each transaction writes a sidecar journal beside its destination and retains the terminal record.
+- Journal snapshots store the transaction ID, destination, expected SHA-256, collision mode, state, and the staged temp path plus device/inode identity.
+- Legal progression is `PREPARED -> COMMITTING -> COMMITTED | NOT_COMMITTED | OUTCOME_UNKNOWN`; journal snapshots are written to a unique sibling temp file, fsynced, and atomically replaced.
+- `SafePersistence.persist_bytes()` acquires a persistent per-directory process lock and runs recovery before creating a transaction temp. `recover_transaction_journals(directory)` is also available for explicit startup diagnostics.
+- A recovered `PREPARED` record becomes `NOT_COMMITTED`; `COMMITTING` becomes `OUTCOME_UNKNOWN`. Recovery never retries, blocks a new write to a destination with unresolved `OUTCOME_UNKNOWN`, and never infers `COMMITTED` from destination contents or matching hashes.
+- Recovery reports transaction classifications, orphan journal/artifact temps, cleanup outcomes, and unresolved paths. It cleans an artifact temp only when a terminal transaction state, persisted transaction ownership, file identity, and expected content hash all verify; otherwise it preserves the file.
+- Corrupt journals or recovery failures stop the writer before it creates a temp. Orphan journal temps and artifact temps without verifiable journal ownership are preserved and reported.
+- A crash during a snapshot update leaves either the prior snapshot or the complete replacement; orphan journal temp files are preserved for diagnosis.
+- Directory fsync is attempted where supported. On platforms that report it unsupported (currently Windows), persistence reports partial durability; power-loss durability of the directory entry is not claimed.
+- Terminal journal records are retained; pruning is intentionally not automatic.
+
 ## 4. Security findings / incomplete items — DO NOT FORGET
 
 Security is paused with known open issues. Track these as unfinished, not resolved.

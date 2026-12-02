@@ -1,12 +1,9 @@
-
 import pytest
-
 from src.data.pair_models import PairRecord, PairSplit, PairType
 from src.data.pair_candidate_partitioner import (
     PairCandidatePartition,
     PairCandidatePartitioner,
 )
-
 
 def make_pair(
     pair_id,
@@ -217,4 +214,59 @@ def test_partition_result_rejects_duplicate_sample_pairs():
             validation_negative_count=0,
             test_positive_count=0,
             test_negative_count=0,
+        )
+
+@pytest.mark.parametrize("invalid_total", [True, 5.0])
+def test_partition_result_rejects_non_integer_total_count(
+    invalid_total,
+):
+    with pytest.raises(TypeError, match="total_count must be an integer"):
+        PairCandidatePartition(
+            train_pairs=(),
+            validation_pairs=(),
+            test_pairs=(),
+            total_count=invalid_total,
+            train_positive_count=0,
+            train_negative_count=0,
+            validation_positive_count=0,
+            validation_negative_count=0,
+            test_positive_count=0,
+            test_negative_count=0,
+        )
+
+
+@pytest.mark.parametrize(
+    "count_field",
+    [
+        "train_positive_count",
+        "train_negative_count",
+        "validation_positive_count",
+        "validation_negative_count",
+        "test_positive_count",
+        "test_negative_count",
+    ],
+)
+
+@pytest.mark.parametrize("invalid_count", [True, 0.0])
+def test_partition_result_rejects_non_integer_pair_counts(
+    count_field,
+    invalid_count,
+):
+    counts = {
+        "train_positive_count": 0,
+        "train_negative_count": 0,
+        "validation_positive_count": 0,
+        "validation_negative_count": 0,
+        "test_positive_count": 0,
+        "test_negative_count": 0,
+    }
+    counts[count_field] = invalid_count
+
+    with pytest.raises(TypeError, match="pair counts must be integers"):
+        PairCandidatePartition(
+            train_pairs=(),
+            validation_pairs=(),
+            test_pairs=(),
+            total_count=0,
+            **counts,
         )

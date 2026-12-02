@@ -21,6 +21,7 @@ class TempCreationError(Exception):
     """Raised when a transaction temp file cannot be safely created."""
 
 
+
 if os.name == "nt":
     _kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
 
@@ -36,10 +37,50 @@ if os.name == "nt":
     )
     _CreateFileW.restype = wintypes.HANDLE
 
+    _SetFileInformationByHandle = (
+        _kernel32.SetFileInformationByHandle
+    )
+    _SetFileInformationByHandle.argtypes = (
+        wintypes.HANDLE,
+        wintypes.DWORD,
+        wintypes.LPVOID,
+        wintypes.DWORD,
+    )
+    _SetFileInformationByHandle.restype = wintypes.BOOL
+
+    _CloseHandle = _kernel32.CloseHandle
+    _CloseHandle.argtypes = (wintypes.HANDLE,)
+    _CloseHandle.restype = wintypes.BOOL
+
+    _ReOpenFile = _kernel32.ReOpenFile
+    _ReOpenFile.argtypes = (
+        wintypes.HANDLE,
+        wintypes.DWORD,
+        wintypes.DWORD,
+        wintypes.DWORD,
+    )
+    _ReOpenFile.restype = wintypes.HANDLE
+
+    class _FILE_RENAME_INFO(ctypes.Structure):
+        _fields_ = (
+            ("ReplaceIfExists", wintypes.BOOLEAN),
+            ("RootDirectory", wintypes.HANDLE),
+            ("FileNameLength", wintypes.DWORD),
+            ("FileName", wintypes.WCHAR * 1),
+        )
+
+    FILE_RENAME_INFO_CLASS = 3
+
+    FILE_SHARE_READ = 0x00000001
+    FILE_SHARE_WRITE = 0x00000002
+    FILE_SHARE_DELETE = 0x00000004
+
+    DELETE_ACCESS = 0x00010000
 
     def _windows_create_temp_fd(path: Path) -> int:
         GENERIC_READ = 0x80000000
         GENERIC_WRITE = 0x40000000
+        DELETE = 0x00010000
 
         FILE_SHARE_READ = 0x00000001
         FILE_SHARE_WRITE = 0x00000002
@@ -61,8 +102,7 @@ if os.name == "nt":
         INVALID_HANDLE_VALUE = ctypes.c_void_p(-1).value
 
         if handle == INVALID_HANDLE_VALUE:
-            error_code = ctypes.get_last_error()
-            raise ctypes.WinError(error_code)
+            raise ctypes.WinError(ctypes.get_last_error())
 
         try:
             fd = msvcrt.open_osfhandle(
@@ -70,13 +110,10 @@ if os.name == "nt":
                 os.O_BINARY | os.O_RDWR,
             )
         except BaseException:
-            _kernel32.CloseHandle(handle)
+            _CloseHandle(handle)
             raise
 
-        # open_osfhandle takes ownership of the Windows handle
-        # on success. Do not CloseHandle again after this point.
         return fd
-
 
 @dataclass(frozen=True)
 class TempFileOwnership:
@@ -311,6 +348,30 @@ def verify_temp_ownership(
     )
 
 
+def _windows_open_directory_handle(directory: Path) -> wintypes.HANDLE:
+    if os.name != "nt":
+        raise OSError("Windows directory handles are unavailable.")
+
+    FILE_READ_ATTRIBUTES = 0x0080
+    OPEN_EXISTING = 3
+    FILE_FLAG_BACKUP_SEMANTICS = 0x02000000
+
+    handle = _CreateFileW(
+        str(directory),
+        FILE_READ_ATTRIBUTES,
+        FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+        None,
+        OPEN_EXISTING,
+        FILE_FLAG_BACKUP_SEMANTICS,
+        None,
+    )
+
+    invalid_handle = wintypes.HANDLE(-1).value
+    if handle == invalid_handle:
+        raise ctypes.WinError(ctypes.get_last_error())
+
+    return handle
+
 def cleanup_owned_temp_file(
     ownership: TempFileOwnership,
     *,
@@ -394,6 +455,34 @@ class TempWriteError(Exception):
 
 class TempSyncError(Exception):
     """Raised when syncing an owned temp file fails."""
+
+
+def _sha256_descriptor(fd: int) -> str:
+    """Hash the contents of an open descriptor without changing its offset."""
+    digest = hashlib.sha256()
+
+    if hasattr(os, "pread"):
+        offset = 0
+        while True:
+            chunk = os.pread(fd, 1024 * 1024, offset)
+            if not chunk:
+                break
+            digest.update(chunk)
+            offset += len(chunk)
+        return digest.hexdigest()
+
+    original_offset = os.lseek(fd, 0, os.SEEK_CUR)
+    try:
+        os.lseek(fd, 0, os.SEEK_SET)
+        while True:
+            chunk = os.read(fd, 1024 * 1024)
+            if not chunk:
+                break
+            digest.update(chunk)
+    finally:
+        os.lseek(fd, original_offset, os.SEEK_SET)
+
+    return digest.hexdigest()
 
 
 def write_owned_temp_bytes(
@@ -556,6 +645,23 @@ def sync_owned_temp_file(
                 "Failed to sync owned temp file."
             ) from exc
 
+        try:
+            actual_digest = _sha256_descriptor(ownership.fd)
+        except OSError as exc:
+            registered.sync_completed = False
+            raise TempSyncError(
+                "Failed to verify temp content after sync."
+            ) from exc
+
+        if not secrets.compare_digest(
+            actual_digest,
+            registered.payload_digest,
+        ):
+            registered.sync_completed = False
+            raise TempSyncError(
+                "Temp content changed before or during sync."
+            )
+
         registered.sync_completed = True
 
 
@@ -620,6 +726,7 @@ class PreCommitDenialReason(Enum):
     OWNERSHIP_NOT_VERIFIED = "ownership_not_verified"
     WRITE_NOT_COMPLETED = "write_not_completed"
     SYNC_NOT_COMPLETED = "sync_not_completed"
+    CONTENT_MISMATCH = "content_mismatch"
 
 
 @dataclass(frozen=True)
@@ -719,6 +826,23 @@ def evaluate_pre_commit_gate(
             return PreCommitGateResult(
                 state=PreCommitGateState.DENIED,
                 reason=PreCommitDenialReason.WRITE_NOT_COMPLETED,
+            )
+
+        try:
+            actual_digest = _sha256_descriptor(ownership.fd)
+        except OSError:
+            return PreCommitGateResult(
+                state=PreCommitGateState.DENIED,
+                reason=PreCommitDenialReason.CONTENT_MISMATCH,
+            )
+
+        if not secrets.compare_digest(
+            actual_digest,
+            registered.payload_digest,
+        ):
+            return PreCommitGateResult(
+                state=PreCommitGateState.DENIED,
+                reason=PreCommitDenialReason.CONTENT_MISMATCH,
             )
 
         token = secrets.token_urlsafe(32)
@@ -847,6 +971,40 @@ def commit_owned_temp_file(
                 error=RuntimeError(
                     "Temp ownership verification failed before commit: "
                     f"{verification.state.value}"
+                ),
+            )
+
+        try:
+            actual_digest = _sha256_descriptor(ownership.fd)
+        except OSError as exc:
+            return AtomicCommitResult(
+                outcome=AtomicCommitOutcome.NOT_COMMITTED,
+                mode=mode,
+                destination=destination,
+                error=exc,
+            )
+
+        if not secrets.compare_digest(
+            actual_digest,
+            gate.payload_digest,
+        ):
+            return AtomicCommitResult(
+                outcome=AtomicCommitOutcome.NOT_COMMITTED,
+                mode=mode,
+                destination=destination,
+                error=RuntimeError(
+                    "Temp content changed after pre-commit authorization."
+                ),
+            )
+
+        verification = verify_temp_ownership(ownership)
+        if verification.state is not OwnershipVerificationState.VERIFIED:
+            return AtomicCommitResult(
+                outcome=AtomicCommitOutcome.NOT_COMMITTED,
+                mode=mode,
+                destination=destination,
+                error=RuntimeError(
+                    "Temp ownership changed during final content verification."
                 ),
             )
 

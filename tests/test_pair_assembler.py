@@ -15,6 +15,7 @@ def make_pair(
     pair_type,
     pair_id=None,
     split="train",
+    language="CPP",
     generation_method="test",
 ):
     if pair_id is None:
@@ -30,6 +31,7 @@ def make_pair(
         label=label,
         pair_type=pair_type,
         split=split,
+        language=language,
         source_a_id=sample_a_id,
         source_b_id=sample_b_id,
         problem_a_id="1" if label == 1 else "1",
@@ -166,6 +168,22 @@ def test_duplicate_sample_pair_with_different_pair_ids_is_deduplicated():
     assert result.duplicate_pair_count == 1
 
 
+def test_duplicate_sample_pair_with_conflicting_languages_is_rejected():
+    pair = make_positive("s1", "v1", language="C")
+    conflicting = make_positive(
+        "v1",
+        "s1",
+        pair_id="pair_duplicate_cpp",
+        language="CPP",
+    )
+
+    with pytest.raises(ValueError, match="Conflicting languages"):
+        PairAssembler().assemble(
+            positive_pairs=[pair, conflicting],
+            negative_pairs=[],
+        )
+
+
 def test_conflicting_labels_for_same_sample_pair_raise_error():
     positive = make_positive("s1", "s2")
 
@@ -292,6 +310,7 @@ def test_assembler_accepts_dict_records():
         "label": 1,
         "pair_type": "positive",
         "split": "train",
+        "language": "CPP",
         "source_a_id": "s1",
         "source_b_id": "s1",
         "problem_a_id": "1",
@@ -307,6 +326,7 @@ def test_assembler_accepts_dict_records():
         "label": 0,
         "pair_type": "negative",
         "split": "test",
+        "language": "C",
         "source_a_id": "s2",
         "source_b_id": "s3",
         "problem_a_id": "2",
@@ -320,7 +340,6 @@ def test_assembler_accepts_dict_records():
     assert result.total_count == 2
     assert result.positive_count == 1
     assert result.negative_count == 1
-
 
 def test_duplicate_sample_pair_check_can_be_disabled():
     pair_a = make_positive("s1", "v1")
@@ -342,7 +361,6 @@ def test_duplicate_sample_pair_check_can_be_disabled():
     assert result.total_count == 2
     assert result.duplicate_pair_count == 0
 
-
 def test_duplicate_pair_id_check_can_be_disabled():
     pair_a = make_positive("s1", "v1", pair_id="custom_id")
     pair_b = make_positive("s2", "v2", pair_id="custom_id")
@@ -358,7 +376,6 @@ def test_duplicate_pair_id_check_can_be_disabled():
 
     assert result.total_count == 2
     assert result.duplicate_pair_count == 0
-
 
 def test_pair_type_label_consistency_check_can_be_disabled():
     unusual_pair = make_pair(
@@ -378,7 +395,6 @@ def test_pair_type_label_consistency_check_can_be_disabled():
 
     assert result.total_count == 1
     assert result.positive_count == 1
-
 
 def test_pair_type_enum_is_supported():
     class PairType(Enum):
