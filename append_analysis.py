@@ -1,0 +1,6 @@
+import os
+
+path = 'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213c_recovery/ROOT_CAUSE_ANALYSIS.md'
+
+with open(path, 'a') as f:
+    f.write("\n\n## Phase 2 — Identical Variant Contents (continued)\n\n### Finding: All 11 variant files are 0 bytes\n\n**Expected** (from task description):\n- Size: 16 bytes\n- SHA-256: `6b1724892ffa5b258476f6a93ca1a04c3abcab47ed827d8b57564c7f13fb7db0`\n\n**Actual** (from `os.stat()`):\n- All 11 files have size=0 bytes\n- File mode: `0o40777`\n- Files cannot be read via `open()` — PermissionError, but `os.stat()` succeeds\n\n### Finding: Expected SHA-256 doesn't match empty-bytes hash\n\n**SHA-256 of empty bytes**: `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` — does NOT match the expected `6b1724892ffa5b258476f6a93ca1a04c3abcab47ed827d8b57564c7f13fb7db0`.\n\n### Finding: Three variants have identical SHA-256\n\n| Variant ID | Original | Language | Problem | Transformation |\n|---|---|---|---|---|\n| `codenet_s771659151_v001` | s771659151 | C | p03107 | comments |\n| `codenet_s438444104_v001` | s438444104 | CPP | p01993 | comments |\n| `codenet_s970192396_v001` | s970192396 | CPP | p02448 | comments |\nAll three share SHA-256: `96dcb1ca7451956692c20edfd4ad1e14d2eb0945b61b1870c7e41d2043a37520`.\n")

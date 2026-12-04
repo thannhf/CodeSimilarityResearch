@@ -1,0 +1,12 @@
+pair_index,original_sample_id,variant_id,current_language,recovery_language,backup_language,language_consistency,notes
+1,s551934034,s551934034_v001,C,C,C,yes,All three agree: C
+2,s551934034,s551934034_v002,C,C,C,yes,All three agree: C
+3,s080797756,s080797756_v001,C,C,C,yes,All three agree: C
+4,s351133600,s351133600_v001,C,C,C,yes,All three agree: C
+5,s438444104,s438444104_v001,CPP,C,C,partial,Current says CPP; recovery and backup say C - critical discrepancy
+6,s295472243,s295472243_v001,C,C,C,yes,All three agree: C
+7,s771659151,s771659151_v001,C,C,C,yes,All three agree: C
+8,s350804296,s350804296_v001,CPP,C,C,partial,Current says CPP; recovery and backup say C - critical discrepancy
+9,s970192396,s970192396_v001,CPP,C,C,partial,Current says CPP; recovery and backup say C - critical discrepancy
+10,s966660853,s966660853_v001,CPP,C,C,partial,Current says CPP; recovery and backup say C - critical discrepancy
+11,s757445145,s757445145_v001,CPP,CPP,CPP,yes,All three agree: CPP

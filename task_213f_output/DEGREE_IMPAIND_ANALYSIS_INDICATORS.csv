@@ -1,0 +1,1 @@
+metric,value\ntotal_nodes,23\npositive_edges,11\nnegative_edges,30\nmean_total_degree,3.57\nmedian_total_degree,3\nstd_total_degree,1.44\nmin_total_degree,1\nmax_total_degree,6\ntop5_degree_fraction,0.3293\ntop10_degree_fraction,0.6098\n

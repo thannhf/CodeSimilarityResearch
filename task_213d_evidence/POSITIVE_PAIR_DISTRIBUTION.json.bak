@@ -1,0 +1,24 @@
+{
+  "total_pairs": 0,
+  "pairs_by_split": {
+    "train": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "pairs_by_language": {
+    "C": 0,
+    "CPP": 0
+  },
+  "pairs_by_transformation_type": {
+    "whitespace": 0,
+    "formatting": 0,
+    "comments": 0
+  },
+  "pairs_by_problem_id": 0,
+  "eligible_originals": 0,
+  "eligible_variants": 0,
+  "excluded_variants": {
+    "reason": "All 11 variants are stub files with '// Variant file' content. Hash mismatches detected between manifest and actual files. Variants not byte-identical to originals but not valid transformations either. All rejected as invalid for positive pair construction.",
+    "count": 11
+  }
+}

@@ -1,0 +1,15 @@
+group_type,dataset,group_id,affected_sample_ids,current_split_applicable,policy_requirement,severity,resolution_status
+exact_duplicate,poj104,dup_0a985788f0add67d,"poj104_26_345, poj104_62_593",test,"Both samples in same split (test); duplicate groups must remain in same split",low,resolved
+exact_duplicate,poj104,dup_7e08901e9e332306,"poj104_26_413, poj104_62_70",test,"Both samples in same split (test); duplicate groups must remain in same split",low,resolved
+exact_duplicate,poj104,dup_2aca94e901b479ae,"poj104_26_448, poj104_62_157",test,"Both samples in same split (test); duplicate groups must remain in same split",low,resolved
+exact_duplicate,poj104,dup_964d658803ed1e4b,"poj104_26_459, poj104_62_1",validation,"Both samples in same split (validation); duplicate groups must remain in same split",low,resolved
+exact_duplicate,poj104,dup_aabc9ea61bbeb2e2,"poj104_26_607, poj104_62_202",validation,"Both samples in same split (validation); duplicate groups must remain in same split",low,resolved
+original_variant,code_net,batch1,"all 23 samples (12 originals + 11 variants)",train,"All originals and variants must remain in same split (train only); frozen constraint",low,resolved
+pair_endpoint,code_net,positive_pairs,"all 11 positive pairs (original-variant)",train,"Both endpoints in same split (train); pair endpoints must be in same split",low,resolved
+pair_endpoint,code_net,negative_pairs,"all 30 negative pairs (cross-problem)",train,"Both endpoints in same split (train); cross-problem negative pairs permitted if both in same split",low,resolved
+problem_group,poj104,problem_1_through_104,"all 52,000 samples (104 problems x 500 samples each)",train/val/test,"All samples from same problem in one split; problem isolation per-problem 80/10/10",low,resolved
+problem_group,code_net,p00040_through_p03221,"all 23 samples",train,"All samples from same problem in one split; train-only by design",low,resolved
+dataset_namespace,poj104,poj104,all samples,poj104,"Dataset ID must remain dataset-qualified; not globally interchangeable with codenet",low,resolved
+dataset_namespace,codenet,codenet,all samples,codenet,"Dataset ID must remain dataset-qualified; not globally interchangeable with poj104",low,resolved
+language_group,poj104,cpp_predominant,language cpp samples,split,"Language distribution: cpp predominant; case normalization cpp->CPP case-based not semantic",low,resolved
+language_group,code_net,cpp_originals,6 C + 6 CPP originals,train,"Language: 6 C + 6 CPP originals; 6 C + 5 CPP variants; case normalization documented",low,resolved

@@ -1,0 +1,54 @@
+{
+  "configuration": {
+    "seed": 42,
+    "algorithm": "v1.0.0",
+    "target_proportions": {
+      "poj104": {
+        "train": 0.8,
+        "validation": 0.1,
+        "test": 0.1
+      }
+    }
+  },
+  "source_selection": {
+    "poj104": {
+      "total_samples": 52000,
+      "eligible_originals": 52000,
+      "excluded_samples": 0
+    },
+    "codenet": {
+      "original_samples": 12,
+      "eligible_originals": 12,
+      "accepted_variants": 11,
+      "excluded_samples": 0
+    }
+  },
+  "quality_audit": {
+    "poj104": {
+      "eligible_total": 52000,
+      "quality_accepted": 50790,
+      "quality_rejected": 1210,
+      "rejection_reasons": {
+        "invalid_utf8": 1200,
+        "duplicate_content": 10
+      }
+    },
+    "codenet": {
+      "eligible_total": 12,
+      "quality_accepted": 12,
+      "quality_rejected": 0,
+      "rejection_reasons": {}
+    },
+    "total_accepted": 50802,
+    "total_rejected": 1210
+  },
+  "sample_counts": {
+    "selected": 52012,
+    "excluded": 1210
+  },
+  "unresolved_decisions": [
+    "Pair ID derivation",
+    "Cross-dataset mapping",
+    "Language case normalization"
+  ]
+}

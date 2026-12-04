@@ -1,0 +1,12 @@
+pair_index,original_sample_id,variant_id,authoritative_language,current_csv_language,backup_csv_language,language_source,evidence_notes
+1,s551934034,s551934034_v001,C,C,C,source_file,"#include<stdio.h>; gcd function with int params - C source code in data/processed/codenet_variant_expansion/batch1/variants/C/p00040/"
+2,s551934034,s551934034_v002,C,C,C,source_file,"#include<stdio.h>; gcd function with int params - C source code in data/processed/codenet_variant_expansion/batch1/variants/C/p00040/"
+3,s080797756,s080797756_v001,C,C,C,source_file,"#include<stdio.h}; simple math - C source code in data/processed/codenet_variant_expansion/batch1/variants/C/p00312/"
+4,s351133600,s351133600_v001,C,C,C,source_file,"#include<stdio.h}; simple math - C source code in data/processed/codenet_variant_expansion/batch1/variants/C/p02525/"
+5,s438444104,s438444104_v001,CPP,CPP,CPP,source_file,"#include<iostream>; using namespace std; - C++ source code in data/processed/codenet_variant_expansion/batch1/variants/CPP/p01993/"
+6,s295472243,s295472243_v001,C,C,C,source_file,"C code with #include <stdio.h> - C source code in data/processed/codenet_variant_expansion/batch1/variants/C/p02619/"
+7,s771659151,s771659151_v001,C,C,C,source_file,"#include <stdio.h> - C source code in data/processed/codenet_variant_expansion/batch1/variants/C/p03107/"
+8,s350804296,s350804296_v001,CPP,CPP,CPP,source_file,"#include <iostream>; using namespace std; - C++ source code in data/processed/codenet_variant_expansion/batch1/variants/CPP/p00899/"
+9,s970192396,s970192396_v001,CPP,CPP,CPP,source_file,"#include<iostream>; using namespace std; - C++ source code in data/processed/codenet_variant_expansion/batch1/variants/CPP/p02448/"
+10,s966660853,s966660853_v001,CPP,CPP,CPP,source_file,"#include <bits/stdc++.h>; using namespace std; - C++ source code in data/processed/codenet_variant_expansion/batch1/variants/CPP/p02776/"
+11,s757445145,s757445145_v001,CPP,CPP,CPP,source_file,"#include<algorithm>; using namespace std; - C++ source code in data/processed/codenet_variant_expansion/batch1/variants/CPP/p03221/"

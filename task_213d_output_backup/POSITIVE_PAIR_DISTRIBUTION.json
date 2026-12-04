@@ -1,0 +1,24 @@
+{
+  "total_pairs": 11,
+  "pairs_by_split": {
+    "train": 11,
+    "validation": 0,
+    "test": 0
+  },
+  "pairs_by_language": {
+    "C": 10,
+    "CPP": 1
+  },
+  "pairs_by_transformation_type": {
+    "whitespace": 3,
+    "formatting": 1,
+    "comments": 7
+  },
+  "pairs_by_problem_id": 5,
+  "eligible_originals": 11,
+  "eligible_variants": 11,
+  "excluded_variants": {
+    "reason": "",
+    "count": 0
+  }
+}

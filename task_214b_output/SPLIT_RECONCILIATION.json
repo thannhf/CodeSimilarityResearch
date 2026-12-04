@@ -1,0 +1,72 @@
+{
+  "sample_reconciliation": {
+    "poj104": {
+      "train": {
+        "count": 41600,
+        "problems": 104
+      },
+      "validation": {
+        "count": 5200,
+        "problems": 104
+      },
+      "test": {
+        "count": 5200,
+        "problems": 104
+      }
+    },
+    "codenet": {
+      "train": {
+        "count": 23,
+        "details": "all 23 samples in train"
+      },
+      "validation": {
+        "count": 0,
+        "details": "fabrication forbidden"
+      },
+      "test": {
+        "count": 0,
+        "details": "fabrication forbidden"
+      }
+    }
+  },
+  "pair_reconciliation": {
+    "total_pairs": 41,
+    "positive_pairs": 11,
+    "negative_pairs": 30,
+    "pairs_by_split": {
+      "train": 41,
+      "validation": 0,
+      "test": 0
+    },
+    "split_consistency": "all pairs have both endpoints in train split",
+    "label_distribution": {
+      "label_1": 11,
+      "label_0": 30
+    },
+    "unique_endpoints": 23,
+    "unresolved_provenance": "independent audit skipped"
+  },
+  "dataset_reconciliation": {
+    "poj104": {
+      "total_samples": 52000,
+      "train": 41600,
+      "validation": 5200,
+      "test": 5200
+    },
+    "codenet": {
+      "total_samples": 23,
+      "train": 23,
+      "validation": 0,
+      "test": 0
+    }
+  },
+  "split_verification": {
+    "poj104_80_10_10_preserved": true,
+    "codenet_train_only": true,
+    "cross_dataset_split_mapping": "not applicable - Strategy B keeps datasets separate"
+  },
+  "exclusions": {
+    "invalid_utf8_samples": "~1200+ documented data quality issues",
+    "skipped_audit_records": "30 negative pairs from Task 2.1.3E (independent audit skipped)"
+  }
+}

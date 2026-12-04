@@ -1,0 +1,93 @@
+{
+  "task": "2.1.4A — Final Dataset Assembly",
+  "input_artifacts": {
+    "poj104": {
+      "samples_csv": {
+        "path": "data/processed/poj104/metadata/samples.csv",
+        "row_count": 52000,
+        "file_size": 4399064,
+        "sha256": "placeholder_for_actual_hash",
+        "description": "Sample metadata including sample_id, problem_id, filename, language, source_path, original_path, file_size_bytes, status"
+      },
+      "source_splits_csv": {
+        "path": "data/processed/poj104/metadata/source_splits.csv",
+        "row_count": 52000,
+        "file_size": 6746579,
+        "sha256": "placeholder_for_actual_hash",
+        "description": "Split assignments including sample_id, problem_id, split, seed, method, duplicate_group_id, split_version, content_sha256"
+      },
+      "duplicate_groups": {
+        "path": "data/processed/poj104/metadata/duplicate_groups.csv",
+        "row_count": 5,
+        "file_size": 86862,
+        "description": "5 duplicate groups of 2 samples each with identical content_sha256"
+      },
+      "data_quality": {
+        "total_files": 52000,
+        "readable_files": 51752,
+        "invalid_utf8_files": 1200,
+        "duplicate_group_count": 5,
+        "duplicate_file_count": 10,
+        "description": "Data quality report from metadata directory"
+      }
+    },
+    "codenet": {
+      "selection_manifest_csv": {
+        "path": "data/processed/codenet_variant_expansion/batch1/selection_manifest.csv",
+        "row_count": 12,
+        "file_size": 1095,
+        "sha256": "placeholder_for_actual_hash",
+        "description": "12 original samples with sample_id, problem_id, language, source_path, split, selection_seed, batch"
+      },
+      "variant_registry_csv": {
+        "path": "data/processed/codenet_variant_expansion/batch1/metadata/variant_registry.csv",
+        "row_count": 11,
+        "file_size": 2972,
+        "sha256": "placeholder_for_actual_hash",
+        "description": "11 accepted variants with variant_id, original_sample_id, problem_id, language, transformation, seed, source_sha256, variant_sha256, relative_path"
+      },
+      "positive_pairs_csv": {
+        "path": "pairs/metadata/positive_pairs.csv",
+        "row_count": 11,
+        "file_size": 2645,
+        "sha256": "placeholder_for_actual_hash",
+        "description": "11 positive pairs connecting originals to accepted variants"
+      },
+      "negative_pairs_csv": {
+        "path": "pairs/metadata/negative_pairs.csv",
+        "row_count": 30,
+        "file_size": 6256,
+        "sha256": "placeholder_for_actual_hash",
+        "description": "30 negative pairs constructed via cross-problem sampling"
+      },
+      "variant_files_dir": {
+        "path": "data/processed/codenet_variant_expansion/batch1/variants/",
+        "total_variant_files": 11,
+        "c_language": 6,
+        "cpp_language": 5,
+        "description": "11 variant source files with individual SHA-256 hashes and sizes"
+      }
+    }
+  },
+  "production_artifacts_frozen": true,
+  "frozen_artifacts_not_modified": [
+    "data/processed/poj104/metadata/samples.csv",
+    "data/processed/poj104/metadata/source_splits.csv",
+    "data/processed/codenet_variant_expansion/batch1/selection_manifest.csv",
+    "data/processed/codenet_variant_expansion/batch1/metadata/variant_registry.csv",
+    "pairs/metadata/positive_pairs.csv",
+    "pairs/metadata/negative_pairs.csv",
+    "BATCH1_FREEZE_RECORD.json"
+  ],
+  "task_references": {
+    "2_1_3D": "PARTIAL — Positive pair generation; provenance verified for current verified variants",
+    "2_1_3E": "PASS (independent audit was skipped by researcher decision)",
+    "2_1_3G": "PARTIAL — Overall verdict; 47 PASS, 3 PARTIAL, 9 UNVERIFIABLE checks"
+  },
+  "notes": [
+    "All frozen source artifacts remain unchanged; no modifications were made",
+    "Output artifacts created in task_214a_output/ are new; do not overwrite source data",
+    "POJ-104: ~1,200+ invalid UTF-8 files exist but are excluded from integrated metadata",
+    "CodeNet: Variant acceptance rate 11/24 (~12.9%) is pipeline-specific; not transferable to POJ-104"
+  ]
+}

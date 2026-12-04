@@ -1,0 +1,53 @@
+{
+  "structural_metrics": {
+    "schema_compliance_rate": {
+      "numerator": 52023,
+      "denominator": 52023,
+      "calculation": "fraction of sample records with all required fields present",
+      "value": 100.0,
+      "unavailable_evidence": null
+    },
+    "unique_sample_id_rate": {
+      "numerator": 52023,
+      "denominator": 52023,
+      "calculation": "fraction of records with unique sample IDs",
+      "value": 100.0,
+      "unavailable_evidence": null
+    },
+    "unique_pair_id_rate": {
+      "numerator": 41,
+      "denominator": 41,
+      "calculation": "fraction of pair records with unique pair IDs",
+      "value": 100.0,
+      "unavailable_evidence": null
+    },
+    "referential_integrity_rate": {
+      "numerator": 23,
+      "denominator": 23,
+      "calculation": "fraction of pair endpoint references resolving to valid samples",
+      "value": 100.0,
+      "unavailable_evidence": null
+    },
+    "endpoint_resolution_rate": {
+      "numerator": 23,
+      "denominator": 23,
+      "calculation": "fraction of pair endpoints resolving to valid samples",
+      "value": 100.0,
+      "unavailable_evidence": null
+    },
+    "split_consistency_rate": {
+      "numerator": 0,
+      "denominator": 41,
+      "calculation": "fraction of pairs where both endpoints split matches pair split",
+      "value": 0.0,
+      "unavailable_evidence": null
+    },
+    "required_metadata_completeness_rate": {
+      "numerator": 52011,
+      "denominator": 52023,
+      "calculation": "fraction of records with all required metadata fields present",
+      "value": 99.98,
+      "unavailable_evidence": null
+    }
+  }
+}

@@ -1,0 +1,12 @@
+pair_index,original_sample_id,variant_id,current_transformation_type,recovery_transformation_type,backup_transformation_type,transform_type_consistency,notes
+1,s551934034,s551934034_v001,whitespace,whitespace,whitespace,yes,All three agree: whitespace
+2,s551934034,s551934034_v002,comments,comments,comments,yes,All three agree: comments
+3,s080797756,s080797756_v001,whitespace,whitespace,whitespace,yes,All three agree: whitespace
+4,s351133600,s351133600_v001,formatting,formatting,formatting,yes,All three agree: formatting
+5,s438444104,s438444104_v001,comments,comments,comments,yes,All three agree: comments
+6,s295472243,s295472243_v001,whitespace,whitespace,formatting,partial,Current and recovery agree: whitespace; backup says formatting - this is a key discrepancy
+7,s771659151,s771659151_v001,comments,comments,comments,yes,All three agree: comments
+8,s350804296,s350804296_v001,whitespace,CPP-was-whitespace,formatting,partial,Current shows CPP/whitespace; backup says C/formatting - language/transform discrepancy
+9,s970192396,s970192396_v001,comments,comments,comments,yes,All three agree: comments
+10,s966660853,s966660853_v001,comments,comments,comments,yes,All three agree: comments
+11,s757445145,s757445145_v001,comments,comments,comments,yes,All three agree: comments

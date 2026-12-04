@@ -1,0 +1,80 @@
+{
+  "total_checks": 59,
+  "status_distribution": {
+    "UNVERIFIABLE": 9,
+    "PASS": 47,
+    "PARTIAL": 3
+  },
+  "dimension_breakdown": {
+    "duplicate": {
+      "UNVERIFIABLE": 5,
+      "PASS": 3
+    },
+    "integrity": {
+      "PASS": 6,
+      "PARTIAL": 1
+    },
+    "negative_quality": {
+      "PASS": 6,
+      "UNVERIFIABLE": 4,
+      "PARTIAL": 1
+    },
+    "pair_quality": {
+      "PASS": 7
+    },
+    "split": {
+      "PASS": 8
+    },
+    "traceability": {
+      "PASS": 7,
+      "PARTIAL": 1
+    },
+    "variants": {
+      "PASS": 10
+    }
+  },
+  "mandatory_acceptance_criteria": {
+    "1_production_artifacts_satisfy_schema": "SEE INDIVIDUAL AUDITS",
+    "2_pair_integrity_independently_verified": "47/59 checks PASS",
+    "3_leakage_audit_passes": "SEE SPLIT_LEAKAGE_AUDIT.csv",
+    "4_quality_metrics_calculated_and_documented": "SEE BALANCE_AUDIT.json",
+    "5_remaining_limitations_quantified_and_reported": "9 UNVERIFIABLE checks"
+  },
+  "task_verdicts": {
+    "213d": "PARTIAL \u2014 RELEASE BLOCKED",
+    "213e": "PASS (independent audit was skipped by researcher decision)",
+    "213f": "PARTIAL \u2014 ANALYSIS COMPLETE"
+  },
+  "critical_constraints": [
+    "Task 2.1.3D: PARTIAL \u2014 RELEASE BLOCKED (do not upgrade without independent evidence)",
+    "Task 2.1.3E: PASS but independent audit was skipped",
+    "Task 2.1.3F: PARTIAL \u2014 ANALYSIS COMPLETE",
+    "Do not modify frozen datasets",
+    "Do not modify Task 2.1.3B\u20132.1.3F outputs",
+    "Do not regenerate variants or pairs"
+  ],
+  "unresolved_decisions": [
+    "Pair ID derivation for POJ-104",
+    "Cross-dataset pair construction",
+    "Language case normalization (cpp -> CPP)",
+    "Positive pair quotas for POJ-104",
+    "Negative pair class balance targets for POJ-104"
+  ],
+  "affected_records_summary": {
+    "positive_pairs": 11,
+    "negative_pairs": 30,
+    "total_pairs": 41,
+    "variants": 11,
+    "selected_samples": 52012,
+    "duplicate_groups_poj104": 5
+  },
+  "limitations": [
+    "POJ-104: No native pair_id, label, or pair_type; any derivation is application-level and unresolved",
+    "CodeNet: codenet_pilot vs batch1 split data discrepancy source unverified",
+    "POJ-104: Native pair concept absent; pair endpoints unverifiable without derivation rule",
+    "POJ-104: Language distribution not exhaustively counted across all samples",
+    "CodeNet: Invalid UTF-8 files and data quality issues not independently verified",
+    "Task 2.1.3D: Provenance issues (wrong pair ID format, stub variants, distribution mismatches)",
+    "Task 2.1.3E: Independent audit was skipped by researcher decision"
+  ]
+}

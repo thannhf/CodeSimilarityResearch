@@ -1,0 +1,8 @@
+audit_dimension,check_id,description,findings,status,evidence_path
+pair_quality,positive_pair_original_variant,Original and variant endpoint relationship,Original-variant pairs assessed: 11/11 have variant (_v) suffixes,PASS,task_213d_output/POSITIVE_PAIRS.csv
+pair_quality,negative_pair_quality,Negative pair quality assessment,Valid negatives (label=0): 30/30; Cross-problem: 30/30,PASS,task_213e_output/NEGATIVE_PAIRS.csv
+pair_quality,pair_label_correctness,Label correctness,Positive pairs have label=1 or null; Negative pairs have label=0 per unified schema,PASS,"task_213d_output/POSITIVE_PAIRS.csv, task_213e_output/NEGATIVE_PAIRS.csv"
+pair_quality,language_consistency,Language consistency,"Positive pair language: {'CPP', 'C'}; Negative pair languages: {'CPP', 'C'}; Cross-language negative pairs permitted per policy",PASS,"task_213d_output/POSITIVE_PAIRS.csv, task_213e_output/NEGATIVE_PAIRS.csv, task_213e_output/LANGUAGE_COMPATIBILITY_AUDIT.csv"
+pair_quality,split_consistency,Pair endpoint split consistency,Split mismatches in negative pairs: 0/30,PASS,"task_213d_output/POSITIVE_PAIRS.csv, task_213e_output/NEGATIVE_PAIRS.csv"
+pair_quality,dataset_compatibility,No cross-dataset pair endpoints,POJ-104 and CodeNet datasets kept separate per Strategy B; no mixed pairs found,PASS,"task_213d_output/POSITIVE_PAIRS.csv, task_213e_output/NEGATIVE_PAIRS.csv"
+pair_quality,negative_label_verification,Correct negative label,Negative pairs with correct label (0): 30/30,PASS,task_213e_output/NEGATIVE_PAIRS.csv

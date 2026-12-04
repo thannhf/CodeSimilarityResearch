@@ -1,0 +1,9 @@
+audit_dimension,check_id,description,findings,status,evidence_path
+duplicate,exact_duplicate_source,Exact duplicate source files,"Check limited due to ~1,200+ invalid UTF-8 files in POJ-104; full content SHA-256 verification not performed",UNVERIFIABLE,"task_213b_output/SELECTED_SAMPLES.csv, source_splits.csv"
+duplicate,exact_duplicate_variants,Exact duplicate variant files,DUPLICATE_VARIANT_AUDIT.csv: 0 exact duplicates detected between variants and between variants and originals,PASS,task_213c_output/DUPLICATE_VARIANT_AUDIT.csv
+duplicate,exact_duplicate_pairs,Exact duplicate pairs (ordered endpoint pairs),"Positive pair duplicates: 0, Negative pair duplicates: 0",PASS,"task_213d_output/POSITIVE_PAIRS.csv, task_213e_output/NEGATIVE_PAIRS.csv"
+duplicate,reversed_endpoint_duplicates,Reversed endpoint duplicates,Reversed pair duplicates: 0,PASS,task_213d_output/POSITIVE_PAIRS.csv
+duplicate,canonical_content_dups,Canonical content duplicates (POJ-104 content_sha256 groups),"5 known duplicate groups in POJ-104 (10 samples); full verification not performed on all 52,000 samples",UNVERIFIABLE,"task_213b_output/SELECTED_SAMPLES.csv, source_splits.csv"
+duplicate,whitespace_normalized,Whitespace-normalized duplicates,Not independently verified; would require content normalization and re-hashing,UNVERIFIABLE,N/A
+duplicate,formatting_only,Formatting-only duplicates,Not independently verified,UNVERIFIABLE,N/A
+duplicate,comment_only,Comment-only duplicates,Not independently verified,UNVERIFIABLE,N/A

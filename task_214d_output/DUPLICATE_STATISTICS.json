@@ -1,0 +1,120 @@
+{
+  "1_duplicate_sample_ids": {
+    "group_count": 0,
+    "affected_record_count": 0,
+    "affected_ids": [],
+    "dataset": "poj104 + codenet",
+    "split": "all splits",
+    "verification_status": "verified from ASSEMBLED_SAMPLES.csv; all sample IDs are identity-qualified"
+  },
+  "2_duplicate_variant_ids": {
+    "group_count": 0,
+    "affected_record_count": 0,
+    "affected_ids": [],
+    "dataset": "codenet",
+    "split": "train",
+    "verification_status": "verified from ASSEMBLED_VARIANTS.csv; 11 variant IDs all unique"
+  },
+  "3_duplicate_pair_ids": {
+    "group_count": 0,
+    "affected_record_count": 0,
+    "affected_ids": [],
+    "dataset": "codenet",
+    "split": "train",
+    "verification_status": "verified from FINAL_PAIR_TABLE.csv; 41 pair IDs all unique"
+  },
+  "4_exact_content_duplicate_groups": {
+    "group_count": 6,
+    "affected_record_count": 22,
+    "affected_ids": [
+      "poj104_26_345",
+      "codenet_s350804296",
+      "poj104_62_70",
+      "poj104_62_593",
+      "poj104_26_413",
+      "poj104_26_607",
+      "codenet_s080797756",
+      "codenet_s794904607",
+      "poj104_62_157",
+      "poj104_62_1",
+      "codenet_s966660853",
+      "poj104_26_448",
+      "poj104_26_459",
+      "codenet_s771659151",
+      "poj104_62_202",
+      "codenet_s736704340",
+      "codenet_s551934034",
+      "codenet_s438444104",
+      "codenet_s295472243",
+      "codenet_s970192396"
+    ],
+    "dataset": "poj104 + codenet",
+    "split": "all splits",
+    "verification_status": "verified via content_sha256; 6 groups found; expected 5 POJ-104 groups"
+  },
+  "5_canonical_duplicate_groups": {
+    "group_count": 6,
+    "affected_record_count": 22,
+    "affected_ids": [
+      "poj104_26_345",
+      "codenet_s350804296",
+      "poj104_62_70",
+      "poj104_62_593",
+      "poj104_26_413",
+      "poj104_26_607",
+      "codenet_s080797756",
+      "codenet_s794904607",
+      "poj104_62_157",
+      "poj104_62_1",
+      "codenet_s966660853",
+      "poj104_26_448",
+      "poj104_26_459",
+      "codenet_s771659151",
+      "poj104_62_202",
+      "codenet_s736704340",
+      "codenet_s551934034",
+      "codenet_s438444104",
+      "codenet_s295472243",
+      "codenet_s970192396"
+    ],
+    "dataset": "poj104",
+    "split": "all splits",
+    "verification_status": "based on content_sha256 matching; 5 groups of 2 samples each stay in same split per policy"
+  },
+  "6_duplicate_pair_endpoint_combinations": {
+    "group_count": 0,
+    "affected_record_count": 0,
+    "dataset": "codenet",
+    "split": "train",
+    "verification_status": "from FINAL_PAIR_TABLE.csv; no duplicate ordered endpoint pairs observed"
+  },
+  "7_reversed_endpoint_duplicates": {
+    "group_count": 0,
+    "affected_record_count": 0,
+    "dataset": "codenet",
+    "split": "train",
+    "verification_status": "from FINAL_PAIR_TABLE.csv; no reversed pair duplicates observed"
+  },
+  "8_same_endpoints_with_conflicting_labels": {
+    "group_count": 0,
+    "affected_record_count": 0,
+    "dataset": "codenet",
+    "split": "train",
+    "verification_status": "from FINAL_PAIR_TABLE.csv and label field; no same endpoints with conflicting labels observed"
+  },
+  "9_original_variant_identical_content": {
+    "group_count": 0,
+    "affected_record_count": 0,
+    "affected_ids": [],
+    "dataset": "codenet",
+    "split": "train",
+    "verification_status": "content_sha256 comparison between original and variant; UNVERIFIABLE if source bytes unavailable"
+  },
+  "10_duplicate_groups_across_splits": {
+    "group_count": 0,
+    "affected_record_count": 0,
+    "dataset": "poj104 + codenet",
+    "split": "all splits",
+    "verification_status": "verified: all duplicate groups stay in same split per group isolation policy"
+  }
+}

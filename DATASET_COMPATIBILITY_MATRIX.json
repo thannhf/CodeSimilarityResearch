@@ -1,0 +1,99 @@
+{
+  "compatibility_matrix": {
+    "dataset_comparison": "POJ-104 vs CodeNet Batch1",
+    "reconversion_basis": "inventory and artifact evidence from completed reports",
+    "safety_readonly": true,
+    "dimensions": [
+      {
+        "dimension": "Sample IDs and ID namespace",
+        "poj104_representation": "poj104_{problem_id}_{sequential_number}",
+        "codenet_representation": "codenet_s{number}",
+        "compatibility": "Incompatible",
+        "required_transformation": "Prefix mapping + namespace registration",
+        "information_loss_risk": "High",
+        "evidence": "POJ: samples.csv; CodeNet: selection_manifest.csv"
+      },
+      {
+        "dimension": "Pair IDs and pair representation",
+        "poj104_representation": "Inferred from content_sha256 duplicate groups",
+        "codenet_representation": "pair_id explicit column",
+        "compatibility": "Incompatible",
+        "required_transformation": "Derive pair_id for POJ-104 from content_sha256",
+        "information_loss_risk": "Medium",
+        "evidence": "POJ: duplicate_groups.csv; CodeNet: positive_pairs.csv"
+      },
+      {
+        "dimension": "Problem IDs",
+        "poj104_representation": "Integer (1-104)",
+        "codenet_representation": "String with p prefix + zero-padded (p00040)",
+        "compatibility": "Partially compatible",
+        "required_transformation": "Strip p prefix + convert to integer",
+        "information_loss_risk": "Low",
+        "evidence": "POJ: problem_id column; CodeNet: problem_id column"
+      },
+      {
+        "dimension": "Dataset/source namespace",
+        "poj104_representation": "source/ + ProgramData/",
+        "codenet_representation": "C/pXXX/ + CPP/pXXX/ + variants/",
+        "compatibility": "Incompatible",
+        "required_transformation": "Path mapping table",
+        "information_loss_risk": "High",
+        "evidence": "POJ: source_path; CodeNet: source_path"
+      },
+      {
+        "dimension": "Language normalization",
+        "poj104_representation": "cpp predominantly",
+        "codenet_representation": "C or CPP explicitly",
+        "compatibility": "Partially compatible",
+        "required_transformation": "Map cpp -> CPP",
+        "information_loss_risk": "Medium",
+        "evidence": "POJ: language column; CodeNet: language column"
+      },
+      {
+        "dimension": "Pair labels and label semantics",
+        "poj104_representation": "Split-based (train/val/test)",
+        "codenet_representation": "label: 0 / 1 explicit pair label",
+        "compatibility": "Incompatible",
+        "required_transformation": "Map split vs pair similarity domains",
+        "information_loss_risk": "High",
+        "evidence": "POJ: split column; CodeNet: label column"
+      },
+      {
+        "dimension": "Train/validation/test split",
+        "poj104_representation": "80/10/10 exact per problem",
+        "codenet_representation": "train only (100% train)",
+        "compatibility": "Incompatible",
+        "required_transformation": "Map POJ splits to CodeNet train-only",
+        "information_loss_risk": "High",
+        "evidence": "POJ: source_splits.csv; CodeNet: train split"
+      },
+      {
+        "dimension": "Original/variant lineage",
+        "poj104_representation": "content_sha256-based dedup groups",
+        "codenet_representation": "variant_id -> original_sample_id explicit mapping",
+        "compatibility": "Partially compatible",
+        "required_transformation": "SHA-256 match -> original_sample_id lookup",
+        "information_loss_risk": "Medium",
+        "evidence": "POJ: duplicate_groups.csv; CodeNet: variant_registry.csv"
+      },
+      {
+        "dimension": "Source metadata and source hashes",
+        "poj104_representation": "content_sha256 in source_splits.csv",
+        "codenet_representation": "source_sha256 + variant_sha256 in variant_registry.csv",
+        "compatibility": "Compatible",
+        "required_transformation": "None (both SHA-256)",
+        "information_loss_risk": "Low",
+        "evidence": "POJ: source_splits.csv; CodeNet: variant_registry.csv"
+      },
+      {
+        "dimension": "Schema versions, missing metadata, and transformation types",
+        "poj104_representation": "Version 1.0.0",
+        "codenet_representation": "Freeze record 1.0 + phase 2.0.8",
+        "compatibility": "Partially compatible",
+        "required_transformation": "Schema mapping + metadata documentation",
+        "information_loss_risk": "Medium",
+        "evidence": "POJ: POJ104_SCHEMA_RECONNAISSANCE.md; CodeNet: CODENET_BATCH1_ARTIFACT_INVENTORY.md"
+      }
+    ]
+  }
+}

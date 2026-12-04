@@ -1,0 +1,27 @@
+{
+  "total_variants": 11,
+  "unique_originals_from_variants": 10,
+  "unique_variant_ids": 11,
+  "variants_per_original": {
+    "codenet_s080797756": 1,
+    "codenet_s351133600": 1,
+    "codenet_s438444104": 1,
+    "codenet_s551934034": 2,
+    "codenet_s295472243": 1,
+    "codenet_s771659151": 1,
+    "codenet_s350804296": 1,
+    "codenet_s966660853": 1,
+    "codenet_s970192396": 1,
+    "codenet_s757445145": 1
+  },
+  "originals_with_at_least_one_variant": 10,
+  "originals_without_variants": "All POJ-104 samples (no variant concept in source); CodeNet: 1 original without variant (s736704340)",
+  "variant_transformation_types": {
+    "unknown": 11
+  },
+  "variant_acceptance_rate": {
+    "accepted": 11,
+    "target": 24,
+    "rate": 45.83333333333333
+  }
+}

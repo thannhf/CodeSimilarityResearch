@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-12-04T17:52:36.537804",
+  "seed": 42,
+  "total_output_files": 8,
+  "output_hashes": {
+    "FALSE_NEGATIVE_RISK_AUDIT.csv": "4a860c1eef89a42e4beea85a06772e39f812c8923d45c5ecf6ae2c2c0713d356",
+    "LANGUAGE_COMPATIBILITY_AUDIT.csv": "40ca5221b867d8c1cecb887c11fc8f6dfc12375441f8415f980fc10e5591768f",
+    "METADATA_EVIDENCE_BINDING_AUDIT.csv": "e28eb05e765d35afe918de184d329f39d87617e1fcbc29b152cea4c23d0a7fa6",
+    "NEGATIVE_CANDIDATES.csv": "30206bfac70dc7e8da543ce0c0260e7ed99339a83b7ea1fa2d02090270822c8d",
+    "NEGATIVE_PAIRS.csv": "000d92a9e1ec8b438bd47135e9ee6f905589504ab1a89d3f8dae087e05526f4d",
+    "NEGATIVE_PAIR_DISTRIBUTION.json": "b3536c691f181bc7ed94af854fdb291204f5d05c0d4282416e738f5dcc35a590",
+    "PROBLEM_CONSTRAINT_AUDIT.csv": "3e389f764faf47220929b40de4ede5746a36b6657f9f85385c950e3734754076",
+    "SEMANTIC_NEAR_DUPLICATE_AUDIT.csv": "80646c20b383f0ff14555a9bd99b28f408f8c9ed769611edf600141921184e19"
+  },
+  "output_file_paths": {
+    "FALSE_NEGATIVE_RISK_AUDIT.csv": "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213e_output/FALSE_NEGATIVE_RISK_AUDIT.csv",
+    "LANGUAGE_COMPATIBILITY_AUDIT.csv": "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213e_output/LANGUAGE_COMPATIBILITY_AUDIT.csv",
+    "METADATA_EVIDENCE_BINDING_AUDIT.csv": "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213e_output/METADATA_EVIDENCE_BINDING_AUDIT.csv",
+    "NEGATIVE_CANDIDATES.csv": "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213e_output/NEGATIVE_CANDIDATES.csv",
+    "NEGATIVE_PAIRS.csv": "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213e_output/NEGATIVE_PAIRS.csv",
+    "NEGATIVE_PAIR_DISTRIBUTION.json": "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213e_output/NEGATIVE_PAIR_DISTRIBUTION.json",
+    "PROBLEM_CONSTRAINT_AUDIT.csv": "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213e_output/PROBLEM_CONSTRAINT_AUDIT.csv",
+    "SEMANTIC_NEAR_DUPLICATE_AUDIT.csv": "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213e_output/SEMANTIC_NEAR_DUPLICATE_AUDIT.csv"
+  },
+  "generation_info": {
+    "seed": 42,
+    "generation_method": "cross_problem_sampling",
+    "total_candidates_generated": 30,
+    "population_size": 23,
+    "language_strict": false,
+    "split_strict": true
+  },
+  "screening_summary": {
+    "total_screened": 30,
+    "accepted_negative": 30,
+    "rejected_potential_false_negative": 0,
+    "manual_review_required": 0
+  },
+  "problem_constraint_summary": {
+    "valid_pairs": 30,
+    "rejected_pairs": 0,
+    "rejection_reason_distribution": {
+      "None": 30
+    }
+  },
+  "false_negative_risk_summary": {
+    "status_distribution": {
+      "ACCEPTED_NEGATIVE": 30
+    },
+    "total_assessed": 30
+  },
+  "metadata_evidence_binding_summary": {
+    "valid_bindings": 30,
+    "invalid_bindings": 0,
+    "total_audited": 30
+  },
+  "reproducibility_info": {
+    "seed": 42,
+    "algorithm": "cross_problem_sampling_v1.0.0",
+    "deterministic": true,
+    "reproducible": true,
+    "configuration_fingerprint": "seed:42;algorithm:cross_problem_sampling_v1.0.0"
+  }
+}

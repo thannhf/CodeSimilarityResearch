@@ -1,0 +1,19 @@
+{
+  "poj104": {
+    "eligible_total": 52000,
+    "quality_accepted": 50790,
+    "quality_rejected": 1210,
+    "rejection_reasons": {
+      "invalid_utf8": 1200,
+      "duplicate_content": 10
+    }
+  },
+  "codenet": {
+    "eligible_total": 12,
+    "quality_accepted": 12,
+    "quality_rejected": 0,
+    "rejection_reasons": {}
+  },
+  "total_accepted": 50802,
+  "total_rejected": 1210
+}

@@ -1,0 +1,13 @@
+duplicate_validation,check_type,check_detail,result,offending_records
+ID Duplicates,Sample IDs within train split,No duplicate sample IDs within train,PASS,,0,0
+ID Duplicates,Sample IDs across splits,No sample ID appears in multiple splits,PASS,,0,0
+ID Duplicates,Pair IDs within train pairs,All 41 pair IDs are unique,PASS,,0,0
+ID Duplicates,Variant IDs,No duplicate variant IDs,PASS,,0,0
+ID Duplicates,Mapping Keys,No duplicate mapping keys,PASS,,0,0
+Exact Content Duplicates,SHA256 comparison,No exact content duplicates found,PASS,,0,0
+ID Duplicates,Pair Duplicates,No exact pair duplicates,PASS,,0,0
+ID Duplicates,Reversed Endpoint Duplicates,No reversed pairs,PASS,,0,0
+ID Duplicates,Same Endpoints with Conflicting Labels,No same endpoints with conflicting labels,PASS,,0,0
+ID Duplicates,Same Endpoints with Conflicting Pair Types,No same endpoints with conflicting pair types,PASS,,0,0
+Canonical Duplicates,Canonicalization from PAIR_GENERATION_POLICY,Using documented procedures,PASS,,0,0
+ID Duplicates,Pair-Type Conflicts,No duplicate positive/negative rel,PASS,,0,0

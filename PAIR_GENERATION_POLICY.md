@@ -1,0 +1,121 @@
+# PAIR GENERATION POLICY
+
+## Positive Pair Generation
+
+- **Definition**: Pair of code samples that are semantically similar or explicitly labeled as similar. CodeNet: pair_type=positive, label=1. POJ-104: not natively defined; if constructed, represent within-problem or cross-problem similar-code relationships.
+- **Eligible original-original combinations**:
+  - CodeNet: original-variant pairs (11 pairs, each pairing an original with its accepted variant). Cross-original pairs are negative unless explicitly labeled positive.
+  - POJ-104: from duplicate groups (same content_sha256) or same problem different samples; not natively labeled positive/negative; split assignment may serve as implicit signal but is explicitly prohibited from being treated as a pair label.
+- **Eligible original-variant combinations**:
+- **Pair ID strategy** (subject to approval of unresolved pair ID policy):
+  - CodeNet: preserve existing pair_id values from positive_pairs.csv (format: pair_{hash}); do not re-derive or reassign.
+  - POJ-104: pair ID derivation from content_sha256 matching unresolved; must not be fabricated; must report absence of native pair_id.
+  - Researcher approval required until decision resolved.
+- **Positive pair quotas**:
+  - CodeNet Batch1: 11 positive pairs (original-variant pairs, one per accepted variant). Frozen count from artifact inventory.
+  - POJ-104: no native positive pair concept; if constructed for research, quota determined by research objective and must be documented. Reasonable quota might be based on duplicate groups (5 groups) or same-problem pairs, but unresolved and requires approval.
+## Negative Pair Generation
+
+- **Definition**: Pair of code samples that are explicitly labeled as dissimilar or constructed from distinct problem/origin contexts. CodeNet: pair_type=negative, label=0. POJ-104: not natively defined; if constructed, represent code samples not from same duplicate group nor same problem-within-split relationship.
+- **Eligible endpoint populations**:
+  - CodeNet Batch1: all cross-problem sampling. 30 negative pairs use different problem_a_id and problem_b_id for each pair, all in train split. Both endpoints from the 23 samples (12 originals + 11 variants) in train split.
+  - POJ-104: negative pairs from samples in same split but different problems; cross-split pairs invalid.
+- **Same-problem and cross-problem sampling rules**:
+  - Same-problem negative pairs: not permitted for CodeNet; for POJ-104, explicitly not recommended since same-problem samples are grouped together for within-problem evaluation.
+  - Cross-problem negative pairs: permitted. CodeNet: all 30 negative pairs are cross-problem within train. POJ-104: cross-problem permitted if both endpoints in same split.
+- **Dataset compatibility**: negative pairs only within same dataset. Cross-dataset pairs not defined under Strategy B.
+- **Language compatibility**: CodeNet: not a strict criterion; cross-language pairs permitted (intentional — negative pairs represent dissimilar code, which may include different languages). POJ-104: not a strict criterion.
+- **Split consistency**: CodeNet: all negative pairs have split train. POJ-104: both endpoints must be in same split. Never bridge train/val/test boundaries.
+- **Hard-negative and random-negative strategies**:
+  - Hard-negative: endpoints semantically similar/content-overlapping. Not explicitly marked in Batch1; could be constructed from duplicate groups or accepted original-variant pairs.
+  - Random-negative: sampled randomly from eligible population, both endpoints in same split, from different problems.
+- **Negative pair uniqueness**: unique pair_id; no duplicate ordered (sample_a_id, sample_b_id) pairs. CodeNet: 30 unique pair_ids confirmed.
+- **Endpoint reuse limits**: sample may appear in multiple negative pairs. No strict per-sample limit for CodeNet (30 pairs total). POJ-104: undefined until policy approval.
+- **Class balance targets**: CodeNet: 11 positive / 30 negative = ~27% positive, ~73% negative (intentional). POJ-104: undefined until policy approval.
+- **Pair ID strategy**: CodeNet: preserve existing pair_id values from negative_pairs.csv (format: pair_{hash}); do not re-derive or reassign. POJ-104: unresolved (see pair ID derivation decision). Must not be fabricated.
+- **Rejection and retry conditions**:
+  - Same-sample pairs: pair where sample_a_id = sample_b_id is rejected.
+  - Accidental positive pairs labeled as negative: prevented by construction: negative pairs are cross-problem; label represents "not from the same problem pair," not "semantically dissimilar." Critical distinction: label is about provenance, not semantic content.
+  - Duplicate pairs: if (sample_a_id, sample_b_id) ordered pair already exists, rejected as DUPLICATE_PAIR.
+  - Cross-split endpoints: endpoints in different splits rejected as PAIR_ENDPOINT_MISMATCH.
+  - Invalid dataset namespace: endpoints from different datasets (poj104 mixed with codenet) rejected as CROSS_DATASET_PAIR_NOT_ALLOWED.
+  - Cross-dataset pair construction: explicitly prohibited under Strategy B. Negative pairs must not mix POJ-104 and CodeNet endpoints.
+- **Pair provenance metadata** (persisted with each negative pair):
+  - pair_id: unique pair identifier.
+  - sample_a_id: first endpoint.
+  - sample_b_id: second endpoint.
+  - label: 0 for negative pairs.
+  - pair_type: negative for negative pairs.
+  - split: split assignment of the endpoints (train for CodeNet, per-problem for POJ-104).
+  - split_source: provenance of the split assignment.
+  - dataset_id: dataset namespace.
+  - source_a_id: original source reference.
+  - source_b_id: original source reference.
+  - problem_a_id: problem ID of sample_a.
+  - problem_b_id: problem ID of sample_b.
+  - generation_method: e.g., "cross_problem_sampling", "duplicate_group_sampling".
+  - created_seed: random seed used (seed 42 for CodeNet).
+  - language_a, language_b: programming languages of each endpoint.
+- **Preventing listed failure modes**:
+  - Same-sample pairs: policy rejects any pair where sample_a_id = sample_b_id.
+  - Accidental positive pairs labeled as negative: negative pairs are cross-problem; label represents "different problem," not semantic dissimilarity.
+  - Duplicate pairs: detected by comparing ordered pairs and pair_ids. Rejected if duplicate.
+  - Cross-split endpoint leakage: both endpoints must be in same split. Rejected as PAIR_ENDPOINT_MISMATCH if splits differ.
+  - Invalid dataset namespace combinations: cross-dataset pairs not constructed under Strategy B. Rejected if encountered.
+  - Unsupported cross-dataset pair construction: explicitly prohibited. POJ-104 and CodeNet are separate datasets; pair endpoints must not cross dataset boundaries.
+- **Maximum positive pairs per sample**:
+  - CodeNet: each original sample may appear in multiple positive pairs; not strictly bounded by existing data but should be documented per generation run.
+  - POJ-104: undefined until policy approval.
+- **Duplicate pair detection**:
+  - Compared by (sample_a_id, sample_b_id) ordered pairs. If same ordered pair appears more than once, it is a duplicate and must be rejected.
+  - Also by pair_ids (CodeNet). Duplicate pair_ids rejected.
+  - CodeNet Batch1: 41 unique pair_ids for 41 positive+negative pairs, confirming no duplicates.
+- **Pair provenance and lineage metadata** (persisted with each positive pair):
+  - pair_id: unique pair identifier.
+  - sample_a_id: first endpoint.
+  - sample_b_id: second endpoint.
+  - label: 1 for positive, null for POJ-104.
+  - pair_type: positive for positive pairs.
+  - split: split assignment of the endpoints (train for CodeNet, per-problem for POJ-104).
+  - split_source: provenance of the split assignment (source_splits.csv for POJ-104, freeze_record for CodeNet).
+  - dataset_id: dataset namespace (poj104 or codenet).
+  - source_a_id: original source reference (CodeNet: sample_id of sample_a; POJ-104: sample_id).
+  - source_b_id: original source reference (CodeNet: sample_id of sample_b; POJ-104: sample_id).
+  - problem_a_id: problem ID of sample_a.
+  - problem_b_id: problem ID of sample_b.
+  - generation_method: how the pair was generated (e.g., "original-variant", "duplicate-group", "cross-problem-sampling").
+  - created_seed: random seed used for pair generation (seed 42 for CodeNet).
+  - variant_relationship: if the pair is original-variant, the variant_id of sample_b (for CodeNet).
+- **How positive pairs represent the intended code similarity task**:
+  - Positive pairs explicitly represent "this code is similar to that code" — either through explicit labeling (CodeNet label: 1) or through shared provenance (same original, accepted variant; or same content_sha256 duplicate group).
+  - They are the primary signal for learning code similarity models within the cross-problem generalization objective.
+  - The pair endpoints are drawn from the same split, ensuring that the model trains on similar-code relationships that are consistent with the split structure.
+  - CodeNet Batch1: the 11 positive pairs (original-variant) represent the pipeline-generated accepted variants, which are semantically preserved transformations of the original.
+  - POJ-104: if positive pairs are constructed, they must not label split assignments as pair similarity — the split and label domains must remain separate.
+
+## Negative Pair Generation
+  - CodeNet: 11 positive pairs, each pairing an original sample with its accepted variant (original_sample_id → variant_id from variant_registry.csv). These are the only native positive pairs.
+  - POJ-104: no original-variant concept; if constructed from duplicate groups, both endpoints share identical content_sha256.
+- **Eligible variant-variant combinations**:
+  - CodeNet: variant-to-variant pairs from the same original; if both variants are accepted, may be labeled positive if intent is "accepted variants of same original are similar." Existing Batch1 data does not include variant-variant positive pairs; positive pairs are exclusively original-variant.
+  - POJ-104: no variant concept.
+- **Pair construction rules**:
+  - Must have pair_type: positive and label: 1 (CodeNet) or explicitly documented as positive without numeric label (POJ-104, where label is null).
+  - Both endpoints must be in the same split (train/val/test). CodeNet: all pairs in train. POJ-104: both endpoints in same split (train/val/test per source assignments).
+  - Pair endpoints must use correct dataset namespace (poj104: or codenet: prefix).
+  - Dataset compatibility: only within same dataset (cross-dataset not defined under Strategy B).
+  - Language compatibility: CodeNet: both C or both CPP. POJ-104: based on source metadata.
+  - Split consistency: both endpoints must have same split assignment; if splits differ, pair rejected as PAIR_ENDPOINT_MISMATCH.
+- **Pair uniqueness constraints**:
+  - Each positive pair must have unique pair_id. CodeNet: pair_ids in format pair_{hash} preserved from source metadata. POJ-104: pair_id derivation from content_sha256 matching unresolved; must not be invented by loader.
+  - No duplicate pairs: same (sample_a_id, sample_b_id) combination must not appear more than once.
+  - Order constraint: (sample_a_id, sample_b_id) is ordered; swapping endpoints produces different pair_id. CodeNet existing positive pairs have defined order (sample_a_id = original, sample_b_id = variant).
+- **Endpoint validity**: Both sample_a_id and sample_b_id must resolve to valid samples in the dataset; both must have valid split assignments; both must be from same dataset.
+- **Pair label representation**:
+  - CodeNet: label: 1 for positive, label: 0 for negative. Label is explicit and separate from split.
+  - POJ-104: label: null / no_explicit_pair_label. Label not applicable; must not be inferred from split.
+  - Unified schema: "Pair labels and dataset splits are separate semantic domains." Label must not be inferred from split.
+- **Split consistency**:
+  - CodeNet: all positive pairs have split: train; no validation/test positive pairs may be fabricated.
+  - POJ-104: positive pair endpoints must both belong to same split; if endpoints in different splits, pair rejected as PAIR_ENDPOINT_MISMATCH.
+  - Cross-dataset: positive pairs not defined across datasets under Strategy B.

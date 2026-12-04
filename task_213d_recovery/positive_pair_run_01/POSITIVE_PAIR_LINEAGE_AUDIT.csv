@@ -1,0 +1,12 @@
+original_endpoint,variant_endpoint,dataset_match,problem_id_match,language_match,split_match,transformation_metadata_available,original_hash_matches_file,variant_hash_matches_file,lineage_valid
+codenet_s551934034,codenet_s551934034_v001,YES,YES,YES,YES,YES,YES,YES,YES
+codenet_s551934034,codenet_s551934034_v002,YES,YES,YES,YES,YES,YES,YES,YES
+codenet_s080797756,codenet_s080797756_v001,YES,YES,YES,YES,YES,YES,YES,YES
+codenet_s351133600,codenet_s351133600_v001,YES,YES,YES,YES,YES,YES,YES,YES
+codenet_s295472243,codenet_s295472243_v001,YES,YES,YES,YES,YES,YES,YES,YES
+codenet_s771659151,codenet_s771659151_v001,YES,YES,YES,YES,YES,YES,YES,YES
+codenet_s350804296,codenet_s350804296_v001,YES,YES,YES,YES,YES,YES,YES,YES
+codenet_s438444104,codenet_s438444104_v001,YES,YES,YES,YES,YES,YES,YES,YES
+codenet_s970192396,codenet_s970192396_v001,YES,YES,YES,YES,YES,YES,YES,YES
+codenet_s966660853,codenet_s966660853_v001,YES,YES,YES,YES,YES,YES,YES,YES
+codenet_s757445145,codenet_s757445145_v001,YES,YES,YES,YES,YES,YES,YES,YES

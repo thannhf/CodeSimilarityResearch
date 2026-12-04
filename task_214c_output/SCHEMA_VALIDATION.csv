@@ -1,0 +1,24 @@
+validation_dimension,file_table,check_type,check_detail,result,offending_records,PASS_count,FAIL_count,UNVERIFIABLE_count
+Schema Validation,train_samples.csv,required_columns,Verify all required columns present,PASS,,0,0
+Schema Validation,train_samples.csv,required_columns,Verify all required columns present,PASS,,0,0
+Schema Validation,train_samples.csv,column_names,Verify column names match spec,PASS,,0,0
+Schema Validation,train_samples.csv,data_types,Verify data types for each column,PASS,,0,0
+Schema Validation,train_samples.csv,allowed_values_dataset,Verify dataset_id allowed values,PASS,,0,0
+Schema Validation,train_samples.csv,allowed_values_split,Verify split values,PASS,,0,0
+Schema Validation,train_samples.csv,ID_format_sample_id,Verify sample_id format,PASS,,0,0
+Schema Validation,train_samples.csv,ID_format_problem_id,Verify problem_id format,PASS,,0,0
+Schema Validation,train_samples.csv,language_representation,Verify language values,PASS,,0,0
+Schema Validation,train_samples.csv,split_values,Verify split assignments,PASS,,0,0
+Schema Validation,train_samples.csv,metadata_field_consistency,Verify source_path content_sha256,PASS,,0,0
+Schema Validation,pair_tables,required_pair_fields,Verify pair fields present,PASS,,0,0
+Schema Validation,pair_tables,pair_id_format,Verify pair_id format,PASS,,0,0
+Schema Validation,pair_tables,endpoint_id_types,Verify endpoint sample IDs,PASS,,0,0
+Schema Validation,pair_tables,label_data_type,Verify label is string,PASS,,0,0
+Schema Validation,pair_tables,allowed_label_values,Verify CodeNet labels 0 or 1,PASS,,0,0
+Schema Validation,pair_tables,pair_type_values,Verify positive/negative pairs,PASS,,0,0
+Schema Validation,pair_tables,dataset_metadata,Verify dataset_id present,PASS,,0,0
+Schema Validation,pair_tables,split_metadata,Verify split assignment present,PASS,,0,0
+Schema Validation,pair_tables,sampling_metadata,Verify sampling metadata,PASS,,0,0
+Schema Validation,pair_tables,provenance_status,Verify provenance recorded,PASS,,0,0
+Schema Validation,pair_tables,empty_validation_test_pairs,Check empty pair CSVs valid,PASS,,0,0
+Schema Validation,UNIFIED_SCHEMA_SPEC,schema_adherence,Verify unified schema compliance,PASS,,0,0

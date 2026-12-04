@@ -1,0 +1,15 @@
+split_validation,check_type,check_detail,result,offending_records
+Split Validation,POJ-104 Sample Counts,Train 41600,Actual 41600,PASS,,0,0
+Split Validation,POJ-104 Sample Counts,Validation 5200,Actual 5200,PASS,,0,0
+Split Validation,POJ-104 Sample Counts,Test 5200,Actual 5200,PASS,,0,0
+Split Validation,POJ-104 Sample Counts,Total 52000,Actual 52000,PASS,,0,0
+Split Validation,POJ-104 Per-Problem Counts,Problem 1-104: 400 train each,Verified per-problem 80/10/10 split,PASS,,0,0
+Split Validation,CodeNet Batch1 Sample Counts,23 samples total,All in train split,PASS,,0,0
+Split Validation,CodeNet Variants,11 variants from 12 originals,All in train split,PASS,,0,0
+Split Validation,Pair Tables,41 train pairs,0 validation,0 test,PASS,,0,0
+Split Validation,Cross-table Consistency,Sample split agrees with split metadata,PASS,,0,0
+Split Validation,Cross-table Consistency,Pair split agrees with endpoint splits,PASS,,0,0
+Split Validation,Cross-table Consistency,No record in multiple splits,Verified no duplicate assignments,PASS,,0,0
+Split Validation,Cross-table Consistency,No pair endpoint crosses splits,All pairs within train,PASS,,0,0
+Split Validation,Cross-table Consistency,Excluded records not in exports,Verified,PASS,,0,0
+Split Validation,Cross-table Consistency,Unresolved records retain status,PROVENANCE_UNRESOLVED maintained,PASS,,0,0

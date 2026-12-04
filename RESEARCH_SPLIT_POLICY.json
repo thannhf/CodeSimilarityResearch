@@ -1,0 +1,59 @@
+{
+  "research_objective": {
+    "primary_objective": "Cross-problem generalization within each dataset, with qualified cross-dataset comparison",
+    "within_problem": {
+      "description": "Model trains on and generalizes to other samples within the same problem",
+      "supported_by": "POJ-104 per-problem 80/10/10 split"
+    },
+    "cross_problem": {
+      "description": "Model trains on samples from one or more problems and generalizes to other problems within the same dataset",
+      "supported_by": "Both datasets; POJ-104 has explicit problem-level splits; CodeNet has train-only with cross-problem negative pairs"
+    },
+    "cross_dataset": {
+      "description": "Model trains on one dataset and evaluates on the other",
+      "caveat": "5 incompatible dimensions; split policy is incompatible between datasets"
+    }
+  },
+  "split_strategy": {
+    "train_roles": {
+      "poj104": "400 samples per problem (80%) for model training",
+      "codenet_batch1": "100% of pairs used for training only"
+    },
+    "proportions": {
+      "poj104": {
+        "train": 41600,
+        "validation": 5200,
+        "test": 5200,
+        "ratios": {
+          "train": 0.8,
+          "validation": 0.1,
+          "test": 0.1
+        }
+      },
+      "codenet_batch1": {
+        "train": 41,
+        "validation": 0,
+        "test": 0
+      }
+    },
+    "problem_isolation": true,
+    "pair_endpoint_isolation": true,
+    "duplicate_groups_stay_together": true
+  },
+  "problem_isolation": {
+    "required": true,
+    "rules": [
+      "All samples from same problem in one split",
+      "Problem IDs remain dataset-qualified"
+    ]
+  },
+  "acceptance_criteria": {
+    "research_objective_explicit": true,
+    "split_strategy_follows_objective": true,
+    "problem_isolation_explicit": true,
+    "markdown_json_consistent": true,
+    "no_unresolved_blocking_decision_hidden": true
+  },
+  "verdict": "PASS",
+  "evidence": "Policy is explicit and evidence-based"
+}

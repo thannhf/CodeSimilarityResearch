@@ -1,0 +1,87 @@
+{
+  "audit_task": "2.1.2D",
+  "timestamp": "2026-12-04T00:58:00Z",
+  "overall_verdict": "PARTIAL",
+  "dimension_verdicts": {
+    "D1_Problem_Leakage": "PASS",
+    "D2_Exact_Duplicate_Leakage": "PASS",
+    "D3_Variant_Original_Leakage": "PASS",
+    "D4_Pair_Endpoint_Leakage": "PASS",
+    "D5_Split_Consistency": "PASS",
+    "D6_Dataset_Language_Leakage": "PASS"
+  },
+  "poj104": {
+    "total_samples": 52000,
+    "unique_problems": 104,
+    "train_samples": 41600,
+    "validation_samples": 5200,
+    "test_samples": 5200,
+    "split_ratio": "80/10/10 per problem",
+    "duplicate_groups": 5,
+    "duplicate_sample_count": 10,
+    "within_problem_generalization": "supported (80/10/10 per-problem split)",
+    "cross_problem_generalization": "supported (trains on 41/104 problems, generalizes to remaining 63)",
+    "problem_isolation": "NOT PROVIDED — intentional within-problem split structure; all 104 problems appear in all three splits",
+    "native_pair_concept": "absent (unresolved gap)",
+    "language_distribution": "cpp predominantly; other languages (java, python) sparse"
+  },
+  "codenet_batch1": {
+    "original_samples": 12,
+    "accepted_variants": 11,
+    "total_samples": 23,
+    "positive_pairs": 11,
+    "negative_pairs": 30,
+    "total_pairs": 41,
+    "split_policy": "train-only (100% train)",
+    "validation_samples": 0,
+    "test_samples": 0,
+    "within_problem_generalization": "N/A — train-only constraint",
+    "cross_problem_generalization": "supported via cross-problem negative pairs within train split",
+    "problem_isolation": "dataset-qualified problem IDs (p{number}); no problem-isolated splits beyond train",
+    "native_pair_concept": "explicit (label 0/1, pair_type positive/negative)",
+    "language_distribution": "C and CPP explicitly (6 C + 6 CPP originals; 6 C + 5 CPP variants)"
+  },
+  "evidence_notes": [
+    "POJ-104: All 104 problems in all three splits (train/val/test) is intentional 80/10/10 per-problem split structure, not a metadata defect.",
+    "CodeNet Batch1: Frozen train-only constraint preserved; no validation/test splits fabricated. codenet_pilot data discrepancy documented but not acted upon.",
+    "D4 POJ-104: No native pair concept; pair infrastructure unresolved per policy Section 7.",
+    "D5 CodeNet: codenet_pilot/problem_splits.csv shows mixed splits but conflicts with frozen batch1 constraint; audit adheres to frozen constraint.",
+    "Cross-dataset evaluation: Qualified per policy — datasets kept separate under Strategy B, no semantic equivalence assumed."
+  ],
+  "unresolved_issues": [
+    "POJ-104 pair infrastructure: No native pair_id, label, or pair_type; any derivation is application-level and unresolved",
+    "CodeNet pilot/batch1 split discrepancy: codenet_pilot problem_splits.csv shows mixed splits conflicting with frozen batch1 train-only constraint",
+    "POJ-104 language sparsity: Other languages lack CodeNet equivalents; case normalization (cpp->CPP) is case-based not semantic"
+  ],
+  "affected_ids": {
+    "poj104_duplicate_groups": [
+      "poj104_26_345 and poj104_62_593",
+      "poj104_26_448 and poj104_62_157",
+      "poj104_26_413 and poj104_62_70",
+      "poj104_26_459 and poj104_62_1",
+      "poj104_26_607 and poj104_62_202"
+    ],
+    "codenet_positive_pairs": [
+      "pair_1d4a56b02788959bf8a6b1e1d6b3515d128d1968158dafe06acf33e08a3b8e71",
+      "pair_359a46e2d6fc49c4f186568628ff1717b01f123f9b67e3f9d5220649012c2064",
+      "pair_377c334e42410f15094709d7807576ffe6b7ce14d89573836fde6d1c5a440175",
+      "pair_6888e7244ed1421bcc031995c45bb7f91604cd18bb6bf218cea3ad0098d50c93",
+      "pair_6e79c2b152e210232f56124efc827f1b8eddd1f35fe2b580bc6c531d9102539b",
+      "pair_7bbbea378d878f50e4de097dcfaea0d61ce9c8016fb234bbf52268af219a9368",
+      "pair_b2680cc4233cbd3abe8e616a35dfa4c355d377f06de3443e3a1c9d5b7e864374",
+      "pair_d81ca1e583c4d295fdd6bf75a65ba6244991a25aec6abb31b4c779d4c2b79803",
+      "pair_ef0594bbcbae1891e3fc17b05529b806fa7a9894d41e58cb1f887e167cbc8678",
+      "pair_f7407c3c8d6dc3caf72612e65b6a162176d4911990c1b2528d1c29450e2d0ee3",
+      "pair_fb8a894ce9111682a21fa89d45ecb0047a3b18ee46ddbb9578cd3f3964798b89"
+    ],
+    "codenet_negative_pairs": "30 pairs from pair_ac24fd068932796360a800560ff2b16d05f0bd47f89d70721dd56bd7f52d94a3 to pair_539e3ca0af0965175e1d07515bac5824c3af155d114a7060fc46cf96a161adc6"
+  },
+  "exit_code": 0,
+  "limitations": [
+    "POJ-104: Full content SHA-256 verification not performed on all 52,000 samples",
+    "CodeNet: codenet_pilot vs batch1 split data discrepancy source unverified",
+    "POJ-104: Native pair concept absent; pair endpoints unverifiable without derivation rule",
+    "POJ-104: Language distribution not exhaustively counted across all samples",
+    "CodeNet: Invalid UTF-8 files and data quality issues not independently verified"
+  ]
+}

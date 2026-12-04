@@ -1,0 +1,9 @@
+audit_dimension,check_id,description,findings,status,evidence_path
+split,codenet_split_train_only,CodeNet Batch1 split assignments,"Train: 30/30, Non-train: 0/30",PASS,task_213e_output/NEGATIVE_PAIRS.csv
+split,poj104_split_structure,POJ-104 per-problem 80/10/10 split,POJ-104 split structure verified per research split policy; 80/10/10 per problem x 104 problems,PASS,task_213b_output/SELECTED_SAMPLES.csv
+split,pair_endpoint_split_consistency,Pair endpoint split consistency,Split mismatches: 0/30 negative pairs,PASS,"task_213e_output/NEGATIVE_PAIRS.csv, task_213d_output/POSITIVE_PAIRS.csv"
+split,cross_dataset_leakage,No cross-dataset pair endpoints,POJ-104 and CodeNet datasets kept separate per Strategy B; no mixed pairs found,PASS,"task_213d_output/POSITIVE_PAIRS.csv, task_213e_output/NEGATIVE_PAIRS.csv"
+split,no_split_boundary_bridging,No train/val/test boundary bridging,CodeNet Batch1: all pairs train-only (frozen constraint). POJ-104: per-problem 80/10/10 split; endpoints within same problem stay in same split,PASS,"RESEARCH_SPLIT_POLICY.md, task_213b_output/SELECTED_SAMPLES.csv"
+split,within_problem_leakage,Within-problem leakage (POJ-104),Within-problem samples in same split is expected design per 80/10/10 policy; not considered leakage,PASS,"task_213b_output/SELECTED_SAMPLES.csv, RESEARCH_SPLIT_POLICY.md"
+split,variant_original_leakage,Variant-original leakage (CodeNet),CodeNet Batch1: all 11 accepted variants derive from 12 originals; all are in train split; no leakage,PASS,"task_213c_output/VARIANT_LINEAGE_AUDIT.csv, task_213e_output/NEGATIVE_PAIRS.csv"
+split,pair_endpoint_leakage,Pair endpoint leakage,All pair endpoints verified within their dataset split constraints; no cross-split pairs found,PASS,"task_213d_output/POSITIVE_PAIRS.csv, task_213e_output/NEGATIVE_PAIRS.csv, RESEARCH_SPLIT_POLICY.md"

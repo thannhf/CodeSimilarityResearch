@@ -1,0 +1,37 @@
+{
+  "total_sample_records": 52023,
+  "unique_sample_ids": 52023,
+  "train": {
+    "count": 41623,
+    "percentage": 80.00884224285412,
+    "dataset_breakdown": {
+      "poj104": 41600,
+      "codenet": 23
+    },
+    "language_breakdown": {
+      "cpp": 41600,
+      "C": 12,
+      "CPP": 11
+    }
+  },
+  "validation": {
+    "count": 5200,
+    "percentage": 9.995578878572939,
+    "dataset_breakdown": {
+      "poj104": 5200
+    },
+    "language_breakdown": {
+      "cpp": 5200
+    }
+  },
+  "test": {
+    "count": 5200,
+    "percentage": 9.995578878572939,
+    "dataset_breakdown": {
+      "poj104": 5200
+    },
+    "language_breakdown": {
+      "cpp": 5200
+    }
+  }
+}

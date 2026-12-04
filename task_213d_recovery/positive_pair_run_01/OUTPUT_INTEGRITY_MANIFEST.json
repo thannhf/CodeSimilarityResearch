@@ -1,0 +1,34 @@
+{
+  "output_directory": "task_213d_recovery/positive_pair_run_01",
+  "generated_at": "2026-12-04T00:00:00",
+  "files": {
+    "POSITIVE_PAIRS.csv": {
+      "byte_size": 2232,
+      "sha256": "f01b508be139d4f4b7740a90992110d83052679899a62af495719cf26231be84"
+    },
+    "POSITIVE_PAIR_LINEAGE_AUDIT.csv": {
+      "byte_size": 1031,
+      "sha256": "47000012ed93dbc2870d71ed4a534f578c83e65c901a3defd4ce7dd7ab1ae3d2"
+    },
+    "POSITIVE_PAIR_LABEL_AUDIT.csv": {
+      "byte_size": 1180,
+      "sha256": "e008231fb6307b8cd130518edf60682496961e51012c4ef59d2b3a83f8e6adb4"
+    },
+    "POSITIVE_PAIR_UNIQUENESS_AUDIT.csv": {
+      "byte_size": 1248,
+      "sha256": "819efc398cd247d4a451f32cbb0cd4aa32883e4c85620376416f3f1c7ad7f977"
+    },
+    "POSITIVE_PAIR_ENDPOINT_AUDIT.csv": {
+      "byte_size": 1652,
+      "sha256": "1a744358e9400d35b3938bdad0af45d3cf471a57c8225b3d2c1b128199ce833c"
+    },
+    "POSITIVE_PAIR_DISTRIBUTION.json": {
+      "byte_size": 428,
+      "sha256": "01e3f6142d63b17cb7d5b3b2c6b907175edb0bea167be8bcc0035b11726f7c5b"
+    },
+    "POSITIVE_PAIR_GENERATION_REPORT.md": {
+      "byte_size": 3483,
+      "sha256": "62c633b47e84f06485d3daccac33aa7720ed7c14e21cd20c07662936d7e129e7"
+    }
+  }
+}

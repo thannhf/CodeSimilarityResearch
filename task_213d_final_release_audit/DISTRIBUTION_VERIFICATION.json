@@ -1,0 +1,138 @@
+{
+  "language_distribution": {
+    "C": 6,
+    "CPP": 5
+  },
+  "transformation_distribution": {
+    "whitespace": 3,
+    "formatting": 2,
+    "comments": 6
+  },
+  "dataset_distribution": {
+    "train": 11,
+    "validation": 0,
+    "test": 0
+  },
+  "split_distribution": {
+    "train": 11,
+    "validation": 0,
+    "test": 0
+  },
+  "records": [
+    {
+      "pair_index": 1,
+      "original_sample_id": "s551934034",
+      "variant_id": "s551934034_v001",
+      "language": "C",
+      "transformation_type": "whitespace",
+      "dataset": "train",
+      "split": "train"
+    },
+    {
+      "pair_index": 2,
+      "original_sample_id": "s551934034",
+      "variant_id": "s551934034_v002",
+      "language": "C",
+      "transformation_type": "comments",
+      "dataset": "train",
+      "split": "train"
+    },
+    {
+      "pair_index": 3,
+      "original_sample_id": "s080797756",
+      "variant_id": "s080797756_v001",
+      "language": "C",
+      "transformation_type": "whitespace",
+      "dataset": "train",
+      "split": "train"
+    },
+    {
+      "pair_index": 4,
+      "original_sample_id": "s351133600",
+      "variant_id": "s351133600_v001",
+      "language": "C",
+      "transformation_type": "formatting",
+      "dataset": "train",
+      "split": "train"
+    },
+    {
+      "pair_index": 5,
+      "original_sample_id": "s438444104",
+      "variant_id": "s438444104_v001",
+      "language": "CPP",
+      "transformation_type": "comments",
+      "dataset": "train",
+      "split": "train"
+    },
+    {
+      "pair_index": 6,
+      "original_sample_id": "s295472243",
+      "variant_id": "s295472243_v001",
+      "language": "C",
+      "transformation_type": "formatting",
+      "dataset": "train",
+      "split": "train"
+    },
+    {
+      "pair_index": 7,
+      "original_sample_id": "s771659151",
+      "variant_id": "s771659151_v001",
+      "language": "C",
+      "transformation_type": "comments",
+      "dataset": "train",
+      "split": "train"
+    },
+    {
+      "pair_index": 8,
+      "original_sample_id": "s350804296",
+      "variant_id": "s350804296_v001",
+      "language": "CPP",
+      "transformation_type": "whitespace",
+      "dataset": "train",
+      "split": "train"
+    },
+    {
+      "pair_index": 9,
+      "original_sample_id": "s970192396",
+      "variant_id": "s970192396_v001",
+      "language": "CPP",
+      "transformation_type": "comments",
+      "dataset": "train",
+      "split": "train"
+    },
+    {
+      "pair_index": 10,
+      "original_sample_id": "s966660853",
+      "variant_id": "s966660853_v001",
+      "language": "CPP",
+      "transformation_type": "comments",
+      "dataset": "train",
+      "split": "train"
+    },
+    {
+      "pair_index": 11,
+      "original_sample_id": "s757445145",
+      "variant_id": "s757445145_v001",
+      "language": "CPP",
+      "transformation_type": "comments",
+      "dataset": "train",
+      "split": "train"
+    }
+  ],
+  "computed_from_csv": {
+    "language_distribution": {
+      "C": 6,
+      "CPP": 5
+    },
+    "transformation_distribution": {
+      "whitespace": 3,
+      "formatting": 2,
+      "comments": 6
+    }
+  },
+  "verification": {
+    "language_match": true,
+    "transformation_match": true,
+    "distribution_pass": true
+  }
+}

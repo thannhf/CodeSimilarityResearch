@@ -1,0 +1,46 @@
+{
+  "seed": 42,
+  "total_negative_pairs": 30,
+  "distribution": {
+    "by_split": {
+      "train": 30
+    },
+    "by_problem_a": {
+      "p00040": 3,
+      "p00045": 2,
+      "p00312": 4,
+      "p00899": 5,
+      "p02448": 1,
+      "p02525": 1,
+      "p02619": 5,
+      "p03103": 2,
+      "p03107": 3,
+      "p03221": 4
+    },
+    "by_problem_b": {
+      "p00040": 6,
+      "p00312": 1,
+      "p00899": 3,
+      "p01993": 3,
+      "p02448": 2,
+      "p02525": 2,
+      "p02619": 1,
+      "p02776": 1,
+      "p03103": 3,
+      "p03107": 6,
+      "p03221": 2
+    },
+    "by_language_pair": {
+      "C/C": 9,
+      "C/CPP": 9,
+      "CPP/C": 7,
+      "CPP/CPP": 5
+    },
+    "by_generation_method": {
+      "cross_problem_sampling": 30
+    }
+  },
+  "cross_problem_pairs": 30,
+  "same_split_pairs": 30,
+  "dataset": "codenet"
+}

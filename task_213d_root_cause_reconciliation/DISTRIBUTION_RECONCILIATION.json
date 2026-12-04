@@ -1,0 +1,83 @@
+{
+  "current": {
+    "total_pairs": 11,
+    "pairs_by_split": {
+      "train": 11,
+      "validation": 0,
+      "test": 0
+    },
+    "pairs_by_language": {
+      "C": 6,
+      "CPP": 5
+    },
+    "pairs_by_transformation_type": {
+      "whitespace": 4,
+      "formatting": 1,
+      "comments": 6
+    },
+    "pairs_by_problem_id": 5,
+    "eligible_originals": 11,
+    "eligible_variants": 11,
+    "excluded_variants": {
+      "reason": "",
+      "count": 0
+    }
+  },
+  "recovery_run_01": {
+    "total_pairs": 11,
+    "pairs_by_split": {
+      "train": 11,
+      "validation": 0,
+      "test": 0
+    },
+    "pairs_by_language": {
+      "C": 6,
+      "CPP": 5
+    },
+    "pairs_by_transformation_type": {
+      "whitespace": 4,
+      "formatting": 1,
+      "comments": 6
+    },
+    "pairs_by_problem_id": 5,
+    "eligible_originals": 11,
+    "eligible_variants": 11,
+    "excluded_variants": {
+      "reason": "",
+      "count": 0
+    }
+  },
+  "backup": {
+    "total_pairs": 11,
+    "pairs_by_split": {
+      "train": 0,
+      "validation": 0,
+      "test": 0
+    },
+    "pairs_by_language": {
+      "C": 10,
+      "CPP": 1
+    },
+    "pairs_by_transformation_type": {
+      "whitespace": 3,
+      "formatting": 1,
+      "comments": 7
+    },
+    "pairs_by_problem_id": 5,
+    "eligible_originals": 11,
+    "eligible_variants": 11,
+    "excluded_variants": {
+      "reason": "All 11 variants are stub files with '// Variant file' content. Hash mismatches detected between manifest and actual files. Variants not byte-identical to originals but not valid transformations either. All rejected as invalid for positive pair construction.",
+      "count": 11
+    }
+  },
+  "mismatches": {
+    "language_current_vs_recovery": "Current and recovery have same totals (C=6, CPP=5) but differ per-pair: pairs 5, 8, 9, 10 are C in recovery/backup but CPP in current CSV",
+    "language_current_vs_backup": "Current C=6/CPP=5 vs backup C=10/CPP=1 - four variants (5, 8, 9, 10) reclassified from C to CPP during remediation",
+    "language_backup_vs_recovery": "Backup C=10/CPP=1 vs recovery C=6/CPP=5 - remediation incorrectly reclassified 4 C variants to CPP",
+    "transformation_current_vs_recovery": "Current and recovery transformation distributions are identical (whitespace=4, formatting=1, comments=6)",
+    "transformation_current_vs_backup": "Current whitespace=4/formatting=1/comments=6 vs backup whitespace=3/formatting=1/comments=7 - pair 6 (s295472243) changed from formatting to whitespace during remediation",
+    "pair_id_policy": "Current CSV uses variant-derived IDs (pair_codenet_variantID); recovery run_01 uses different non-standard IDs; neither adopts the specified policy: pair_ + SHA256(UTF-8(codenet|positive|<original_sample_id>|<variant_id>))",
+    "distribution_json_vs_csv_mismatch": "Current distribution JSON says C=10/CPP=1 but CSV has C=6/CPP=5 - JSON not updated after CSV modifications, creating apparent distribution consistency that doesn't match actual data"
+  }
+}

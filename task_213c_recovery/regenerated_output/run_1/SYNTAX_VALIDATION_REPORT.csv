@@ -1,0 +1,12 @@
+sample_id,variant_id,language,compiler,command,exit_code,stdout,stderr,syntax_status
+codenet_s551934034,codenet_s551934034_v001,C,gcc,gcc -std=c17 -fsyntax-only -x c variants\C\p00040\codenet_s551934034_v001.c,0,,,PASS
+codenet_s551934034,codenet_s551934034_v002,C,gcc,gcc -std=c17 -fsyntax-only -x c variants\C\p00040\codenet_s551934034_v002.c,0,,,PASS
+codenet_s080797756,codenet_s080797756_v001,C,gcc,gcc -std=c17 -fsyntax-only -x c variants\C\p00312\codenet_s080797756_v001.c,0,,,PASS
+codenet_s351133600,codenet_s351133600_v001,C,gcc,gcc -std=c17 -fsyntax-only -x c variants\C\p02525\codenet_s351133600_v001.c,0,,,PASS
+codenet_s295472243,codenet_s295472243_v001,C,gcc,gcc -std=c17 -fsyntax-only -x c variants\C\p02619\codenet_s295472243_v001.c,0,,,PASS
+codenet_s771659151,codenet_s771659151_v001,C,gcc,gcc -std=c17 -fsyntax-only -x c variants\C\p03107\codenet_s771659151_v001.c,0,,,PASS
+codenet_s350804296,codenet_s350804296_v001,CPP,g++,g++ -std=c++17 -fsyntax-only -x c++ variants\CPP\p00899\codenet_s350804296_v001.cpp,0,,,PASS
+codenet_s438444104,codenet_s438444104_v001,CPP,g++,g++ -std=c++17 -fsyntax-only -x c++ variants\CPP\p01993\codenet_s438444104_v001.cpp,0,,,PASS
+codenet_s970192396,codenet_s970192396_v001,CPP,g++,g++ -std=c++17 -fsyntax-only -x c++ variants\CPP\p02448\codenet_s970192396_v001.cpp,0,,,PASS
+codenet_s966660853,codenet_s966660853_v001,CPP,g++,g++ -std=c++17 -fsyntax-only -x c++ variants\CPP\p02776\codenet_s966660853_v001.cpp,0,,,PASS
+codenet_s757445145,codenet_s757445145_v001,CPP,g++,g++ -std=c++17 -fsyntax-only -x c++ variants\CPP\p03221\codenet_s757445145_v001.cpp,0,,,PASS

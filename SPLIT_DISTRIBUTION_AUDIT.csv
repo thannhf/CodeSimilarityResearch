@@ -1,0 +1,10 @@
+dataset,split,count,percentage,unique_problems,notes
+poj104,train,41600,80.0,104,"Per-problem 80/10/10: 400 train per problem x 104 problems"
+poj104,validation,5200,10.0,104,"Per-problem 80/10/10: 50 validation per problem x 104 problems"
+poj104,test,5200,10.0,104,"Per-problem 80/10/10: 50 test per problem x 104 problems"
+poj104,duplicate_groups,10,0.019,0,"5 duplicate groups (10 samples); both samples in each group within same split"
+codenet_batch1,train,23,100.0,12,"12 original samples + 11 accepted variants; all in train split only"
+codenet_batch1,validation,0,0.0,12,"No validation split in frozen CodeNet Batch1; fabrication forbidden"
+codenet_batch1,test,0,0.0,12,"No test split in frozen CodeNet Batch1; fabrication forbidden"
+codenet_batch1,positive_pairs,11,26.8,41,"11 positive pairs (original-variant); all in train split"
+codenet_batch1,negative_pairs,30,73.2,41,"30 negative pairs (cross-problem); all in train split"

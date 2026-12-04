@@ -1,0 +1,28 @@
+{
+  "positive": {
+    "count": 11,
+    "percentage": 26.82926829268293,
+    "by_dataset": {
+      "codenet": 11
+    },
+    "by_split": {},
+    "by_language": {
+      "C": 12,
+      "CPP": 10
+    },
+    "by_problem": "original-variant pairs"
+  },
+  "negative": {
+    "count": 30,
+    "percentage": 73.17073170731707,
+    "by_dataset": {
+      "codenet": 30
+    },
+    "by_split": {},
+    "by_language": {
+      "C": 34,
+      "CPP": 26
+    },
+    "by_problem": "cross-problem"
+  }
+}

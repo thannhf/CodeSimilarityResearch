@@ -1,0 +1,92 @@
+{
+  "dataset_integration_decision": {
+    "strategy_selected": "B",
+    "strategy_name": "Unified schema, separate datasets",
+    "evidence_based": true,
+    "compatibility_matrix_reference": "DATASET_COMPATIBILITY_MATRIX-md-json-2-1-0C",
+    "poj104_characteristics": {
+      "total_samples": 52000,
+      "problems": 104,
+      "split_policy": "80/10/10 train/validation/test per problem",
+      "seed": 42,
+      "id_format": "poj104_{problem_id}_{sequential_number}",
+      "pair_representation": "Inferred from content_sha256 duplicate groups; no explicit pair_id or pair_type",
+      "label_semantics": "split (train/val/test) serves as implicit labeling",
+      "language_distribution": "cpp predominantly; other languages sparse",
+      "original_variant": "No variant concept; dedup via content_sha256 (5 duplicate groups)",
+      "source_hashes": "content_sha256 per file (one hash)",
+      "schema_version": "1.0.0"
+    },
+    "codenet_batch1_characteristics": {
+      "original_samples": 12,
+      "accepted_variants": 11,
+      "target_variants": 24,
+      "variant_acceptance_rate": 11 / 85,
+      "split_policy": "train only (100% train); no validation/test splits",
+      "id_format": "codenet_s{number}",
+      "pair_representation": "Explicit pair_id (pair_hash), sample_a_id/sample_b_id, label 0/1, pair_type positive/negative",
+      "label_semantics": "0=negative pair, 1=positive pair (pair similarity)",
+      "language_distribution": "6 C + 6 CPP originals; 6 C + 5 CPP variants accepted",
+      "original_variant": "Explicit variant_id (codenet_s{number}_vXXX) -> original_sample_id in variant_registry.csv",
+      "source_hashes": "source_sha256 + variant_sha256 per file (two hashes)",
+      "schema_version": "freeze record 1.0 + phase 2.0.8"
+    },
+    "cross_dataset_compatibility": {
+      "incompatible_dimensions": 4,
+      "partially_compatible_dimensions": 4,
+      "compatible_dimensions": 2,
+      "incompatible": [
+        "Sample IDs & ID namespace (poj104_ vs codenet_)",
+        "Pair IDs & pair representation (inferred vs explicit pair_hash)",
+        "Dataset/source namespace (source/ + ProgramData/ vs C/pXXX/ + CPP/pXXX/ + variants/)",
+        "Train/validation/test split (80/10/10 per problem vs train-only)"
+      ],
+      "partially_compatible": [
+        "Problem IDs (integer 1-104 vs string p{number})",
+        "Language normalization (cpp vs CPP case + spelling)",
+        "Original/variant lineage (content_sha256 dedup vs variant_id -> original_sample_id)",
+        "Schema versions & missing metadata (1.0.0 vs freeze 1.0 + phase 2.0.8)"
+      ],
+      "compatible": [
+        "Pair labels (both use integer 0/1, though different semantics)",
+        "Source metadata & source hashes (both use SHA-256)"
+      ]
+    },
+    "rationale_strategy_b": "Preserves data integrity (read-only compliance); enables cross-dataset analysis via explicit mapping rather than assuming compatibility; documents 4 incompatible dimensions instead of forcing merge; accounts for CodeNet train-only vs POJ-104 three-way split; builds on 2.1.0C compatibility matrix; moderate risk with explicit documentation vs high risk of Strategy C (derived dataset claiming equivalence where schemas differ) or Strategy A (no cross-dataset analysis)",
+    "why_not_strategy_a": "Does not enable cross-dataset analysis; compatibility matrix framework would be unused; research goal of cross-dataset similarity comparison not advanced",
+    "why_not_strategy_c": "Risks misleading equivalence claims given 4 incompatible dimensions; train-only vs three-way split conflict unresolvable in derived manifest without losing frozen artifact guarantees; 12.9% acceptance rate (11/85) is pipeline-specific and not transferable; extreme size imbalance (52,000 vs 23 artifacts) would bias derived dataset",
+    "required_transformations": [
+      "ID namespace mapping: poj104: prefix -> codenet: prefix; derive pair_ids from content_sha256 matches",
+      "Language case normalization: cpp -> CPP (POJ-104 lowercase vs CodeNet uppercase); map sparse languages",
+      "Path prefix remapping: source/{problem}/{filename} -> C/pXXX/{filename} or CPP/pXXX/{filename}",
+      "Split assignment: map POJ-104 80/10/10 per-problem to CodeNet train-only; explicitly flag no val/test equivalence",
+      "Pair label semantics: document that CodeNet 0/1 = pair similarity != POJ-104 split (train/val/test); do not treat matching integers as same semantics"
+    ],
+    "information_loss_risks": [
+      "Sample ID namespace collision risk if prefixes not disambiguated",
+      "Pair label semantics mismatch (split vs pair similarity) -- cannot map POJ-104 split to CodeNet pair label",
+      "CodeNet train-only split cannot replicate POJ-104 80/10/10 structure",
+      "POJ-104 content_sha256 dedup abstraction differs from CodeNet variant_id lineage",
+      "Sparse language distribution in POJ-104 may not map to C/CPP in CodeNet"
+    ],
+    "unresolved_gaps": [
+      "No automatic pair_id derivation for POJ-104 without content_sha256 matching infrastructure",
+      "Split policy cannot be replicated from CodeNet train-only constraint",
+      "Language case normalization (cpp -> CPP) is case-based, not semantic; other POJ-104 languages lack CodeNet equivalents",
+      "Acceptance rate 12.9% (11/85) is CodeNet pipeline-specific; not transferable to POJ-104",
+      "5 duplicate groups in POJ-104 vs 11/24 accepted variants in CodeNet -- different dedup abstractions"
+    ],
+    "safety_compliance": {
+      "read_only": true,
+      "no_dataset_modification": true,
+      "no_generation_cli": true,
+      "no_frozen_artifact_changes": true,
+      "no_data_normalization": true,
+      "no_merging": true
+    },
+    "validation": {
+      "markdown_contains_all_dimensions": true,
+      "json_parses_successfully": true
+    }
+  }
+}

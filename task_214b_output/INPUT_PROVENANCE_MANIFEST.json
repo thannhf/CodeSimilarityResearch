@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "creation_timestamp": "2026-12-04T13:01:02.075390+00:00",
+  "input_artifact_manifest": [
+    {
+      "source_file": "ASSEMBLED_SAMPLES.csv",
+      "record_count": 52023,
+      "format": "CSV",
+      "description": "Assembled samples",
+      "hash": "9dce30572fd8a6fcab6375bc3e512d567fb388c56e1218445292003931004aa9"
+    },
+    {
+      "source_file": "FINAL_PAIR_TABLE.csv",
+      "record_count": 41,
+      "format": "CSV",
+      "description": "Final pair table",
+      "hash": "5d5e1b88c680f434bacb43d94c733c20a40e9eb4d08cb08d81a677262d5ea7ad"
+    },
+    {
+      "source_file": "ASSEMBLED_VARIANTS.csv",
+      "record_count": 11,
+      "format": "CSV",
+      "description": "11 accepted CodeNet variants",
+      "hash": "e16a920bbf314c6def973cded7e444d8030f76225268701027afc947cc872763"
+    },
+    {
+      "source_file": "DATASET_ID_MAPPING.csv",
+      "record_count": 28,
+      "format": "CSV",
+      "description": "Dataset ID mapping",
+      "hash": "0bf59253ecb61dbdd0be5b77f4707434b9ab3ae0296afbb6820ade5d0b5d52ad"
+    },
+    {
+      "source_file": "NAMESPACE_MAPPING.csv",
+      "record_count": 28,
+      "format": "CSV",
+      "description": "Namespace mapping",
+      "hash": "ee794da840a258f418fd33cbe3b20bff6538e886986b2523232b9fb7f3b79690"
+    },
+    {
+      "source_file": "ASSEMBLY_RECONCILIATION.json",
+      "record_count": 1,
+      "format": "JSON",
+      "description": "Task 2.1.4A reconciliation report",
+      "hash": "f797a160d44440849ee9ddd9cd30fd79121268b39412195ad709edc1694676b0"
+    },
+    {
+      "source_file": "TRACEABILITY_MATRIX.csv",
+      "record_count": 80,
+      "format": "CSV",
+      "description": "Traceability matrix",
+      "hash": "2d6d4104cfafce9207cb9286348f039b76e21f4f9deae53b7d1590da6bb1711c"
+    }
+  ]
+}

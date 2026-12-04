@@ -1,0 +1,1 @@
+level,positive,negative,ratio,imbalance_ratio\noverall,11,30,0.2683,0.4634\nlanguage_pos:C,12,1.0909,\nlanguage_pos:CPP,10,0.9091,\nlanguage_neg:C,34,1.1333\nlanguage_neg:CPP,26,0.8667\n

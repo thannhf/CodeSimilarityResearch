@@ -1,0 +1,12 @@
+pair_id,var_id,data_batch1_sha256_first16,recovery_run1_sha256_first16,recovery_run2_sha256_first16,hash_match_data_batch1_rec1,hash_match_data_batch1_rec2,integrity_manifest_sha256,manifest_validates_actual_files,notes
+pair_codenet_1,s551934034_v001,92258c75ed8bff1a,92258c75ed8bff1a,92258c75ed8bff1a,yes,yes,f01b508be139d4f4,no,Manifest SHA1 doesn't match actual file hashes; pair 1 variant file is stub in task_213c_output but genuine in data_batch1 and recovery
+pair_codenet_2,s551934034_v002,b5fe778c1d3c1575,b5fe778c1d3c1575,b5fe778c1d3c1575,yes,yes,f01b508be139d4f4,no,Manifest SHA1 doesn't match actual file hashes
+pair_codenet_3,s080797756_v001,d3c5d6d60914ea48,d3c5d6d60914ea48,d3c5d6d60914ea48,yes,yes,f01b508be139d4f4,no,Manifest SHA1 doesn't match actual file hashes
+pair_codenet_4,s351133600_v001,bb317cc29ff8010e,bb317cc29ff8010e,bb317cc29ff8010e,yes,yes,f01b508be139d4f4,no,Manifest SHA1 doesn't match actual file hashes
+pair_codenet_5,s438444104_v001,b986bea550ee759b,b986bea550ee759b,b986bea550ee759b,yes,yes,f01b508be139d4f4,no,Manifest SHA1 doesn't match actual file hashes
+pair_codenet_6,s295472243_v001,bdbe371908f82911,bdbe371908f82911,bdbe371908f82911,yes,yes,f01b508be139d4f4,no,Manifest SHA1 doesn't match actual file hashes
+pair_codenet_7,s771659151_v001,9acfcfed8b129135,9acfcfed8b129135,9acfcfed8b129135,yes,yes,f01b508be139d4f4,no,Manifest SHA1 doesn't match actual file hashes
+pair_codenet_8,s350804296_v001,b46fb338473aa29a,b46fb338473aa29a,b46fb338473aa29a,yes,yes,f01b508be139d4f4,no,Manifest SHA1 doesn't match actual file hashes
+pair_codenet_9,s970192396_v001,c26c8a16e4166c62,c26c8a16e4166c62,c26c8a16e4166c62,yes,yes,f01b508be139d4f4,no,Manifest SHA1 doesn't match actual file hashes
+pair_codenet_10,s966660853_v001,59cb7da970c43d3b,59cb7da970c43d3b,59cb7da970c43d3b,yes,yes,f01b508be139d4f4,no,Manifest SHA1 doesn't match actual file hashes
+pair_codenet_11,s757445145_v001,ed24cd02a19b629c,ed24cd02a19b629c,ed24cd02a19b629c,yes,yes,f01b508be139d4f4,no,Manifest SHA1 doesn't match actual file hashes

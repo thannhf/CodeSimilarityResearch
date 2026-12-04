@@ -1,0 +1,42 @@
+{
+  "total_samples": 52023,
+  "unique_sample_ids": 52023,
+  "train_samples": 41623,
+  "val_samples": 5200,
+  "test_samples": 5200,
+  "train_by_dataset": {
+    "poj104": 41600,
+    "codenet": 23
+  },
+  "val_by_dataset": {
+    "poj104": 5200
+  },
+  "test_by_dataset": {
+    "poj104": 5200
+  },
+  "train_by_language": {
+    "cpp": 41600,
+    "C": 12,
+    "CPP": 11
+  },
+  "val_by_language": {
+    "cpp": 5200
+  },
+  "test_by_language": {
+    "cpp": 5200
+  },
+  "positive_pairs": 11,
+  "negative_pairs": 30,
+  "codenet_train": 23,
+  "codenet_val": 0,
+  "codenet_test": 0,
+  "poj104_problems_with_80_10_10": 104,
+  "total_poj104_problems": 104,
+  "variants": 11,
+  "variant_originals": 10,
+  "content_duplicate_groups": 6,
+  "isolated_samples": 52000,
+  "endpoint_min": 1,
+  "endpoint_max": 6,
+  "endpoint_avg": 3.57
+}

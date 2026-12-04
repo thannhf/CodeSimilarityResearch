@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0.0",
+  "assembly_input_identifiers": {
+    "samples_file": "ASSEMBLED_SAMPLES.csv",
+    "pairs_file": "FINAL_PAIR_TABLE.csv",
+    "variants_file": "ASSEMBLED_VARIANTS.csv",
+    "dataset_id_mapping": "DATASET_ID_MAPPING.csv",
+    "namespace_mapping": "NAMESPACE_MAPPING.csv",
+    "assembly_reconciliation": "ASSEMBLY_RECONCILIATION.json",
+    "traceability_matrix": "TRACEABILITY_MATRIX.csv",
+    "schema_validation_report": "SCHEMA_VALIDATION_REPORT.md",
+    "task_214a_final_report": "TASK_214A_FINAL_REPORT.md"
+  },
+  "input_file_hashes": {
+    "ASSEMBLED_SAMPLES.csv": "9dce30572fd8a6fcab6375bc3e512d567fb388c56e1218445292003931004aa9",
+    "ASSEMBLED_VARIANTS.csv": "e16a920bbf314c6def973cded7e444d8030f76225268701027afc947cc872763",
+    "FINAL_PAIR_TABLE.csv": "5d5e1b88c680f434bacb43d94c733c20a40e9eb4d08cb08d81a677262d5ea7ad",
+    "DATASET_ID_MAPPING.csv": "0bf59253ecb61dbdd0be5b77f4707434b9ab3ae0296afbb6820ade5d0b5d52ad",
+    "NAMESPACE_MAPPING.csv": "ee794da840a258f418fd33cbe3b20bff6538e886986b2523232b9fb7f3b79690",
+    "ASSEMBLY_RECONCILIATION.json": "f797a160d44440849ee9ddd9cd30fd79121268b39412195ad709edc1694676b0",
+    "TRACEABILITY_MATRIX.csv": "2d6d4104cfafce9207cb9286348f039b76e21f4f9deae53b7d1590da6bb1711c",
+    "SCHEMA_VALIDATION_REPORT.md": "ef76dafdf51a825afdb0a879c54332cc65ea73a4e56cb60a041da93bfadb5223",
+    "TASK_214A_FINAL_REPORT.md": "f8e52b9c1f04c74950abe5cda7aaa183dda09ab569ef4f4e9c22ed1e974199e8"
+  },
+  "export_timestamp": "2026-12-04T12:56:51.333239+00:00",
+  "dataset_names": [
+    "poj104",
+    "codenet"
+  ],
+  "split_names": [
+    "train",
+    "validation",
+    "test"
+  ],
+  "split_policy_references": {
+    "poj104": "80/10/10 per-problem split from Research Split Policy v1.0",
+    "codenet": "train-only from Production Generation Plan v1.0"
+  },
+  "sample_counts_per_dataset_and_split": {
+    "poj104": {
+      "train": 41600,
+      "validation": 5200,
+      "test": 5200,
+      "total": 52000
+    },
+    "codenet": {
+      "train": 23,
+      "validation": 0,
+      "test": 0,
+      "total": 23
+    }
+  },
+  "pair_counts_per_dataset_and_split": {
+    "codenet": {
+      "train": 41,
+      "validation": 0,
+      "test": 0,
+      "total": 41
+    }
+  },
+  "language_counts": {
+    "cpp": 52000,
+    "C": 12,
+    "CPP": 11
+  },
+  "problem_counts": {
+    "poj104": 104,
+    "codenet": 12
+  },
+  "variant_counts": {
+    "codenet": 11
+  },
+  "group_isolation_rules": {
+    "poj104": {
+      "within_problem_splitting": true,
+      "duplicate_groups_stay_together": true,
+      "per_problem_80_10_10": true
+    },
+    "codenet": {
+      "train_only": true,
+      "no_validation_test_fabricated": true
+    }
+  },
+  "group_overlap_statistics": {
+    "exact_sample_id_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "original_sample_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "variant_original_lineage_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "pair_endpoint_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "problem_id_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "duplicate_group_overlap": "PASS - all duplicate groups stay in same split",
+    "dataset_language_constraints": "POJ-104: cpp predominant; CodeNet: C/CPP; separate datasets"
+  },
+  "excluded_record_counts": {
+    "invalid_utf8_poj104": "~1200+ (documented data quality issues, do not affect split assignments)"
+  },
+  "unresolved_record_counts": {
+    "task_213d_provenance": "PARTIAL - prior issues resolved but independent audit skipped",
+    "task_213e_audit": "PARTIAL - independent audit was skipped by researcher decision",
+    "pair_label_semantics": "Cannot infer pair labels from split assignments"
+  },
+  "provenance_status": {
+    "positive_pairs": "AUTHORITATIVE with explicit provenance marking (Task 2.1.3D verified)",
+    "negative_pairs": "PROVENANCE_UNRESOLVED (independent audit skipped in Task 2.1.3E)",
+    "sample_splits": "VERIFIED per source metadata"
+  },
+  "export_reproducibility_info": {
+    "seed": 42,
+    "algorithm": "per-problem greedy v1.0.0",
+    "target_proportions": {
+      "poj104": {
+        "train": 0.8,
+        "validation": 0.1,
+        "test": 0.1
+      }
+    },
+    "input_manifest_hash": null
+  }
+}

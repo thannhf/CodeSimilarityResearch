@@ -1,0 +1,128 @@
+{
+  "language_distribution": {
+    "C": 6,
+    "CPP": 5
+  },
+  "transformation_distribution": {
+    "whitespace": 3,
+    "formatting": 2,
+    "comments": 6
+  },
+  "dataset_distribution": {
+    "train": 11,
+    "validation": 0,
+    "test": 0
+  },
+  "split_distribution": {
+    "train": 11,
+    "validation": 0,
+    "test": 0
+  },
+  "records": [
+    {
+      "pair_index": 1,
+      "original_sample_id": "s551934034",
+      "variant_id": "s551934034_v001",
+      "language": "C",
+      "transformation_type": "whitespace",
+      "dataset": "train",
+      "split": "train"
+    },
+    {
+      "pair_index": 2,
+      "original_sample_id": "s551934034",
+      "variant_id": "s551934034_v002",
+      "language": "C",
+      "transformation_type": "comments",
+      "dataset": "train",
+      "split": "train"
+    },
+    {
+      "pair_index": 3,
+      "original_sample_id": "s080797756",
+      "variant_id": "s080797756_v001",
+      "language": "C",
+      "transformation_type": "whitespace",
+      "dataset": "train",
+      "split": "train"
+    },
+    {
+      "pair_index": 4,
+      "original_sample_id": "s351133600",
+      "variant_id": "s351133600_v001",
+      "language": "C",
+      "transformation_type": "formatting",
+      "dataset": "train",
+      "split": "train"
+    },
+    {
+      "pair_index": 5,
+      "original_sample_id": "s438444104",
+      "variant_id": "s438444104_v001",
+      "language": "CPP",
+      "transformation_type": "comments",
+      "dataset": "train",
+      "split": "train"
+    },
+    {
+      "pair_index": 6,
+      "original_sample_id": "s295472243",
+      "variant_id": "s295472243_v001",
+      "language": "C",
+      "transformation_type": "formatting",
+      "dataset": "train",
+      "split": "train"
+    },
+    {
+      "pair_index": 7,
+      "original_sample_id": "s771659151",
+      "variant_id": "s771659151_v001",
+      "language": "C",
+      "transformation_type": "comments",
+      "dataset": "train",
+      "split": "train"
+    },
+    {
+      "pair_index": 8,
+      "original_sample_id": "s350804296",
+      "variant_id": "s350804296_v001",
+      "language": "CPP",
+      "transformation_type": "whitespace",
+      "dataset": "train",
+      "split": "train"
+    },
+    {
+      "pair_index": 9,
+      "original_sample_id": "s970192396",
+      "variant_id": "s970192396_v001",
+      "language": "CPP",
+      "transformation_type": "comments",
+      "dataset": "train",
+      "split": "train"
+    },
+    {
+      "pair_index": 10,
+      "original_sample_id": "s966660853",
+      "variant_id": "s966660853_v001",
+      "language": "CPP",
+      "transformation_type": "comments",
+      "dataset": "train",
+      "split": "train"
+    },
+    {
+      "pair_index": 11,
+      "original_sample_id": "s757445145",
+      "variant_id": "s757445145_v001",
+      "language": "CPP",
+      "transformation_type": "comments",
+      "dataset": "train",
+      "split": "train"
+    }
+  ],
+  "contradictions_resolved": {
+    "language_current_vs_backup": "Current CSV C=6/CPP=5 is authoritative; backup C=10/CPP=1 reflects incorrect remediation reclassifications of pairs 5, 8, 9, 10 without primary-source evidence",
+    "language_restoration_attempted": "Restoring to C=10/CPP=1 would be erroneous — pairs 5, 8, 9, 10 are authoritatively CPP based on source file content (contain iostream, using namespace std, etc.)",
+    "pair6_transformation": "Current CSV/ recovery record whitespace; primary evidence (CODENET_BATCH1_METADATA_INVENTORY.json variant registry) definitively establishes formatting as correct type",
+    "pair_id_policy": "All 11 current and recovery pair IDs use variant-derived format; none adopt the specified policy: pair_ + SHA256(UTF-8(codenet|positive|<original_sample_id>|<variant_id>))"
+  }
+}

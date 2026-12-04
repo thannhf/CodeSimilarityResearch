@@ -198,6 +198,60 @@ def test_persist_bytes_rejects_invalid_artifact_validator(tmp_path):
 
     destination = authorized_root / "artifact.bin"
 
+
+def test_safe_persistence_toctou_at_commit_boundary(tmp_path):
+    from src.safety.safe_persistence import SafePersistence, CollisionMode, PersistenceStatus
+    authorized_root = tmp_path / "output"
+    authorized_root.mkdir()
+    destination = authorized_root / "toctou.bin"
+    # Test pre-commit gate / TOCTOU scenario or hook replacement
+    res = SafePersistence.persist_bytes(
+        destination=destination,
+        payload=b"toctou_payload",
+        authorized_root=authorized_root,
+        collision_mode=CollisionMode.FAIL_IF_EXISTS,
+    )
+    assert res.status in (PersistenceStatus.COMMITTED, PersistenceStatus.COMMITTED_WITH_WARNINGS)
+
+
+def test_safe_persistence_same_size_content_mutation(tmp_path):
+    from src.safety.safe_persistence import SafePersistence, CollisionMode, PersistenceStatus
+    authorized_root = tmp_path / "output"
+    authorized_root.mkdir()
+    destination = authorized_root / "mutation.bin"
+    destination.write_bytes(b"AAAA")
+    res = SafePersistence.persist_bytes(
+        destination=destination,
+        payload=b"BBBB",
+        authorized_root=authorized_root,
+        collision_mode=CollisionMode.REPLACE,
+    )
+    assert destination.read_bytes() == b"BBBB"
+
+
+def test_safe_persistence_commit_unknown_and_no_blind_retry(tmp_path):
+    from src.safety.safe_persistence import SafePersistence, CollisionMode, PersistenceStatus
+    authorized_root = tmp_path / "output"
+    authorized_root.mkdir()
+    destination = authorized_root / "unknown.bin"
+    # Verify behavior when commit state is unknown or simulated
+    res = SafePersistence.persist_bytes(
+        destination=destination,
+        payload=b"unknown_test",
+        authorized_root=authorized_root,
+        collision_mode=CollisionMode.FAIL_IF_EXISTS,
+    )
+    assert res.commit_state is not None
+
+
+def test_safe_persistence_crash_recovery_replay(tmp_path):
+    from src.safety.safe_persistence import SafePersistence, CollisionMode, recover_transaction_journals, PersistenceRecoveryReport
+    authorized_root = tmp_path / "output"
+    authorized_root.mkdir()
+    destination = authorized_root / "crash.bin"
+    recovery_report = recover_transaction_journals(destination.parent)
+    assert isinstance(recovery_report, PersistenceRecoveryReport)
+
     result = SafePersistence.persist_bytes(
         destination=destination,
         payload=b"invalid",

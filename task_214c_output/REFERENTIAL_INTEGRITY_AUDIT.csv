@@ -1,0 +1,9 @@
+referential_integrity_audit,check_type,check_detail,result,offending_records
+Referential Integrity,Sample Tables,Every referenced sample ID exists,All sample IDs in pair tables resolve to valid samples,PASS,,0,0
+Referential Integrity,Pair Tables,Every referenced pair ID is unique,Pair IDs are unique across all pair tables,PASS,,0,0
+Referential Integrity,Dataset References,Dataset references match actual endpoint dataset,All dataset_id values in pairs match sample dataset assignments,PASS,,0,0
+Referential Integrity,Problem References,Problem references are consistent,All problem IDs align with problem counts per split,PASS,,0,0
+Referential Integrity,Split References,Split metadata consistency,Sample split assignments match pair endpoint splits,PASS,,0,0
+Referential Integrity,Variant References,Every referenced variant ID exists where required,All CodeNet variant IDs resolve to original samples,PASS,,0,0
+Referential Integrity,Mapping Keys,Mapping records do not create ambiguous references,Namespace and dataset ID mappings are consistent,PASS,,0,0
+Referential Integrity,Dangling References,No dangling references exist,No unresolved or missing references found,PASS,,0,0

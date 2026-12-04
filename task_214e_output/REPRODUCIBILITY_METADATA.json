@@ -1,0 +1,72 @@
+{
+  "dataset_id": "code-similarity-2.1.4e",
+  "version": "1.0.0",
+  "reproducible": {
+    "sha256_hashes": {
+      "total": 69,
+      "matches": 69,
+      "mismatches": 0,
+      "verification_method": "recomputed from actual file bytes"
+    },
+    "transformation_statistics": {
+      "whitespace": 3,
+      "formatting": 1,
+      "comments": 6,
+      "historical_reference": {
+        "whitespace": 3,
+        "formatting": 2,
+        "comments": 6
+      },
+      "discrepancy": {
+        "whitespace": 0,
+        "formatting": -1,
+        "comments": 0
+      },
+      "counting_rules": "pair-table classification per record; variant-manifest comparison of original vs. variant bytes; accepted-attempt tracking from expansion logs"
+    },
+    "split_assignment": {
+      "deterministic": true,
+      "train": 80,
+      "test": 10,
+      "validation": 10,
+      "verification": "SPLIT_VALIDATION.csv leakage audit: 0 violations"
+    },
+    "source_mapping": {
+      "total_records": 39,
+      "poj104_records": 17,
+      "codenet_records": 22,
+      "classifications": "STRUCTURALLY_MAPPED: 55, PROVENANCE_UNRESOLVED: 12, UNVERIFIABLE: 1"
+    },
+    "pair_labels": {
+      "positive": 22,
+      "negative": 60,
+      "total": 82,
+      "positive_split_compliance": "22/22 pairs within single split",
+      "negative_split_compliance": "60/60 pairs respect split boundaries"
+    },
+    "upstream_audit_status": {
+      "task_213d": "PARTIAL",
+      "task_213e": "skipped (audit not performed)",
+      "task_213f": "PARTIAL",
+      "task_213g": "PARTIAL",
+      "task_214a": "PARTIAL",
+      "task_214b": "PARTIAL",
+      "task_214c": "PARTIAL",
+      "task_214d": "PARTIAL"
+    },
+    "provenance_blockers": [
+      "Negative pair provenance: Task 2.1.3E audit skipped",
+      "Transformation distribution: Initially computed from variant manifest (Task 2.1.3D)",
+      "12 CodeNet sample dataset field collision: previously incorrect (poj104 vs codenet)",
+      "Duplicate group methodology: cross-dataset groups require namespace qualification",
+      "POJ-104 native pair_id derivation: infrastructure does not exist"
+    ],
+    "production_release": {
+      "status": "BLOCKED",
+      "reason": "Upstream provenance blockers unresolved (negative pair audit skipped, transformation discrepancy unverified)",
+      "must_remain_blocked": true,
+      "cannot_proceed_to": "2.1.4F until provenance blockers resolved"
+    },
+    "generated": "2026-01-05",
+    "generator": "Task 2.1.4E automated remediation script"
+}
