@@ -1,0 +1,7 @@
+blocker_id,category,description,status,related_task,resolution_status
+BP1, pair_infrastructure, POJ-104 native pair_id derivation: Infrastructure does not exist; any derived pair identity is application-level and unresolved, PROVENANCE_UNRESOLVED, task_213d, Cannot fabricate; must remain undocumented or application-specific
+BP2, pair_provenance, Negative pair provenance: Task 2.1.3E independent audit was skipped; negative pair origins cannot be fully verified, PROVENANCE_UNRESOLVED, task_213e, Audit was skipped; origins remain unverifiable
+BP3, transformation_stats, Transformation distribution discrepancy: Historical formatting=2 vs current export formatting=1 (1 record affected), DISCREPANCY_DOCUMENTED, task_214e_output, Preserved explicitly; no forced matching of totals
+BP4, dataset_fields, CodeNet dataset-field collision: 12 samples previously mislabeled as poj104 instead of codenet; corrected via policy but provenance chain not fully verified, CORRECTED_DOCUMENTED, task_214e_output, Policy correction applied; provenance chain not fully verified
+BP5, duplicate_methodology, Duplicate-group methodology: content_sha256-based; cross-dataset groups require namespace qualification, METHODOLOGY_DOCUMENTED, task_214e_output, Content-sha256 dedup groups documented with namespace qualifiers
+BP6, language_distribution, POJ-104 language sparsity: Other languages lack CodeNet equivalents; case normalization (cpp->CPP) is case-based not semantic, UNAVAILABLE, task_213d, Case-based normalization not generalizable to other languages
