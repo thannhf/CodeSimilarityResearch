@@ -92,10 +92,13 @@ class VariantGenerationRunner:
                 )
 
                 batch_result.sample_results.append(result)
-                batch_result.samples_succeeded += 1
-
                 batch_result.variants_written += result.written_count
                 batch_result.variants_registered += result.registered_count
+                failures = [item for item in getattr(result, "persistence_results", ()) if not item.success]
+                if failures:
+                    detail = "; ".join(f"{item.variant_id}: {item.error}" for item in failures)
+                    raise RuntimeError(f"Variant persistence failed: {detail}")
+                batch_result.samples_succeeded += 1
 
             except Exception as exc:
                 batch_result.samples_failed += 1

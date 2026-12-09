@@ -5,13 +5,11 @@ from collections import Counter
 from src.data.final_dataset_validation_config import (
     FinalDatasetValidationConfig,
 )
-from src.data.pair_models import PairRecord
 from src.data.final_dataset_validation_models import (
     FinalDatasetValidationIssue,
     FinalDatasetValidationReport,
     FinalDatasetValidationStatus,
 )
-from collections import Counter
 from src.data.pair_models import PairRecord, PairSplit
 from src.data.pair_selection_models import PairSelectionResult
 
@@ -143,6 +141,7 @@ class FinalDatasetValidator:
 
         if self.config.check_split_integrity:
             sample_splits: dict[str, set[PairSplit]] = {}
+            lineage_splits: dict[str, set[PairSplit]] = {}
 
             for pair in pair_list:
                 sample_splits.setdefault(
@@ -152,6 +151,8 @@ class FinalDatasetValidator:
                 sample_splits.setdefault(
                     pair.sample_b_id, set()
                 ).add(pair.split)
+                lineage_splits.setdefault(pair.source_a_id, set()).add(pair.split)
+                lineage_splits.setdefault(pair.source_b_id, set()).add(pair.split)
 
             leaked_samples = {
                 sample_id: splits
@@ -170,14 +171,15 @@ class FinalDatasetValidator:
                         severity=FinalDatasetValidationStatus.FAIL,
                     )
                 )
-        
-        # if not isinstance(
-        #     selection_result,
-        #     PairSelectionResult,
-        # ):
-        #     raise TypeError(
-        #         "selection_result must be a PairSelectionResult."
-        #     )
+            leaked_lineages = sorted(
+                lineage for lineage, splits in lineage_splits.items() if len(splits) > 1
+            )
+            if leaked_lineages:
+                issues.append(FinalDatasetValidationIssue(
+                    code="SPLIT_LINEAGE_LEAKAGE",
+                    message=f"Source lineages appear across multiple splits: {leaked_lineages}",
+                    severity=FinalDatasetValidationStatus.FAIL,
+                ))
 
         if (self.config.check_selection_integrity and selection_result is not None):
             for pair in selection_result.selected_pairs:
@@ -186,15 +188,6 @@ class FinalDatasetValidator:
                         "All selection_result items must be PairRecord instances."
                     )
                 
-            actual_pair_ids = {
-                pair.pair_id for pair in pair_list
-            }
-
-            selected_pair_ids = {
-                pair.pair_id
-                for pair in selection_result.selected_pairs
-            }
-
             selection_pair_ids = [
                 pair.pair_id
                 for pair in selection_result.selected_pairs

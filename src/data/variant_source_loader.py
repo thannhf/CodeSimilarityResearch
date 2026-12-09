@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 from dataclasses import dataclass
+from hashlib import sha256
 from pathlib import Path
 
 
@@ -31,6 +32,7 @@ class LoadedSample:
     source_path: Path
     source_text: str
     file_size_bytes: int
+    content_sha256: str = ""
 
 
 class VariantSourceLoader:
@@ -56,10 +58,13 @@ class VariantSourceLoader:
         metadata_path: Path | str,
         splits_path: Path | str,
         source_root: Path | str,
+        *,
+        verify_split_hashes: bool = False,
     ) -> None:
         self.metadata_path = Path(metadata_path)
         self.splits_path = Path(splits_path)
         self.source_root = Path(source_root).resolve()
+        self.verify_split_hashes = verify_split_hashes
 
     @staticmethod
     def _read_csv(path: Path) -> list[dict[str, str]]:
@@ -74,7 +79,11 @@ class VariantSourceLoader:
                 encoding="utf-8-sig",
                 newline="",
             ) as file:
-                return list(csv.DictReader(file))
+                reader = csv.DictReader(file, strict=True)
+                rows = list(reader)
+                if any(None in row or None in row.values() for row in rows):
+                    raise SourceMetadataError(f"Invalid CSV row length: {path}")
+                return rows
         except (OSError, UnicodeError, csv.Error) as exc:
             raise SourceMetadataError(
                 f"Cannot read CSV file: {path}"
@@ -161,10 +170,7 @@ class VariantSourceLoader:
             for row in valid_metadata
         }
 
-        splits_by_id = {
-            row["sample_id"]: row["split"].strip()
-            for row in split_rows
-        }
+        splits_by_id = {row["sample_id"]: row for row in split_rows}
 
         missing_splits = (
             set(metadata_by_id) - set(splits_by_id)
@@ -187,7 +193,8 @@ class VariantSourceLoader:
         loaded_samples: list[LoadedSample] = []
 
         for sample_id, row in metadata_by_id.items():
-            split = splits_by_id[sample_id]
+            split_row = splits_by_id[sample_id]
+            split = split_row["split"].strip()
 
             if split not in VALID_SPLITS:
                 raise SourceMetadataError(
@@ -204,13 +211,18 @@ class VariantSourceLoader:
                 )
 
             try:
-                source_text = source_path.read_text(
-                    encoding="utf-8"
-                )
+                source_bytes = source_path.read_bytes()
+                source_text = source_bytes.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
             except (OSError, UnicodeError) as exc:
                 raise SourceFileLoadError(
                     f"Cannot read source file: {source_path}"
                 ) from exc
+
+            digest = sha256(source_bytes).hexdigest()
+            if self.verify_split_hashes and split_row.get("content_sha256") not in (None, "", digest):
+                raise SourceFileLoadError(f"Source changed since split assignment: {sample_id}")
+            if split_row.get("problem_id") not in (None, row["problem_id"]):
+                raise SourceMetadataError(f"Split problem_id disagrees with metadata: {sample_id}")
 
             try:
                 file_size_bytes = int(row["file_size_bytes"])
@@ -234,6 +246,7 @@ class VariantSourceLoader:
                     source_path=source_path,
                     source_text=source_text,
                     file_size_bytes=file_size_bytes,
+                    content_sha256=digest,
                 )
             )
 
