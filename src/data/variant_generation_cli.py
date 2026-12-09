@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+import shutil
 from typing import Any, Callable, Sequence
 
 from datetime import datetime, timezone
@@ -22,6 +23,36 @@ from src.data.variant_generation_run_summary import (
     VariantGenerationRunSummaryBuilder,
     VariantGenerationRunSummaryExporter,
 )
+
+
+def build_runner(*, master_seed, variants_root, registry_path, report_path):
+    from src.data.variant_generation_report import VariantGenerationReport
+    from src.data.variant_generation_runner import VariantGenerationRunner
+    from src.data.variant_output_writer import VariantOutputWriter
+    from src.data.variant_pipeline_orchestrator import VariantPipelineOrchestrator
+    from src.data.variant_registry import VariantRegistry
+    from src.transformations.comments import CommentsTransformation
+    from src.transformations.formatting import FormattingTransformation
+    from src.transformations.validation.v3_syntax import SyntaxValidator
+    from src.transformations.validation.validator import VariantValidator
+    from src.transformations.variant_generator import VariantGenerator
+    from src.transformations.whitespace import WhitespaceTransformation
+
+    compiler = shutil.which("clang++") or shutil.which("g++")
+    if compiler is None:
+        raise ValueError("Install clang++ or g++ and make it available on PATH.")
+    transformations = [WhitespaceTransformation(), FormattingTransformation(), CommentsTransformation()]
+    generator = VariantGenerator(
+        transformations,
+        {transformation.name: 1 / len(transformations) for transformation in transformations},
+        VariantValidator(v3=SyntaxValidator(compiler=compiler)),
+    )
+    orchestrator = VariantPipelineOrchestrator(
+        generator, VariantOutputWriter(variants_root), VariantRegistry(registry_path),
+        VariantGenerationReport(dataset=Path(registry_path).parent.parent.name, quota_target=2),
+        validator_version="1.0.0",
+    )
+    return VariantGenerationRunner(orchestrator, master_seed)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -194,11 +225,12 @@ def main(
     parser = build_parser()
     args = parser.parse_args(argv)
 
-    if runner_factory is None:
-        runner_factory = build_default_runner
-
     if loader_factory is None:
-        loader_factory = build_default_loader
+        from src.data.variant_source_loader import VariantSourceLoader
+
+        loader_factory = VariantSourceLoader
+    if runner_factory is None:
+        runner_factory = build_runner
 
     started_at = datetime.now(timezone.utc).isoformat()
 
@@ -275,7 +307,8 @@ def main(
                 f"... and {summary.error_count - 10} more errors."
             )
 
-    return 0 if summary.status == "SUCCESS" else 1
+    return 0 if summary.status == "COMPLETED" else 1
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

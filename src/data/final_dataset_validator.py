@@ -15,11 +15,7 @@ from src.data.final_dataset_validation_models import (
     FinalDatasetValidationReport,
     FinalDatasetValidationStatus,
 )
-from src.data.final_dataset_contract import (
-    FINAL_DATASET_CONTRACT_VERSION,
-    dataset_payload_fingerprint,
-)
-from src.data.pair_models import PairRecord, PairSplit, PairType
+from src.data.pair_models import PairRecord, PairSplit
 from src.data.pair_selection_models import PairSelectionResult
 from src.data.canonical_metadata import (
     CanonicalMetadataError,
@@ -292,6 +288,7 @@ class FinalDatasetValidator:
 
         if self.config.check_split_integrity:
             sample_splits: dict[str, set[PairSplit]] = {}
+            lineage_splits: dict[str, set[PairSplit]] = {}
 
             for pair in pair_list:
                 sample_splits.setdefault(
@@ -301,6 +298,8 @@ class FinalDatasetValidator:
                 sample_splits.setdefault(
                     pair.sample_b_id, set()
                 ).add(pair.split)
+                lineage_splits.setdefault(pair.source_a_id, set()).add(pair.split)
+                lineage_splits.setdefault(pair.source_b_id, set()).add(pair.split)
 
             leaked_samples = {
                 sample_id: splits
@@ -319,14 +318,15 @@ class FinalDatasetValidator:
                         severity=FinalDatasetValidationStatus.FAIL,
                     )
                 )
-        
-        # if not isinstance(
-        #     selection_result,
-        #     PairSelectionResult,
-        # ):
-        #     raise TypeError(
-        #         "selection_result must be a PairSelectionResult."
-        #     )
+            leaked_lineages = sorted(
+                lineage for lineage, splits in lineage_splits.items() if len(splits) > 1
+            )
+            if leaked_lineages:
+                issues.append(FinalDatasetValidationIssue(
+                    code="SPLIT_LINEAGE_LEAKAGE",
+                    message=f"Source lineages appear across multiple splits: {leaked_lineages}",
+                    severity=FinalDatasetValidationStatus.FAIL,
+                ))
 
         if (self.config.check_selection_integrity and selection_result is not None):
             for pair in selection_result.selected_pairs:
@@ -335,15 +335,6 @@ class FinalDatasetValidator:
                         "All selection_result items must be PairRecord instances."
                     )
                 
-            actual_pair_ids = {
-                pair.pair_id for pair in pair_list
-            }
-
-            selected_pair_ids = {
-                pair.pair_id
-                for pair in selection_result.selected_pairs
-            }
-
             selection_pair_ids = [
                 pair.pair_id
                 for pair in selection_result.selected_pairs
@@ -472,189 +463,4 @@ class FinalDatasetValidator:
             positive_count=positive_count,
             negative_count=negative_count,
             issues=tuple(issues),
-            dataset_fingerprint=fingerprint,
-            contract_version=FINAL_DATASET_CONTRACT_VERSION,
-            config_fingerprint=(
-                config_fingerprint or self._config_fingerprint()
-            ),
         )
-
-    def _config_fingerprint(self) -> str:
-        payload = json.dumps(
-            asdict(self.config),
-            sort_keys=True,
-            separators=(",", ":"),
-            allow_nan=False,
-        ).encode("utf-8")
-        return hashlib.sha256(payload).hexdigest()
-
-    @staticmethod
-    def _canonical_sample_index(
-        canonical_rows: Iterable[
-            CanonicalSampleMetadata | Mapping[str, Any]
-        ],
-    ) -> dict[str, CanonicalSampleMetadata]:
-        samples: dict[str, CanonicalSampleMetadata] = {}
-        for row in canonical_rows:
-            if not isinstance(
-                row,
-                (CanonicalSampleMetadata, Mapping),
-            ):
-                continue
-            try:
-                record = (
-                    row
-                    if isinstance(row, CanonicalSampleMetadata)
-                    else CanonicalSampleMetadata.from_mapping(row)
-                )
-            except CanonicalMetadataError:
-                continue
-            samples.setdefault(record.sample_id, record)
-        return samples
-
-    @staticmethod
-    def _validate_pair_lineage(
-        pairs: Iterable[PairRecord],
-        samples: Mapping[str, CanonicalSampleMetadata],
-    ) -> list[FinalDatasetValidationIssue]:
-        issues: list[FinalDatasetValidationIssue] = []
-        for pair in pairs:
-            sample_a = samples.get(pair.sample_a_id)
-            sample_b = samples.get(pair.sample_b_id)
-            if sample_a is None or sample_b is None:
-                continue
-
-            for sample in (sample_a, sample_b):
-                if sample.status != "success":
-                    issues.append(
-                        FinalDatasetValidationIssue(
-                            code="PAIR_SAMPLE_NOT_SUCCESSFUL",
-                            message=(
-                                f"Pair {pair.pair_id} references sample "
-                                f"{sample.sample_id} with status "
-                                f"{sample.status!r}."
-                            ),
-                            severity=FinalDatasetValidationStatus.FAIL,
-                            pair_id=pair.pair_id,
-                            field="status",
-                        )
-                    )
-
-            if pair.pair_type == PairType.POSITIVE:
-                if (
-                    pair.source_a_id != pair.source_b_id
-                    or pair.problem_a_id != pair.problem_b_id
-                ):
-                    issues.append(
-                        FinalDatasetValidationIssue(
-                            code="PAIR_POSITIVE_LINEAGE_FIELDS_MISMATCH",
-                            message=(
-                                f"Positive pair {pair.pair_id} must have "
-                                "matching problem and source lineage fields."
-                            ),
-                            severity=FinalDatasetValidationStatus.FAIL,
-                            pair_id=pair.pair_id,
-                            field="source_a_id",
-                            details=(
-                                ("source_a_id", pair.source_a_id),
-                                ("source_b_id", pair.source_b_id),
-                                ("problem_a_id", pair.problem_a_id),
-                                ("problem_b_id", pair.problem_b_id),
-                            ),
-                        )
-                    )
-
-                a_is_variant = sample_a.original_sample_id is not None
-                b_is_variant = sample_b.original_sample_id is not None
-                if a_is_variant == b_is_variant:
-                    issues.append(
-                        FinalDatasetValidationIssue(
-                            code="PAIR_POSITIVE_LINEAGE_ROLE_INVALID",
-                            message=(
-                                f"Positive pair {pair.pair_id} must contain "
-                                "exactly one canonical original and one "
-                                "variant."
-                            ),
-                            severity=FinalDatasetValidationStatus.FAIL,
-                            pair_id=pair.pair_id,
-                            field="sample_a_id",
-                            details=(
-                                ("sample_a_id", pair.sample_a_id),
-                                ("sample_b_id", pair.sample_b_id),
-                            ),
-                        )
-                    )
-                    continue
-
-                original = sample_b if a_is_variant else sample_a
-                variant = sample_a if a_is_variant else sample_b
-                if variant.original_sample_id != original.sample_id:
-                    issues.append(
-                        FinalDatasetValidationIssue(
-                            code="PAIR_POSITIVE_LINEAGE_MISMATCH",
-                            message=(
-                                f"Variant {variant.sample_id!r} in positive "
-                                f"pair {pair.pair_id} does not reference "
-                                f"paired original {original.sample_id!r}."
-                            ),
-                            severity=FinalDatasetValidationStatus.FAIL,
-                            pair_id=pair.pair_id,
-                            field="original_sample_id",
-                            details=(
-                                ("variant_sample_id", variant.sample_id),
-                                (
-                                    "expected_original_sample_id",
-                                    original.sample_id,
-                                ),
-                                (
-                                    "actual_original_sample_id",
-                                    variant.original_sample_id or "",
-                                ),
-                            ),
-                        )
-                    )
-            elif pair.pair_type == PairType.NEGATIVE:
-                if (
-                    pair.source_a_id == pair.source_b_id
-                    or pair.problem_a_id == pair.problem_b_id
-                ):
-                    issues.append(
-                        FinalDatasetValidationIssue(
-                            code="PAIR_NEGATIVE_LINEAGE_FIELDS_MISMATCH",
-                            message=(
-                                f"Negative pair {pair.pair_id} must use "
-                                "different source lineages and problems."
-                            ),
-                            severity=FinalDatasetValidationStatus.FAIL,
-                            pair_id=pair.pair_id,
-                            field="source_a_id",
-                            details=(
-                                ("source_a_id", pair.source_a_id),
-                                ("source_b_id", pair.source_b_id),
-                                ("problem_a_id", pair.problem_a_id),
-                                ("problem_b_id", pair.problem_b_id),
-                            ),
-                        )
-                    )
-                if (
-                    sample_a.original_sample_id is not None
-                    or sample_b.original_sample_id is not None
-                ):
-                    issues.append(
-                        FinalDatasetValidationIssue(
-                            code="PAIR_NEGATIVE_VARIANT_ENDPOINT",
-                            message=(
-                                f"Negative pair {pair.pair_id} must reference "
-                                "original samples only."
-                            ),
-                            severity=FinalDatasetValidationStatus.FAIL,
-                            pair_id=pair.pair_id,
-                            field="sample_a_id",
-                            details=(
-                                ("sample_a_id", pair.sample_a_id),
-                                ("sample_b_id", pair.sample_b_id),
-                            ),
-                        )
-                    )
-
-        return issues

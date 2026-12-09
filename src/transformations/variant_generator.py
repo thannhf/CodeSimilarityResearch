@@ -7,6 +7,7 @@ from typing import Callable
 
 from src.transformations.base import Transformation
 from src.transformations.selection import TransformationSelector
+from src.transformations.validation.validator import VariantValidator
 
 
 @dataclass(frozen=True)
@@ -93,7 +94,7 @@ class VariantGenerator:
         self,
         transformations: list[Transformation],
         probabilities: dict[str, float],
-        validator: Validator,
+        validator: Validator | VariantValidator,
         target_variants: int = 2,
         max_attempts_per_variant: int = 5,
     ) -> None:
@@ -127,6 +128,19 @@ class VariantGenerator:
         self.target_variants = target_variants
         self.max_attempts_per_variant = max_attempts_per_variant
         self.selector = TransformationSelector()
+
+    def _validate_candidate(
+        self, original: str, candidate: str, transformation: Transformation,
+        variant_id: str, original_sample_id: str, seed: int,
+    ) -> VariantValidationOutcome:
+        if not isinstance(self.validator, VariantValidator):
+            return self.validator(original, candidate, transformation.name)
+        report = self.validator.validate(
+            variant_id=variant_id, original_sample_id=original_sample_id,
+            original=original, candidate=candidate, transformation=transformation, seed=seed,
+        )
+        reasons = [code for result in (report.v1, report.v2, report.v3) for code in result.reason_codes]
+        return VariantValidationOutcome(report.accepted, ", ".join(reasons) or None)
 
     def generate(
         self,
@@ -162,9 +176,11 @@ class VariantGenerator:
             seed=seed,
         )
         transformation_order = list(selection.selected)
+        accepted_texts: set[str] = set()
 
         for variant_index in range(1, self.target_variants + 1):
             accepted = False
+            variant_id = f"{original_sample_id}_v{variant_index:03d}"
 
             # Rotate the order to prefer different transformation types
             # for different variants when possible.
@@ -242,11 +258,18 @@ class VariantGenerator:
                     )
                     continue
 
+                if transformed_source in accepted_texts:
+                    result.attempts.append(VariantAttempt(
+                        variant_index=variant_index, attempt_index=attempt_index,
+                        transformation_type=transformation_name, seed=attempt_seed,
+                        accepted=False, rejection_reason="DUPLICATE_VARIANT_CONTENT",
+                    ))
+                    continue
+
                 try:
-                    validation = self.validator(
-                        original_source,
-                        transformed_source,
-                        transformation_name,
+                    validation = self._validate_candidate(
+                        original_source, transformed_source, transformation,
+                        variant_id, original_sample_id, attempt_seed,
                     )
                 except Exception as exc:
                     result.attempts.append(
@@ -280,10 +303,6 @@ class VariantGenerator:
                     )
                     continue
 
-                variant_id = (
-                    f"{original_sample_id}_v{variant_index:03d}"
-                )
-
                 generated_variant = GeneratedVariant(
                     variant_id=variant_id,
                     original_sample_id=original_sample_id,
@@ -295,6 +314,7 @@ class VariantGenerator:
                 )
 
                 result.accepted_variants.append(generated_variant)
+                accepted_texts.add(transformed_source)
 
                 result.attempts.append(
                     VariantAttempt(

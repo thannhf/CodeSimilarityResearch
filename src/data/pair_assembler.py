@@ -47,7 +47,11 @@ class PairAssembler:
     @classmethod
     def _label(cls, pair: Any) -> int:
         value = cls._get(pair, "label")
-        return int(value)
+        if type(value) is int and value in (0, 1):
+            return value
+        if isinstance(value, str) and value in ("0", "1"):
+            return int(value)
+        raise ValueError("Pair label must be 0 or 1.")
 
     @classmethod
     def _pair_type(cls, pair: Any) -> str:
@@ -97,7 +101,7 @@ class PairAssembler:
         if self.config.validate_pair_type_label_consistency:
             expected_type = "positive" if expected_label == 1 else "negative"
 
-            if not pair_type.endswith(expected_type):
+            if pair_type != expected_type:
                 raise ValueError(
                     f"Expected pair_type '{expected_type}', "
                     f"got '{pair_type}' for pair {pair_id}."
@@ -163,6 +167,7 @@ class PairAssembler:
                 raise ValueError(
                     f"Pair ID collision detected: {pair_id}."
                 )
+            pair_id_to_key[pair_id] = pair_key
 
             # Duplicate unordered sample pair.
             if (
@@ -175,15 +180,13 @@ class PairAssembler:
             # Duplicate Pair ID for an already represented sample pair.
             if (
                 self.config.check_duplicate_pair_ids
-                and pair_id in pair_id_to_key
+                and existing_key is not None
             ):
                 duplicate_count += 1
                 continue
 
             retained.append(pair)
             pair_key_to_label[pair_key] = label
-            pair_key_to_language[pair_key] = pair_language
-            pair_id_to_key[pair_id] = pair_key
 
         # Final deterministic output ordering.
         retained.sort(key=self._stable_key)
