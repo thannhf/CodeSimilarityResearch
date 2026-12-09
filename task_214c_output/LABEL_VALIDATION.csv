@@ -1,0 +1,9 @@
+label_validation,check_type,check_detail,result,offending_records
+Label Validation,Allowed label domain,Label values are within permitted domain,All label values are 0 or 1,PASS,,0,0
+Label Validation,Positive/negative record counts,Positive count 11,Negative count 30,PASS,,0,0
+Label Validation,No missing labels,No label values are missing,PASS,,0,0
+Label Validation,No unexpected label values,No label values other than 0 or 1,PASS,,0,0
+Label Validation,No accidental label inversion,Label values correctly correspond to pair type,PASS,,0,0
+Label Validation,No split values as labels,Split assignments not used as pair labels,PASS,,0,0
+Label Validation,CodeNet Batch1 reference,Positive: 11 pairs,Negative: 30 pairs,PASS,,0,0
+Label Validation,Label/split separation,Pair labels describe similarity, split describes partition,PASS,,0,0

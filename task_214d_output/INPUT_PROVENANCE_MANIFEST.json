@@ -1,0 +1,50 @@
+{
+  "input_files_checked": [
+    "task_214a_output/ASSEMBLED_SAMPLES.csv",
+    "task_214a_output/ASSEMBLED_VARIANTS.csv",
+    "task_214a_output/FINAL_PAIR_TABLE.csv",
+    "task_214b_output/train_samples.csv",
+    "task_214b_output/validation_samples.csv",
+    "task_214b_output/test_samples.csv",
+    "task_214b_output/train_pairs.csv",
+    "task_214b_output/validation_pairs.csv",
+    "task_214b_output/test_pairs.csv",
+    "task_214b_output/EXCLUDED_RECORDS.csv",
+    "task_214b_output/UNRESOLVED_RECORDS.csv",
+    "task_214c_output/TASK_214C_FINAL_REPORT.md",
+    "UNIFIED_SCHEMA_SPEC.json",
+    "RESEARCH_SPLIT_POLICY.md",
+    "PRODUCTION_GENERATION_PLAN.md",
+    "SAMPLING_POLICY.md",
+    "VARIANT_GENERATION_POLICY.md",
+    "PAIR_GENERATION_POLICY.md"
+  ],
+  "sha256_input_manifest": "9dce30572fd8a6fcab6375bc3e512d56",
+  "dataset_sources": {
+    "poj104": {
+      "description": "POJ-104 dataset with 104 problems, 52,000 samples (with ~1200+ invalid UTF-8 files excluded from integrity checks)",
+      "sample_count": 52000,
+      "problem_count": 104,
+      "split_policy": "80/10/10 per-problem",
+      "language_coverage": "cpp predominantly with sparse other languages"
+    },
+    "codenet": {
+      "description": "CodeNet Variant Batch1 with 12 original samples and 11 accepted variants, all in train split",
+      "sample_count": 23,
+      "original_count": 12,
+      "variant_count": 11,
+      "split_policy": "train-only",
+      "language_coverage": "C and CPP explicitly"
+    }
+  },
+  "provenance_limitations": [
+    "Task 2.1.3D: independent audit not performed (provenance PARTIAL for positive pairs)",
+    "Task 2.1.3E: independent audit skipped by researcher decision (30 negative pairs PROVENANCE_UNRESOLVED)",
+    "Task 2.1.3F: hash availability issues (variant file paths unverified, source hash gaps)",
+    "Task 2.1.3G: provenance PARTIAL",
+    "Language case normalization: cpp vs CPP not semantically normalized; other POJ-104 languages lack CodeNet equivalents",
+    "Pair ID derivation: no native pair_id concept in POJ-104; derivation from content_sha256 requires application-level logic",
+    "Cross-dataset analysis: 5 incompatible dimensions between POJ-104 and CodeNet"
+  ],
+  "output_timestamp": "2026-12-04T12:56:51+00:00"
+}

@@ -1,0 +1,12 @@
+variant_id,file_exists,readable,encoding_valid,not_empty,size_within_limits,language_consistency,file_extension_consistent,namespace_preserved,structural_validity
+codenet_s551934034_v001,True,True,True,True,True,C,True,True,True
+codenet_s551934034_v002,True,True,True,True,True,C,True,True,True
+codenet_s736704340_v001,True,True,True,True,True,C,True,True,True
+codenet_s080797756_v001,True,True,True,True,True,C,True,True,True
+codenet_s351133600_v001,True,True,True,True,True,C,True,True,True
+codenet_s295472243_v001,True,True,True,True,True,C,True,True,True
+codenet_s771659151_v001,True,True,True,True,True,C,True,True,True
+codenet_s350804296_v001,True,True,True,True,True,CPP,True,True,True
+codenet_s438444104_v001,True,True,True,True,True,CPP,True,True,True
+codenet_s970192396_v001,True,True,True,True,True,CPP,True,True,True
+codenet_s966660853_v001,True,True,True,True,True,CPP,True,True,True

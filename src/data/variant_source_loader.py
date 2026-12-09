@@ -2,14 +2,22 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
 
-
-VALID_SPLITS = {"train", "validation", "test"}
-
-
+from src.data.canonical_metadata import (
+    CANONICAL_METADATA_FIELDS,
+    CanonicalMetadataError,
+    CanonicalSampleMetadata,
+    VALID_SPLITS,
+    adapt_legacy_metadata_rows,
+    normalize_language,
+    normalize_source_path,
+    normalize_split,
+    validate_metadata_collection,
+)
 class VariantSourceLoaderError(Exception):
     """Base error for source loader."""
 
@@ -56,13 +64,15 @@ class VariantSourceLoader:
     def __init__(
         self,
         metadata_path: Path | str,
-        splits_path: Path | str,
+        splits_path: Path | str | None,
         source_root: Path | str,
         *,
         verify_split_hashes: bool = False,
     ) -> None:
         self.metadata_path = Path(metadata_path)
-        self.splits_path = Path(splits_path)
+        self.splits_path = (
+            Path(splits_path) if splits_path is not None else None
+        )
         self.source_root = Path(source_root).resolve()
         self.verify_split_hashes = verify_split_hashes
 
@@ -132,25 +142,17 @@ class VariantSourceLoader:
 
         return candidate
 
-    def load(self) -> list[LoadedSample]:
-        metadata_rows = self._read_csv(self.metadata_path)
-        split_rows = self._read_csv(self.splits_path)
+    def _read_split_assignments(self) -> dict[str, str]:
+        if self.splits_path is None:
+            raise SourceMetadataError(
+                "Legacy metadata requires an explicit split file."
+            )
 
-        self._require_columns(
-            metadata_rows,
-            self.REQUIRED_METADATA_COLUMNS,
-            self.metadata_path,
-        )
+        split_rows = self._read_csv(self.splits_path)
         self._require_columns(
             split_rows,
             self.REQUIRED_SPLIT_COLUMNS,
             self.splits_path,
-        )
-
-        self._validate_unique_ids(
-            metadata_rows,
-            "sample_id",
-            "metadata",
         )
         self._validate_unique_ids(
             split_rows,
@@ -181,14 +183,17 @@ class VariantSourceLoader:
                 "have no split assignment."
             )
 
-        extra_splits = (
-            set(splits_by_id) - set(metadata_by_id)
-        )
-        if extra_splits:
+    def load(self) -> list[LoadedSample]:
+        metadata_rows = self._read_csv(self.metadata_path)
+        if not metadata_rows:
             raise SourceMetadataError(
-                f"{len(extra_splits)} split IDs have no "
-                "successful metadata record."
+                f"CSV contains no records: {self.metadata_path}"
             )
+        self._validate_unique_ids(
+            metadata_rows,
+            "sample_id",
+            "metadata",
+        )
 
         loaded_samples: list[LoadedSample] = []
 
@@ -198,18 +203,38 @@ class VariantSourceLoader:
 
             if split not in VALID_SPLITS:
                 raise SourceMetadataError(
-                    f"Invalid split for {sample_id}: {split!r}"
+                    "Legacy successful metadata IDs and explicit split "
+                    "assignments do not match."
                 )
 
-            source_path = self._resolve_source_path(
-                row["source_path"]
-            )
+            for row in valid_metadata:
+                try:
+                    relative_path = normalize_source_path(
+                        row["source_path"]
+                    )
+                except CanonicalMetadataError as exc:
+                    raise SourceMetadataError(str(exc)) from exc
+                source_path = self._resolve_source_path(relative_path)
+                if not source_path.is_file():
+                    raise SourceFileLoadError(
+                        f"Source file not found: {source_path}"
+                    )
 
-            if not source_path.is_file():
-                raise SourceFileLoadError(
-                    f"Source file not found: {source_path}"
+            try:
+                records = adapt_legacy_metadata_rows(
+                    valid_metadata,
+                    split_by_sample=split_assignments,
+                    source_root=self.source_root,
                 )
+            except CanonicalMetadataError as exc:
+                raise SourceMetadataError(str(exc)) from exc
 
+        loaded_samples: list[LoadedSample] = []
+        for record in records:
+            if record.status != "success":
+                continue
+
+            source_path = self._resolve_source_path(record.source_path)
             try:
                 source_bytes = source_path.read_bytes()
                 source_text = source_bytes.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
@@ -238,11 +263,11 @@ class VariantSourceLoader:
 
             loaded_samples.append(
                 LoadedSample(
-                    sample_id=sample_id,
-                    problem_id=row["problem_id"],
-                    filename=row["filename"],
-                    language=row["language"],
-                    split=split,
+                    sample_id=record.sample_id,
+                    problem_id=record.problem_id,
+                    filename=Path(record.source_path).name,
+                    language=record.language,
+                    split=record.split,
                     source_path=source_path,
                     source_text=source_text,
                     file_size_bytes=file_size_bytes,

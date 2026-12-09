@@ -6,6 +6,10 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from src.data.canonical_metadata import (
+    CanonicalMetadataError,
+    normalize_language,
+)
 from src.transformations.validation.models import (
     ValidationResult,
     ValidationStatus,
@@ -18,10 +22,24 @@ class SyntaxValidator:
         compiler: str = "clang++",
         standard: str = "c++17",
         timeout_seconds: int = 10,
+        language: str = "CPP",
     ) -> None:
+        if not isinstance(compiler, str) or not compiler.strip():
+            raise ValueError("compiler must be a non-empty string.")
+        if not isinstance(standard, str) or not standard.strip():
+            raise ValueError("standard must be a non-empty string.")
+        if type(timeout_seconds) is not int or timeout_seconds <= 0:
+            raise ValueError("timeout_seconds must be a positive integer.")
+        try:
+            normalized_language = normalize_language(language)
+        except CanonicalMetadataError as exc:
+            raise ValueError(
+                f"Unsupported syntax language: {language!r}."
+            ) from exc
         self.compiler = compiler
         self.standard = standard
         self.timeout_seconds = timeout_seconds
+        self.language = normalized_language
 
     @property
     def name(self) -> str:
@@ -35,7 +53,7 @@ class SyntaxValidator:
                 validator_name=self.name,
                 status=ValidationStatus.ERROR,
                 reason_codes=("COMPILER_UNAVAILABLE",),
-                message="Configured C++ compiler was not found.",
+                message="Configured compiler was not found.",
                 details={
                     "compiler": self.compiler,
                 },
@@ -45,7 +63,10 @@ class SyntaxValidator:
             with tempfile.TemporaryDirectory(
                 prefix="codesim_variant_"
             ) as temp_dir:
-                source_path = Path(temp_dir) / "candidate.cpp"
+                is_cpp = self.language == "CPP"
+                source_path = Path(temp_dir) / (
+                    "candidate.cpp" if is_cpp else "candidate.c"
+                )
                 source_path.write_text(
                     candidate,
                     encoding="utf-8",
@@ -57,7 +78,7 @@ class SyntaxValidator:
                     f"-std={self.standard}",
                     "-fsyntax-only",
                     "-x",
-                    "c++",
+                    "c++" if is_cpp else "c",
                     str(source_path),
                 ]
 
@@ -75,7 +96,7 @@ class SyntaxValidator:
                     return ValidationResult(
                         validator_name=self.name,
                         status=ValidationStatus.PASS,
-                        message="C++ syntax validation passed.",
+                        message=f"{self.language} syntax validation passed.",
                     )
 
                 return ValidationResult(

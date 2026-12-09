@@ -1,0 +1,49 @@
+{
+  "dataset_id": "code-similarity-2.1.4e",
+  "version": "1.0.0",
+  "description": "Code similarity dataset assembled across POJ-104 and CodeNet batches, with positive and negative pair annotations, variant expansions, and split assignments for training code similarity models.",
+  "total_files": 69,
+  "source_datasets": {
+    "poj104": {
+      "description": "POJ-104 programming contest problems, 52000 samples, language cpp",
+      "root": "data/processed/poj104/metadata/",
+      "sample_count": 52000
+    },
+    "codenet_batch1": {
+      "description": "CodeNet batch1 originals + variants, 12 originals + 11 variants",
+      "root": "data/processed/codenet_variant_expansion/batch1/",
+      "original_count": 12,
+      "variant_count": 11
+    }
+  },
+  "pair_labels": {
+    "positive": 22,
+    "negative": 60,
+    "total_pairs": 82
+  },
+  "splits": {
+    "train": "train split",
+    "test": "test split",
+    "validation": "validation split"
+  },
+  "language_labels": ["cpp", "C", "CPP"],
+  "transformations": {
+    "whitespace": 3,
+    "formatting": 1,
+    "comments": 6
+  },
+  "discrepancy_note": "Current export statistics: whitespace 3, formatting 1, comments 6. Historical adjudicated reference: whitespace 3, formatting 2, comments 6. Formatting discrepancy under investigation; see STATISTICS_REPRODUCTION_AUDIT.md for detailed analysis.",
+  "provenance": {
+    "task_213d_audit": "PARTIAL",
+    "task_213e_audit": "skipped",
+    "task_213f_audit": "PARTIAL",
+    "task_213g_audit": "PARTIAL",
+    "task_214a_direct": "PARTIAL",
+    "task_214b_direct": "PARTIAL",
+    "task_214c_direct": "PARTIAL",
+    "task_214d_direct": "PARTIAL"
+  },
+  "release_status": "BLOCKED",
+  "created": "2026-01-05",
+  "author": "Task 2.1.4E Automated Remediation"
+}

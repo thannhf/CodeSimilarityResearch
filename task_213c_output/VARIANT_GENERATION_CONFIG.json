@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Machine-readable configuration specification for production data generation - Task 2.1.3C",
+  "required_parameters": {
+    "seed": 42,
+    "target_proportions": {
+      "poj104": {
+        "train": 0.8,
+        "validation": 0.1,
+        "test": 0.1
+      }
+    },
+    "algorithm": "v1.0.0",
+    "max_variants_per_original": 2,
+    "max_retries": 5,
+    "max_samples_per_batch": 5200,
+    "max_variants_per_batch": 11,
+    "max_positive_pairs_per_batch": 11,
+    "max_negative_pairs_per_batch": 30,
+    "max_processing_time_per_batch": 60,
+    "memory_limit_per_batch_mb": 512
+  },
+  "optional_parameters": {
+    "batch_name_prefix": "batch",
+    "checkpoint_interval": 10,
+    "retry_backoff": false
+  },
+  "enumerated_values": {
+    "algorithm": ["v1.0.0"]
+  },
+  "approval_required": [
+    "Pair ID derivation for POJ-104 (unresolved: must not be fabricated)",
+    "Cross-dataset pair construction (prohibited under Strategy B)",
+    "Language case normalization policy (cpp -> CPP: case-based, not semantic)",
+    "Positive pair quotas for POJ-104 (unresolved: depends on research objective)",
+    "Negative pair class balance targets for POJ-104 (unresolved)"
+  ]
+}

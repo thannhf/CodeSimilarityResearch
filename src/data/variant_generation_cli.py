@@ -7,6 +7,17 @@ import shutil
 from typing import Any, Callable, Sequence
 
 from datetime import datetime, timezone
+from src.data.variant_generation_bootstrap import (
+    build_default_loader,
+    build_default_runner,
+)
+from src.data.canonical_metadata import normalize_language
+from src.data.unified_pipeline_config import UnifiedPipelineConfig
+from src.data.pipeline_artifacts import PipelineArtifactStore
+from src.data.pipeline_stage_io import (
+    loaded_sample_index,
+    persist_verified_json,
+)
 
 from src.data.variant_generation_run_summary import (
     VariantGenerationRunSummaryBuilder,
@@ -46,100 +57,159 @@ def build_runner(*, master_seed, variants_root, registry_path, report_path):
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Generate code variants for the POJ104 dataset."
+        description="Generate code variants using the configured dataset."
+    )
+
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=Path("config/pair_generation_config.json"),
+        help="Versioned unified pipeline configuration.",
     )
 
     parser.add_argument(
         "--dataset-root",
         type=Path,
-        default=Path("data/processed/poj104"),
-        help="Root directory of the processed dataset.",
+        default=None,
+        help="Override the configured dataset root.",
     )
 
     parser.add_argument(
         "--split",
         choices=["train", "validation", "test", "all"],
-        default="train",
-        help="Dataset split to process.",
+        default=None,
+        help="Override configured splits; 'all' selects every split.",
+    )
+
+    parser.add_argument(
+        "--language",
+        choices=["C", "CPP"],
+        default=None,
+        help="Override the configured canonical language.",
     )
 
     parser.add_argument(
         "--seed",
         type=int,
-        default=42,
-        help="Master random seed.",
+        default=None,
+        help="Override the configured master random seed.",
     )
 
     parser.add_argument(
         "--variants-root",
         type=Path,
-        default=Path("data/processed/poj104/variants"),
-        help="Directory for generated variant source files.",
+        default=None,
+        help="Override the configured variant source directory.",
     )
 
     parser.add_argument(
         "--registry-path",
         type=Path,
-        default=Path("data/processed/poj104/metadata/variant_registry.csv"),
-        help="Path to the variant registry CSV.",
+        default=None,
+        help="Override the configured variant registry path.",
     )
 
     parser.add_argument(
         "--report-path",
         type=Path,
-        default=Path("data/pairs/reports/variant_generation_report.json"),
-        help="Path for the generation report JSON.",
+        default=None,
+        help="Override the configured generation report path.",
+    )
+
+    parser.add_argument(
+        "--pipeline-manifest-path",
+        type=Path,
+        default=None,
+        help="Override the configured pipeline artifact manifest path.",
     )
 
     return parser
 
 
-def validate_cli_args(args: argparse.Namespace) -> None:
-    if args.seed < 0:
-        raise ValueError("--seed must be >= 0.")
+def validate_cli_args(args: argparse.Namespace) -> UnifiedPipelineConfig:
+    config = UnifiedPipelineConfig.load(args.config).with_overrides(
+        dataset_root=args.dataset_root,
+        language=args.language,
+        split=args.split,
+        random_seed=args.seed,
+        variants_root=args.variants_root,
+        registry_path=args.registry_path,
+        report_path=args.report_path,
+        pipeline_manifest_path=args.pipeline_manifest_path,
+    )
+    config.validate_runtime_inputs()
+    PipelineArtifactStore(config).verify_stage_inputs(
+        "sample_loading"
+    )
+    return config
 
-    if not args.dataset_root.exists():
-        raise ValueError(
-            f"Dataset root does not exist: {args.dataset_root}"
-        )
 
-    if not args.dataset_root.is_dir():
-        raise ValueError(
-            f"Dataset root is not a directory: {args.dataset_root}"
-        )
+def prepare_samples_for_pipeline(
+    config: UnifiedPipelineConfig,
+    loader_factory: Callable[..., Any],
+) -> tuple[list[Any], dict[str, Any]]:
+    artifact_store = PipelineArtifactStore(config)
+    sample_inputs = artifact_store.verify_stage_inputs("sample_loading")
+    loader = loader_factory(
+        metadata_path=config.metadata_path,
+        splits_path=config.splits_path,
+        source_root=config.source_root,
+        language=config.language,
+    )
+    samples = loader.load()
+    samples = [
+        sample
+        for sample in samples
+        if normalize_language(sample.language) == config.language
+    ]
+
+    sample_index_path = artifact_store.expected_output_paths(
+        "sample_loading"
+    )["sample_index"]
+    persist_verified_json(
+        sample_index_path,
+        loaded_sample_index(samples, source_root=config.source_root),
+    )
+    artifact_store.publish_stage(
+        stage="sample_loading",
+        inputs=sample_inputs,
+        outputs={"sample_index": sample_index_path},
+        counts={"samples_loaded": len(samples)},
+    )
+    verified_variant_inputs = artifact_store.verify_stage_inputs(
+        "variant_generation"
+    )
+    return samples, verified_variant_inputs
 
 
 def run_cli(
     args: argparse.Namespace,
     runner_factory: Callable[..., Any],
     loader_factory: Callable[..., Any],
+    *,
+    pipeline_config: UnifiedPipelineConfig | None = None,
+    stage_inputs: dict[str, Any] | None = None,
 ) -> Any:
-    validate_cli_args(args)
+    if pipeline_config is None:
+        config = validate_cli_args(args)
+    else:
+        config = pipeline_config
+        config.validate_runtime_inputs()
 
-    metadata_path = args.dataset_root / "metadata" / "samples.csv"
-    splits_path = args.dataset_root / "metadata" / "source_splits.csv"
-    source_root = args.dataset_root
-
-    loader = loader_factory(
-        metadata_path=metadata_path,
-        splits_path=splits_path,
-        source_root=source_root,
+    samples, verified_inputs = prepare_samples_for_pipeline(
+        config,
+        loader_factory,
     )
+    if stage_inputs is not None:
+        stage_inputs.update(verified_inputs)
+    selected_splits = set(config.selected_splits)
+    samples = [
+        sample
+        for sample in samples
+        if sample.split in selected_splits
+    ]
 
-    samples = loader.load()
-
-    if args.split != "all":
-        samples = [
-            sample for sample in samples
-            if sample.split == args.split
-        ]
-
-    runner = runner_factory(
-        master_seed=args.seed,
-        variants_root=args.variants_root,
-        registry_path=args.registry_path,
-        report_path=args.report_path,
-    )
+    runner = runner_factory(pipeline_config=config)
 
     result = runner.run(samples)
     return result
@@ -165,26 +235,39 @@ def main(
     started_at = datetime.now(timezone.utc).isoformat()
 
     try:
+        config = validate_cli_args(args)
+        artifact_store = PipelineArtifactStore(config)
+        verified_inputs: dict[str, Any] = {}
         result = run_cli(
             args=args,
             runner_factory=runner_factory,
             loader_factory=loader_factory,
+            pipeline_config=config,
+            stage_inputs=verified_inputs,
         )
 
         finished_at = datetime.now(timezone.utc).isoformat()
 
         summary = VariantGenerationRunSummaryBuilder.build(
             result,
-            dataset=args.dataset_root.name,
-            split=args.split,
+            dataset=config.dataset_name,
+            split=config.split_label,
             started_at=started_at,
             finished_at=finished_at,
         )
 
         VariantGenerationRunSummaryExporter.export_json(
             summary,
-            args.report_path,
+            config.report_path,
         )
+        if summary.status == "SUCCESS":
+            artifact_store.publish_stage(
+                stage="variant_generation",
+                inputs=verified_inputs,
+                outputs=artifact_store.expected_output_paths(
+                    "variant_generation"
+                ),
+            )
 
     except Exception as exc:
         print(f"Variant generation run failed: {exc}")
@@ -199,6 +282,7 @@ def main(
     print(f"Status: {summary.status}")
     print(f"Samples processed: {summary.samples_processed}")
     print(f"Samples succeeded: {summary.samples_succeeded}")
+    print(f"Samples partially successful: {summary.samples_partial}")
     print(f"Samples failed: {summary.samples_failed}")
     print(f"Success rate: {summary.success_rate:.2%}")
     print(f"Variants written: {summary.variants_written}")
@@ -206,7 +290,7 @@ def main(
     print(f"Errors: {summary.error_count}")
     print(f"Started at: {summary.started_at}")
     print(f"Finished at: {summary.finished_at}")
-    print(f"Report: {args.report_path}")
+    print(f"Report: {config.report_path}")
     print("=" * 60)
 
     if summary.errors:

@@ -1,0 +1,4 @@
+record_type,sample_id,reason
+sample,,"~1200+ invalid UTF-8 files in POJ-104 (documented data quality issues, excluded from integrity checks)"
+pair_provenance,,30 negative pairs from Task 2.1.3E (independent audit skipped by researcher decision)
+pair_label_semantics,,Pair labels must not be inferred from split assignments per unified schema spec

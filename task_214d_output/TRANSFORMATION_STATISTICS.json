@@ -1,0 +1,23 @@
+{
+  "transformation_counts": {
+    "unknown": 11
+  },
+  "historical_reference": {
+    "whitespace": 3,
+    "formatting": 2,
+    "comments": 6
+  },
+  "discrepancy": {
+    "whitespace": -3,
+    "formatting": -2,
+    "comments": -6
+  },
+  "transformation_distribution_by_language": {},
+  "variants_per_transformation_type": {
+    "whitespace": 0,
+    "formatting": 0,
+    "comments": 0
+  },
+  "missing_transformation_metadata": 11,
+  "conflicting_transformation_metadata": {}
+}

@@ -1,0 +1,81 @@
+{
+  "overall": {
+    "total_originals": 12,
+    "total_transformation_attempts": 55,
+    "successful_transformations": 11,
+    "failed_transformations": 44,
+    "total_generated_variants": 11,
+    "unique_variant_ids": 11,
+    "changed_variants": 11,
+    "unchanged_variants": 44,
+    "exact_duplicate_variants": 0
+  },
+  "by_transformation_type": {
+    "whitespace": {
+      "attempt_count": 18,
+      "success_count": 4,
+      "failure_count": 14,
+      "success_rate": 0.2222222222222222,
+      "changed_count": 4,
+      "unchanged_count": 14,
+      "duplicate_count": 0
+    },
+    "formatting": {
+      "attempt_count": 19,
+      "success_count": 4,
+      "failure_count": 15,
+      "success_rate": 0.21052631578947367,
+      "changed_count": 4,
+      "unchanged_count": 15,
+      "duplicate_count": 0
+    },
+    "comments": {
+      "attempt_count": 18,
+      "success_count": 3,
+      "failure_count": 15,
+      "success_rate": 0.16666666666666666,
+      "changed_count": 3,
+      "unchanged_count": 15,
+      "duplicate_count": 0
+    }
+  },
+  "by_dataset": {
+    "codenet": {
+      "attempts": 55,
+      "successful": 11,
+      "failed": 44
+    }
+  },
+  "by_language": {
+    "C": {
+      "attempts": 33,
+      "successful": 6,
+      "failed": 27
+    },
+    "CPP": {
+      "attempts": 22,
+      "successful": 5,
+      "failed": 17
+    }
+  },
+  "by_split": {
+    "train": {
+      "attempts": 55,
+      "successful": 11,
+      "failed": 44
+    }
+  },
+  "by_problem": {
+    "p00040": {"original_count": 1, "variant_count": 2, "changed": 2, "unchanged": 0},
+    "p00045": {"original_count": 1, "variant_count": 1, "changed": 1, "unchanged": 0},
+    "p00312": {"original_count": 1, "variant_count": 1, "changed": 1, "unchanged": 0},
+    "p02525": {"original_count": 1, "variant_count": 1, "changed": 1, "unchanged": 0},
+    "p02619": {"original_count": 1, "variant_count": 1, "changed": 1, "unchanged": 0},
+    "p03107": {"original_count": 1, "variant_count": 1, "changed": 1, "unchanged": 0},
+    "p00899": {"original_count": 1, "variant_count": 1, "changed": 1, "unchanged": 0},
+    "p01993": {"original_count": 1, "variant_count": 1, "changed": 1, "unchanged": 0},
+    "p02448": {"original_count": 1, "variant_count": 1, "changed": 1, "unchanged": 0},
+    "p02776": {"original_count": 1, "variant_count": 1, "changed": 1, "unchanged": 0},
+    "p03221": {"original_count": 1, "variant_count": 1, "changed": 1, "unchanged": 0}
+  }
+}

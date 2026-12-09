@@ -1,0 +1,105 @@
+{
+  "task_id": "2.1.3F",
+  "victim_task_status": {
+    "2.1.3D": "PARTIAL RELEASE BLOCKED",
+    "2.1.3E": "PASS (independent audit skipped)"
+  },
+  "input_pair_counts": {
+    "positive_pairs": 11,
+    "negative_pairs": 30,
+    "negative_candidates": 30
+  },
+  "eligible_pairs": 41,
+  "pairs_excluded_due_to_unresolved_provenance": 0,
+  "pair_diversity_findings": {
+    "positive_count": 11,
+    "negative_count": 30,
+    "same_language_positive": 11,
+    "cross_language_positive": 0,
+    "same_problem_positive": 11,
+    "cross_problem_positive": 0,
+    "same_language_negative": 14,
+    "cross_language_negative": 16,
+    "same_problem_negative": 0,
+    "cross_problem_negative": 30
+  },
+  "sample_incidence_findings": {
+    "unique_endpoints": 23,
+    "total_endpoint_incidences": 82,
+    "samples_in_both_classes": 19,
+    "samples_only_positive": 1,
+    "samples_only_negative": 2
+  },
+  "problem_diversity_findings": {
+    "positive_unique_problems": 10,
+    "negative_unique_problems": 12,
+    "positive_problem_counts": {
+      "p00040": 2,
+      "p00312": 1,
+      "p02525": 1,
+      "p01993": 1,
+      "p02619": 1,
+      "p03107": 1,
+      "p00899": 1,
+      "p02448": 1,
+      "p02776": 1,
+      "p03221": 1
+    },
+    "negative_problem_counts": {
+      "p00312": 4,
+      "p02619": 5,
+      "p00899": 5,
+      "p02525": 1,
+      "p00040": 3,
+      "p00045": 2,
+      "p03221": 4,
+      "p03107": 3,
+      "p03103": 2,
+      "p02448": 1
+    }
+  },
+  "class_balance_findings": {
+    "positive": 11,
+    "negative": 30,
+    "positive_ratio": 0.2682926829268293,
+    "negative_ratio": 0.7317073170731707,
+    "imbalance_ratio": 0.4634146341463415,
+    "matches_policy": true
+  },
+  "selection_bias_findings": {
+    "sampling_method": "original-variant for positive, cross-problem for negative",
+    "problem_frequency_bias": "present",
+    "language_bias": "present (C and CPP distributions differ between positive and negative)",
+    "dataset_bias": "CodeNet Batch1 only",
+    "endpoint_reuse_bias": "some samples appear in multiple pairs",
+    "source_availability": "22 / 23 candidate endpoints selected",
+    "transformation_type_bias": "whitespace (4/11), comments (6/11), formatting (1/11)"
+  },
+  "pair_degree_findings": {
+    "total_nodes": 23,
+    "positive_edges": 11,
+    "negative_edges": 30,
+    "mean_degree": 24.608695652173914,
+    "max_degree": 6,
+    "top5_concentration": 0.32926829268292684,
+    "degree_concentration": "some samples dominate"
+  },
+  "balancing": {
+    "performed": false,
+    "method": "N/A - no balancing required per policy",
+    "selected_count": 41,
+    "rejected_count": 0
+  },
+  "unresolved_issues": [
+    "Task 2.1.3D positive-pair provenance prevents authoritative integration (status: PARTIAL RELEASE BLOCKED)",
+    "Task 2.1.3E independent audit was skipped by researcher decision",
+    "Pair ID format issues in task 2.1.3D output (wrong format)",
+    "Distribution discrepancies in task 2.1.3D transformation metadata",
+    "Problem ID field name mismatch between positive pairs (problem_id) and negative pairs (problem_a_id)"
+  ],
+  "input_output_hashes": {
+    "positive_pairs": "56e76c3224199ba47d6750be2d49d09f4bbc0bc24bcf0c7900839e7eae0b9553",
+    "negative_pairs": "000d92a9e1ec8b438bd47135e9ee6f905589504ab1a89d3f8dae087e05526f4d",
+    "negative_candidates": "30206bfac70dc7e8da543ce0c0260e7ed99339a83b7ea1fa2d02090270822c8d"
+  }
+}

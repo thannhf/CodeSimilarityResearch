@@ -1,0 +1,60 @@
+{
+  "freeze_record_schema_version": "2.1.5B-v1",
+  "snapshot_version": "research-snapshot-2026.12.05-v1",
+  "snapshot_type": "research snapshot",
+  "snapshot_status": "FROZEN",
+  "production_release_status": "BLOCKED",
+  "created_at_utc": "2026-12-05T00:00:00Z",
+  "repository": "CodeSimilarityResearch",
+  "git_commit": "cda5e857234fb86851f944a68e198a61e1f2ae1e",
+  "git_branch": "main",
+  "git_working_tree_status": "clean",
+  "previous_snapshot_version": "research-snapshot-2026.12.04-v1 (Task 2.1.4E)",
+  "freeze_scope": {
+    "included_categories": ["dataset_exports", "dataset_documentation", "pre_release_audit_evidence", "upstream_provenance"],
+    "excluded_categories": ["source_datasets_modification", "upstream_originals"],
+    "reason": "Snapshot by value copy; upstream artifacts preserved intact"
+  },
+  "included_artifact_count": 0,
+  "reference_only_artifact_count": 0,
+  "excluded_artifact_count": 0,
+  "missing_artifact_count": 0,
+  "unverifiable_artifact_count": 0,
+  "freeze_success_count": 0,
+  "freeze_failure_count": 0,
+  "hash_algorithm": "SHA256",
+  "file_inventory_path": "FROZEN_ARTIFACT_MANIFEST.csv",
+  "snapshot_inventory_digest": "SNAPSHOT_INVENTORY_DIGEST.txt",
+  "environment_metadata_path": "ENVIRONMENT_METADATA.json",
+  "configuration_metadata_path": "CONFIGURATION_METADATA.json",
+  "reproduction_guide_path": "REPRODUCTION_GUIDE.md",
+  "audit_reference": "TASK_215A_FINAL_REPORT.md",
+  "upstream_task_statuses": {
+    "task_213d": "PARTIAL",
+    "task_213e": "SKIPPED",
+    "task_213f": "PARTIAL",
+    "task_213g": "PARTIAL",
+    "task_214a": "PARTIAL",
+    "task_214b": "PARTIAL",
+    "task_214c": "PARTIAL",
+    "task_214d": "PARTIAL"
+  },
+  "unresolved_provenance_blockers": [
+    "POJ-104 native pair_id derivation: Infrastructure does not exist; must not be fabricated",
+    "Negative pair provenance: Task 2.1.3E independent audit was skipped; negative pair origins cannot be fully verified",
+    "Transformation distribution discrepancy: Historical formatting=2 vs current export formatting=1",
+    "CodeNet dataset-field collision: 12 samples previously mislabeled as poj104 instead of codenet",
+    "Duplicate-group methodology: content_sha256-based; cross-dataset groups require namespace qualification",
+    "POJ-104 language sparsity: Other languages lack CodeNet equivalents; case normalization case-based not semantic"
+  ],
+  "known_limitations": [
+    "POJ-104: Full content SHA-256 verification not performed on all 52,000 samples",
+    "CodeNet: codenet_pilot vs batch1 split data discrepancy source unverified",
+    "POJ-104: Native pair concept absent; pair endpoints unverifiable without derivation rule",
+    "POJ-104: Language distribution not exhaustively counted across all samples",
+    "CodeNet: Invalid UTF-8 files and data quality issues not independently verified"
+  ],
+  "freeze_verification_result": "PENDING",
+  "production_release_approval": false,
+  "notes": "FROZEN RESEARCH SNAPSHOT - NOT AUTHORIZED FOR PRODUCTION RELEASE. Production release status remains BLOCKED."
+}

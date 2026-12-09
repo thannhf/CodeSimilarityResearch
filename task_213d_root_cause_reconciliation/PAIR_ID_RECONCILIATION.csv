@@ -1,0 +1,12 @@
+pair_index,original_sample_id,variant_id,computed_pair_id,current_pair_id,match_current,recovery_pair_id,match_recovery,notes
+1,s551934034,s551934034_v001 pair_codenet_fdfaa1e609efc87e,pair_codenet_s551934034_v001,no,pair_dc28375ea0340d6854,no,Mismatch: current uses variant-derived ID, recovery uses different SHA256-derived ID; neither matches the adopted policy
+2,s551934034,s551934034_v002 pair_codenet_70f6628ab0816999b1,pair_codenet_s551934034_v002,no,pair_b4b841be89775d00,no,Mismatch: both current and recovery use variant-derived/non-standard IDs; neither matches adopted policy
+3,s080797756,s080797756_v001 pair_codenet_2dfea2b22a2fa088b5,pair_codenet_s080797756_v001,no,pair_42ba3d02bdaa56f4,no,Mismatch: neither current nor recovery matches the adopted SHA256 policy
+3,s351133600,s351133600_v001 pair_codenet_9e33525fff1e15fb,pair_codenet_s351133600_v001,no,pair_5a4ab186fcae43c5,no,Mismatch: neither current nor recovery matches adopted policy
+4,s438444104,s438444104_v001 pair_codenet_a734b6c059d11105,pair_codenet_s438444104_v001,no,pair_c97aad43d2abbaae,no,Mismatch: neither matches adopted policy
+5,s295472243,s295472243_v001 pair_codenet_25e9a6dde98d07d8,pair_codenet_s295472243_v001,no,pair_c97aad43d2abbaae,no,Mismatch: neither matches adopted policy
+6,s771659151,s771659151_v001 pair_codenet_d6e8ef45b3ad40aa,pair_codenet_s771659151_v001,no,pair_a13b7afb4e0e7b,no,Mismatch: neither matches adopted policy
+7,s350804296,s350804296_v001 pair_codenet_34156747dcbadde8,pair_codenet_s350804296_v001,no,pair_ee44d9fdf92e47db,no,Mismatch: neither matches adopted policy
+8,s970192396,s970192396_v001 pair_codenet_15d4f3ece6c64f26,pair_codenet_s970192396_v001,no,pair_30ff064d73369977,no,Mismatch: neither matches adopted policy
+9,s966660853,s966660853_v001 pair_codenet_da47c84e50447151,pair_codenet_s966660853_v001,no,pair_e247af0824c4a3e3,no,Mismatch: neither matches adopted policy
+10,s757445145,s757445145_v001 pair_codenet_94746d12c2c07470,pair_codenet_s757445145_v001,no,pair_5e5f8d39a8b9301a,no,Mismatch: neither matches adopted policy

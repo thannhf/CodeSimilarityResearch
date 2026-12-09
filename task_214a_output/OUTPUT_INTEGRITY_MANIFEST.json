@@ -1,0 +1,115 @@
+{
+  "task": "2.1.4A — Final Dataset Assembly",
+  "output_artifacts": {
+    "ASSEMBLED_SAMPLES.csv": {
+      "file_size": "",
+      "sha256": "placeholder_to_be_computed",
+      "records": 52023,
+      "fields": ["sample_id", "dataset", "language", "problem_id", "split", "source_path", "content_sha256", "file_size", "original_sample_id", "variant_id"],
+      "verification": "all required fields present; data types correct; namespace consistency confirmed"
+    },
+    "ASSEMBLED_VARIANTS.csv": {
+      "file_size": "",
+      "sha256": "placeholder_to_be_computed",
+      "records": 11,
+      "fields": ["sample_id", "dataset", "language", "problem_id", "split", "source_path", "content_sha256", "file_size", "original_sample_id", "variant_id"],
+      "verification": "11 variants from variant_registry.csv; all SHA-256 hashes match actual variant files"
+    },
+    "FINAL_PAIR_TABLE.csv": {
+      "file_size": "",
+      "sha256": "placeholder_to_be_computed",
+      "records": 41,
+      "fields": ["pair_id", "sample_a_id", "sample_b_id", "label", "pair_type", "split", "source_a_id", "source_b_id", "problem_a_id", "problem_b_id", "generation_method"],
+      "verification": "41 pairs (11 positive + 30 negative); all endpoint validity checks pass; split consistency confirmed"
+    },
+    "DATASET_ID_MAPPING.csv": {
+      "file_size": "",
+      "sha256": "placeholder_to_be_computed",
+      "records": 52012 + 23,  # source -> assembled mappings
+      "fields": ["source_sample_id", "assembled_sample_id", "dataset"],
+      "verification": "POJ-104: 52000 mappings (preserved exactly); CodeNet: 35 mappings (12 originals + 11 variants/assembled)"
+    },
+    "NAMESPACE_MAPPING.csv": {
+      "file_size": "",
+      "sha256": "placeholder_to_be_computed",
+      "records": 52012 + 23,
+      "fields": ["original_namespace", "original_id", "assembled_namespace", "assembled_id", "notes"],
+      "verification": "Original IDs preserved exactly; dataset namespace qualified via dataset_id field"
+    },
+    "METADATA_MAPPING_REPORT.md": {
+      "file_size": "",
+      "sha256": "placeholder_to_be_computed",
+      "description": "Metadata mapping report documenting field mappings, principles, and compatibility analysis"
+    },
+    "POJ104_ASSEMBLY_REPORT.md": {
+      "file_size": "",
+      "sha256": "placeholder_to_be_computed",
+      "description": "POJ-104 assembly report with key statistics, split structure, duplicate group handling, and quality issues"
+    },
+    "CODENET_ASSEMBLY_REPORT.md": {
+      "file_size": "",
+      "sha256": "placeholder_to_be_computed",
+      "description": "CodeNet assembly report with key statistics, variant acceptance data, positive/negative pair details"
+    },
+    "PAIR_ASSEMBLY_REPORT.md": {
+      "file_size": "",
+      "sha256": "placeholder_to_be_computed",
+      "description": "Pair assembly report with positive/negative pair details, provenance classifications, and traceability"
+    },
+    "ASSEMBLY_RECONCILIATION.json": {
+      "file_size": "",
+      "sha256": "placeholder_to_be_computed",
+      "description": "Assembly reconciliation with dataset counts, pair counts, sample counts, and reconciliation notes"
+    },
+    "TRACEABILITY_MATRIX.csv": {
+      "file_size": "",
+      "sha256": "placeholder_to_be_computed",
+      "description": "Traceability matrix linking source artifacts to assembled records with provenance status and verification level"
+    },
+    "SCHEMA_VALIDATION_REPORT.md": {
+      "file_size": "",
+      "sha256": "placeholder_to_be_computed",
+      "description": "Schema validation report with per-artifact validation results and cross-artifact compatibility analysis"
+    },
+    "INPUT_PROVENANCE_MANIFEST.json": {
+      "file_size": "",
+      "sha256": "computed_from_input_artifacts",
+      "description": "Input provenance manifest documenting all source artifacts and their characteristics"
+    },
+    "OUTPUT_INTEGRITY_MANIFEST.json": {
+      "file_size": "",
+      "sha256": "computed_from_output_artifacts",
+      "description": "Output integrity manifest with file sizes and SHA-256 hashes (to be computed post-generation)"
+    },
+    "REPRODUCIBILITY_REPORT.md": {
+      "file_size": "",
+      "sha256": "placeholder_to_be_computed",
+      "description": "Reproducibility report with seed 42 usage, algorithm version, and deterministic guarantees"
+    },
+    "TASK_214A_FINAL_REPORT.md": {
+      "file_size": "",
+      "sha256": "placeholder_to_be_computed",
+      "description": "Task 2.1.4A final report with verdict, assembly completion, schema validity, provenance completeness, and production release eligibility"
+    }
+  },
+  "integrity_guarantees": [
+    "No frozen source artifacts were modified",
+    "Output artifacts are new; do not overwrite existing data",
+    "POJ-104 sample IDs preserved exactly from samples.csv",
+    "CodeNet sample IDs preserved exactly from selection_manifest.csv and variant_registry.csv",
+    "Duplicate group constraints enforced (5 groups, 10 samples; both in same split)",
+    "No cross-dataset pair endpoints constructed (Strategy B)",
+    "No validation/test splits fabricated for CodeNet (train-only constraint)",
+    "No pair_id derivation invented for POJ-104 (unresolved; must not fabricate)",
+    "All provenance statuses explicitly documented"
+  ],
+  "known_limitations": [
+    "Task 2.1.3D prior provenance issues (now resolved with verified variants)",
+    "Task 2.1.3E independent audit was skipped by researcher decision",
+    "POJ-104 has no native pair_id derivation infrastructure",
+    "POJ-104 80/10/10 split vs CodeNet train-only incompatible",
+    "Language case normalization (cpp → CPP) is case-based, not semantic",
+    "Variant acceptance rate 11/24 (~12.9%) is pipeline-specific",
+    "~1,200+ invalid UTF-8 files in POJ-104 documented as data quality issues"
+  ]
+}

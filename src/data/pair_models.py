@@ -1,6 +1,10 @@
 from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
+from src.data.canonical_metadata import (
+    CanonicalMetadataError,
+    normalize_language,
+)
 
 class PairType(str, Enum):
     POSITIVE = "positive"
@@ -25,11 +29,22 @@ class PairRecord:
     problem_b_id: str 
     generation_method: str 
     created_seed: int | None = None
+    language: str | None = None
 
     def __post_init__(self) -> None:
         self._validate_fields()
+        self._normalize_language()
         self._validate_pair_semantics()
         self._validate_canonical_order()
+
+    def _normalize_language(self) -> None:
+        if self.language is None:
+            return
+        try:
+            normalized = normalize_language(self.language)
+        except CanonicalMetadataError as exc:
+            raise ValueError(f"Invalid pair language: {exc}") from exc
+        object.__setattr__(self, "language", normalized)
 
     def _validate_fields(self) -> None:
         string_fields = (
@@ -138,6 +153,7 @@ class PairRecord:
         problem_b_id: str,
         generation_method: str,
         created_seed: int | None = None,
+        language: str | None = None,
     ) -> PairRecord:
         if sample_a_id > sample_b_id:
             sample_a_id, sample_b_id = sample_b_id, sample_a_id
@@ -157,4 +173,5 @@ class PairRecord:
             problem_b_id=problem_b_id,
             generation_method=generation_method,
             created_seed=created_seed,
+            language=language,
         )

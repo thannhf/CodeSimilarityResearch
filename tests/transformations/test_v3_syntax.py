@@ -60,6 +60,34 @@ def test_syntax_error_fails(monkeypatch):
     assert "SYNTAX_ERROR" in result.reason_codes
 
 
+def test_c_language_uses_c_compilation_mode(monkeypatch):
+    captured = {}
+    monkeypatch.setattr(
+        "src.transformations.validation.v3_syntax.shutil.which",
+        lambda _: "/usr/bin/clang",
+    )
+
+    def run(command, **kwargs):
+        captured["command"] = command
+        return Mock(returncode=0, stderr="")
+
+    monkeypatch.setattr(
+        "src.transformations.validation.v3_syntax.subprocess.run",
+        run,
+    )
+
+    result = SyntaxValidator(
+        compiler="clang",
+        standard="c17",
+        language="C",
+    ).validate("int main(void) { return 0; }\n")
+
+    assert result.status == ValidationStatus.PASS
+    assert "-x" in captured["command"]
+    assert captured["command"][captured["command"].index("-x") + 1] == "c"
+    assert captured["command"][-1].endswith("candidate.c")
+
+
 def test_timeout_returns_error(monkeypatch):
     monkeypatch.setattr(
         "src.transformations.validation.v3_syntax.shutil.which",

@@ -1,0 +1,100 @@
+{
+  "dataset": "POJ-104",
+  "reconnaissance_version": "1.0.0",
+  "safety_readonly": true,
+
+  "sample_metadata": {
+    "file": "data/processed/poj104/metadata/samples.csv",
+    "row_count": 52000,
+    "fields": [
+      {"name": "sample_id", "type": "string", "description": "Unique sample identifier (poj104_{problem}_{nr})"},
+      {"name": "problem_id", "type": "integer", "description": "POJ problem number (1-104)"},
+      {"name": "filename", "type": "string", "description": "File name (e.g. 1001.txt)"},
+      {"name": "language", "type": "string", "description": "Programming language (mostly cpp)"},
+      {"name": "source_path", "type": "string", "description": "Relative path (source/{problem}/{filename})"},
+      {"name": "original_path", "type": "string", "description": "Original path reference (ProgramData/{problem}/{filename})"},
+      {"name": "file_size_bytes", "type": "integer", "description": "File size in bytes"},
+      {"name": "status", "type": "string", "description": "Processing status (success)"}
+    ],
+    "evidence": "Header row from samples.csv; first/last 5 rows verified"
+  },
+
+  "source_splits": {
+    "file": "data/processed/poj104/metadata/source_splits.csv",
+    "row_count": 52000,
+    "fields": [
+      {"name": "sample_id", "type": "string", "description": "Links to samples.csv sample_id"},
+      {"name": "problem_id", "type": "integer", "description": "Problem number"},
+      {"name": "split", "type": "string", "description": "Train/validation/test assignment"},
+      {"name": "seed", "type": "integer", "description": "Random seed (always 42)"},
+      {"name": "method", "type": "string", "description": "Split method (group_aware_stratified_greedy)"},
+      {"name": "duplicate_group_id", "type": "string", "description": "Duplicate group ID or empty if unique"},
+      {"name": "split_version", "type": "string", "description": "Schema version (1.0.0)"},
+      {"name": "content_sha256", "type": "string", "description": "SHA-256 hash of source file content"}
+    ],
+    "evidence": "Header row from source_splits.csv; content_sha256 used for duplicate detection"
+  },
+
+  "split_policy": {
+    "seed": 42,
+    "ratios": {"train": 0.8, "validation": 0.1, "test": 0.1},
+    "total_samples": 52000,
+    "total_groups": 51995,
+    "duplicate_groups": 5,
+    "split_counts": {"train": 41600, "validation": 5200, "test": 5200},
+    "actual_ratios": {"train": 0.8, "validation": 0.1, "test": 0.1},
+    "per_problem": {"train": 400, "validation": 50, "test": 50},
+    "file": "data/pairs/reports/split_report.json",
+    "evidence": "Full split_report.json verified; ratios exact per problem"
+  },
+
+  "duplicate_groups": {
+    "count": 5,
+    "groups": [
+      {"group_id": "dup_0a985788f0add67d", "content_sha256": "0a985788f0add67d925ff73cf2b185f3c747f031444346d80963661173da2004", "sample_ids": ["poj104_26_345", "poj104_62_593"]},
+      {"group_id": "dup_2aca94e901b479ae", "content_sha256": "2aca94e901b479aeeda5c9c584229be85444422f6d0c905c5d5694f43423b873", "sample_ids": ["poj104_26_448", "poj104_62_157"]},
+      {"group_id": "dup_7e08901e9e332306", "content_sha256": "7e08901e9e3323068a9e448aa552fc61b02c2382dd836eb1229f86efbb97d1a7", "sample_ids": ["poj104_26_413", "poj104_62_70"]},
+      {"group_id": "dup_964d658803ed1e4b", "content_sha256": "964d658803ed1e4bcb4c2cceb6766cb8e44cd8f5c373ac9058620b2d8a9fcf35", "sample_ids": ["poj104_26_459", "poj104_62_1"]},
+      {"group_id": "dup_aabc9ea61bbeb2e2", "content_sha256": "aabc9ea61bbeb2e20758d3778ce53d953b962c67e69c9543df157dc97cd3518a", "sample_ids": ["poj104_26_607", "poj104_62_202"]}
+    ],
+    "evidence": "duplicate_groups.csv; 5 groups of 2 samples each with identical content_sha256"
+  },
+
+  "data_quality": {
+    "total_files": 52000,
+    "readable_files": 51752,
+    "invalid_utf8_files": 1200,
+    "duplicate_group_count": 5,
+    "duplicate_file_count": 10,
+    "file_size_stats": {"min": 81, "max": 15005, "average": 624.93},
+    "file": "data/metadata/poj104/data_quality_report.json",
+    "evidence": "Data quality report from metadata directory"
+  },
+
+  "split_mapping": {
+    "workflow": "sample_id (samples.csv) → problem_id + source_path → content_sha256 (source_splits.csv) → duplicate_group_id → split (train/val/test)",
+    "per_problem_allocation": "400 train / 50 validation / 50 test per problem × 104 problems = 52,000 total",
+    "stratification": "Exact per-problem split ensures 80/10/10 ratios across entire dataset"
+  },
+
+  "id_lineage": {
+    "sample_id_format": "poj104_{problem_id}_{sequential_number}",
+    "uniqueness": "sample_id is unique across 52,000 samples; effective uniqueness is 51,995 due to 5 duplicate groups",
+    "lineage": "sample_id → source_splits.csv (content_sha256) → duplicate_group_id → split_assignment",
+    "original_path_references": "original_path (ProgramData/) references upstream source dataset distinct from source_path (source/)"
+  },
+
+  "ambiguities": [
+    "pair_id not present in samples.csv or source_splits.csv; must be inferred from pair reports or content_sha256 matching",
+    "original_path (ProgramData/) and source_path (source/) reference different directory trees",
+    "~1,200+ invalid UTF-8 files exist under data/raw/poj104/ProgramData/; not fully integrated into metadata pipeline",
+    "5 duplicate groups mean 10 samples share identical content but have distinct sample_ids"
+  ],
+
+  "compatibility_risks": [
+    "Downstream pipelines expecting pair_id must derive it from content_sha256 matches or pair report files",
+    "Mixing original_path (ProgramData/) and source_path (source/) paths can cause file-not-found errors",
+    "Systems reading raw files must handle encoding detection for ~1,200+ invalid UTF-8 files",
+    "Models treating each sample_id as independent may overcount equivalent code; content_sha256 dedup must be applied upstream"
+  ]
+}

@@ -1,7 +1,5 @@
 from __future__ import annotations
-
 from dataclasses import dataclass
-
 
 @dataclass(frozen=True)
 class FinalDatasetValidationConfig:
@@ -11,6 +9,8 @@ class FinalDatasetValidationConfig:
     check_duplicate_sample_pairs: bool = True
     check_split_integrity: bool = True
     check_selection_integrity: bool = True
+    check_language_integrity: bool = True
+    check_problem_split_integrity: bool = True
 
     def __post_init__(self) -> None:
         boolean_fields = (
@@ -19,7 +19,9 @@ class FinalDatasetValidationConfig:
             "check_duplicate_pair_ids",
             "check_duplicate_sample_pairs",
             "check_split_integrity",
+            "check_problem_split_integrity",
             "check_selection_integrity",
+            "check_language_integrity",
         )
 
         for field_name in boolean_fields:

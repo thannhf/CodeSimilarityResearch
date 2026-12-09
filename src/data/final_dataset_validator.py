@@ -1,7 +1,12 @@
 from __future__ import annotations
 
-from typing import Iterable
+import hashlib
+import json
 from collections import Counter
+from collections.abc import Iterable, Mapping
+from dataclasses import asdict
+from typing import Any
+
 from src.data.final_dataset_validation_config import (
     FinalDatasetValidationConfig,
 )
@@ -12,6 +17,20 @@ from src.data.final_dataset_validation_models import (
 )
 from src.data.pair_models import PairRecord, PairSplit
 from src.data.pair_selection_models import PairSelectionResult
+from src.data.canonical_metadata import (
+    CanonicalMetadataError,
+    CanonicalSampleMetadata,
+    normalize_language,
+)
+from src.data.dataset_language_contract_validator import (
+    DatasetLanguageContractValidator,
+)
+from src.data.pair_schema_reference_validator import (
+    PairSchemaReferenceValidator,
+)
+from src.data.problem_split_leakage_validator import (
+    ProblemSplitLeakageValidator,
+)
 
 class FinalDatasetValidator:
     def __init__(
@@ -42,8 +61,24 @@ class FinalDatasetValidator:
         self,
         pairs: Iterable[PairRecord],
         selection_result: PairSelectionResult | None = None,
+        *,
+        canonical_metadata: (
+            Iterable[CanonicalSampleMetadata | Mapping[str, Any]] | None
+        ) = None,
+        config_fingerprint: str | None = None,
     ) -> FinalDatasetValidationReport:
         pair_list = tuple(pairs)
+        if config_fingerprint is not None and (
+            not isinstance(config_fingerprint, str)
+            or len(config_fingerprint) != 64
+            or any(
+                character not in "0123456789abcdef"
+                for character in config_fingerprint
+            )
+        ):
+            raise ValueError(
+                "config_fingerprint must be a lowercase SHA-256 digest."
+            )
 
         for pair in pair_list:
             if not isinstance(pair, PairRecord):
@@ -64,6 +99,12 @@ class FinalDatasetValidator:
                 "Final dataset must not be empty."
             )
 
+        canonical_rows = (
+            tuple(canonical_metadata)
+            if canonical_metadata is not None
+            else None
+        )
+
         positive_count = sum(
             pair.label == 1 for pair in pair_list
         )
@@ -72,6 +113,112 @@ class FinalDatasetValidator:
         )
 
         issues: list[FinalDatasetValidationIssue] = []
+
+        if (
+            pair_list
+            and canonical_rows is None
+            and not self.config.check_problem_split_integrity
+        ):
+            issues.append(
+                FinalDatasetValidationIssue(
+                    code="CANONICAL_METADATA_MISSING",
+                    message=(
+                        "Canonical endpoint metadata is required for final "
+                        "pair validation."
+                    ),
+                    severity=FinalDatasetValidationStatus.FAIL,
+                )
+            )
+
+        if self.config.check_problem_split_integrity:
+            for problem_issue in ProblemSplitLeakageValidator.validate(
+                pair_list,
+                canonical_rows,
+            ):
+                issues.append(
+                    FinalDatasetValidationIssue(
+                        code=problem_issue.code,
+                        message=problem_issue.message,
+                        severity=FinalDatasetValidationStatus.FAIL,
+                    )
+                )
+
+        if canonical_rows is not None:
+            samples = self._canonical_sample_index(canonical_rows)
+            schema_validator = PairSchemaReferenceValidator()
+            language_validator = (
+                DatasetLanguageContractValidator()
+                if self.config.check_language_integrity
+                else None
+            )
+            for pair in pair_list:
+                pair_reports = [schema_validator.validate_pair(pair, samples)]
+                if language_validator is not None:
+                    pair_reports.append(
+                        language_validator.validate_pair(pair, samples)
+                    )
+                for result in pair_reports:
+                    for pair_issue in result.issues:
+                        issues.append(
+                            FinalDatasetValidationIssue(
+                                code=pair_issue.rule_id,
+                                message=pair_issue.message,
+                                severity=FinalDatasetValidationStatus.FAIL,
+                                pair_id=pair_issue.pair_id or result.pair_id,
+                                field=pair_issue.field,
+                                details=pair_issue.details,
+                            )
+                        )
+
+            issues.extend(
+                self._validate_pair_lineage(pair_list, samples)
+            )
+
+        if self.config.check_language_integrity:
+            for pair in pair_list:
+                if pair.language is None:
+                    issues.append(
+                        FinalDatasetValidationIssue(
+                            code="PAIR_LANGUAGE_MISSING",
+                            message=(
+                                f"Pair {pair.pair_id} is missing language "
+                                "metadata."
+                            ),
+                            severity=FinalDatasetValidationStatus.FAIL,
+                            pair_id=pair.pair_id,
+                            field="language",
+                        )
+                    )
+                    continue
+                try:
+                    normalized_language = normalize_language(pair.language)
+                except CanonicalMetadataError as exc:
+                    issues.append(
+                        FinalDatasetValidationIssue(
+                            code="PAIR_LANGUAGE_INVALID",
+                            message=(
+                                f"Pair {pair.pair_id} has invalid language: "
+                                f"{exc}"
+                            ),
+                            severity=FinalDatasetValidationStatus.FAIL,
+                            pair_id=pair.pair_id,
+                            field="language",
+                        )
+                    )
+                    continue
+                if normalized_language != pair.language:
+                    issues.append(
+                        FinalDatasetValidationIssue(
+                            code="PAIR_LANGUAGE_NOT_CANONICAL",
+                            message=(
+                                f"Pair {pair.pair_id} language is not "
+                                "canonical."
+                            ),
+                            severity=FinalDatasetValidationStatus.FAIL,
+                            pair_id=pair.pair_id,
+                            field="language",
+                        )
+                    )
 
         if self.config.check_duplicate_pair_ids:
             pair_id_counts = Counter(
@@ -305,6 +452,10 @@ class FinalDatasetValidator:
                 )
 
         status = self._resolve_status(issues)
+        try:
+            fingerprint = dataset_payload_fingerprint(pair_list)
+        except (AttributeError, TypeError, ValueError):
+            fingerprint = ""
 
         return FinalDatasetValidationReport(
             status=status,

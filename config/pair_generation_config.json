@@ -1,14 +1,26 @@
-
 {
+  "schema_version": "1.0.0",
   "config_version": "1.0.0",
   "pipeline_version": "1.0.0",
   "dataset": {
     "name": "poj104",
-    "language": "cpp",
+    "language": "CPP",
+    "root": "data/processed/poj104",
     "raw_dir": "data/raw/poj104",
     "processed_dir": "data/processed/poj104",
     "metadata_dir": "data/processed/poj104/metadata",
     "source_metadata_file": "data/processed/poj104/metadata/samples.csv"
+  },
+  "source": {
+    "root": ".",
+    "metadata_file": "metadata/samples.csv",
+    "split_file": "metadata/source_splits.csv"
+  },
+  "selection": {
+    "language": "CPP",
+    "splits": [
+      "train"
+    ]
   },
   "reproducibility": {
     "seed": 42,
@@ -80,6 +92,12 @@
     "prefer_endpoint_diversity": true,
     "prefer_problem_distribution_balance": true
   },
+  "pair_quota": {
+    "target_per_anchor": 3,
+    "selection_count": "min_class_count",
+    "target_ratio": 1.0,
+    "balance_labels_per_split": true
+  },
   "validation": {
     "fail_closed": true,
     "require_structural_validation": true,
@@ -92,11 +110,26 @@
       "timeout_seconds": 3
     },
     "compiler": {
-      "name": "clang",
+      "name": "clang++",
       "standard": "c++17",
       "syntax_only": true,
       "timeout_seconds": 10
+    },
+    "compiler_profiles": {
+      "C": {
+        "name": "clang",
+        "standard": "c17"
+      },
+      "CPP": {
+        "name": "clang++",
+        "standard": "c++17"
+      }
     }
+  },
+  "release": {
+    "require_validation_pass": true,
+    "allow_validation_warnings": false,
+    "require_verified_persistence": true
   },
   "output": {
     "candidate_dir": "data/pairs/candidates",
@@ -104,6 +137,13 @@
     "pairs_dir": "data/pairs",
     "split_dir": "data/pairs/splits",
     "reports_dir": "data/pairs/reports",
-    "config_snapshot_dir": "data/pairs/configs"
+    "config_snapshot_dir": "data/pairs/configs",
+    "variant_sources_dir": "variants",
+    "variant_registry_path": "metadata/variant_registry.csv",
+    "variant_report_path": "data/pairs/reports/variant_generation_report.json",
+    "pipeline_manifest_path": "data/pairs/reports/pipeline_artifact_manifest.json",
+    "final_dataset_path": "data/pairs/final_dataset.csv",
+    "pipeline_report_path": "data/pairs/reports/pipeline_run_report.json",
+    "release_manifest_path": "data/pairs/reports/final_dataset_manifest.json"
   }
 }

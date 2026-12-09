@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "seed": 42,
+  "total_originals": 12,
+  "total_attempts": 88,
+  "accepted_count": 11,
+  "rejected_count": 77,
+  "by_transformation_type": {
+    "whitespace": 25,
+    "formatting": 33,
+    "comments": 30
+  },
+  "by_status": {
+    "ACCEPTED": 11,
+    "REJECTED": 77
+  },
+  "by_language": {
+    "C": 40,
+    "CPP": 48
+  },
+  "accepted_by_transformation_type": {
+    "whitespace": 4,
+    "comments": 6,
+    "formatting": 1
+  },
+  "max_variants_per_original": 2,
+  "max_attempts_per_variant": 5
+}

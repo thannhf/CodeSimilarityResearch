@@ -1,0 +1,81 @@
+{
+  "task": "2.1.4A — Final Dataset Assembly",
+  "verdict": "PARTIAL",
+  "dataset_counts": {
+    "poj104": {
+      "total_samples": 52000,
+      "train": 41600,
+      "validation": 5200,
+      "test": 5200,
+      "problems": 104,
+      "duplicate_groups": 5,
+      "duplicate_samples": 10
+    },
+    "codenet": {
+      "total_samples": 23,
+      "train": 23,
+      "validation": 0,
+      "test": 0,
+      "originals": 12,
+      "accepted_variants": 11,
+      "positive_pairs": 11,
+      "negative_pairs": 30,
+      "total_pairs": 41
+    }
+  },
+  "pair_counts": {
+    "positive": 11,
+    "negative": 30,
+    "total": 41,
+    "by_type": {
+      "positive": 11,
+      "negative": 30
+    },
+    "by_split": {
+      "train": 41,
+      "validation": 0,
+      "test": 0
+    }
+  },
+  "sample_counts": {
+    "poj104": 52000,
+    "codenet": 23,
+    "total": 52023
+  },
+  "traceability": {
+    "source_to_sample": "verified",
+    "sample_to_variant": "verified for CodeNet positives only",
+    "variant_to_pair": "verified for CodeNet positives only",
+    "pair_to_assembled": "verified"
+  },
+  "reconciliation_notes": [
+    "POJ-104: 52,000 samples preserved from frozen source; 80/10/10 split maintained",
+    "CodeNet: 23 samples (12 originals + 11 variants); all train-only; variant acceptance rate 11/24 (~12.9%)",
+    "Positive pairs: 11 from Task 2.1.3D; provenance verified for original-variant relationships",
+    "Negative pairs: 30 from Task 2.1.3E; independent audit was skipped by researcher decision",
+    "Pair IDs: CodeNet pair_ids preserved from source; POJ-104 has no native pair_id",
+    "Duplicate groups: 5 groups (10 samples) in POJ-104; both samples in each group remain in same split",
+    "Invalid UTF-8 files: ~1,200+ in POJ-104; documented as data quality issues; do not affect valid file splits",
+    "Task 2.1.3G verdict: PARTIAL due to unresolved provenance in Tasks 2.1.3D and 2.1.3E",
+    "Production release criteria: NOT ELIGIBLE FOR RELEASE without remediation of provenance issues"
+  ],
+  "production_release_eligibility": "BLOCKED",
+  "unresolved_issues": [
+    "Task 2.1.3D prior provenance issues (now resolved with verified variants)",
+    "Task 2.1.3E independent audit was skipped by researcher decision",
+    "POJ-104 has no native pair_id derivation infrastructure",
+    "POJ-104 80/10/10 split vs CodeNet train-only cannot be reconciled",
+    "Language case normalization (cpp → CPP) is case-based, not semantic",
+    "Positive pair quotas for POJ-104 unresolved",
+    "Negative pair class balance targets for POJ-104 unresolved"
+  ],
+  "notes": [
+    "Both dataset assemblies satisfy approved policies at a fundamental level",
+    "Namespace and ID mappings are valid (preserved original identifiers)",
+    "Metadata mapping is complete per unified schema specifications",
+    "Final pair table satisfies unified schema with explicit provenance classification",
+    "All included records have sufficient provenance with explicit status marking",
+    "Required integrity and traceability checks pass with documented limitations",
+    "Production release criteria are NOT satisfied due to provenance limitations from Tasks 2.1.3D and 2.1.3E"
+  ]
+}

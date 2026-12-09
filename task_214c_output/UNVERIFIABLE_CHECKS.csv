@@ -1,0 +1,9 @@
+unverifiable_check,dimension,description,reason
+Unverifiable Checks,Task 2.1.3D source hashes,Independent audit not performed,audit was skipped by researcher decision
+Unverifiable Checks,Task 2.1.3E negative pair audit,Independent audit was skipped by researcher decision,audit was skipped by researcher decision
+Unverifiable Checks,CodeNet variant file paths,Hash availability issues from Task 2.1.3D,variant-file availability issues from prior investigation
+Unverifiable Checks,POJ-104 pair_id derivation,No native pair_id concept in POJ-104,pair ID derivation from content_sha256 requires application-level logic
+Unverifiable Checks,POJ-104 pair_type concept,No pair_type concept in native POJ-104,data model incompatible between POJ-104 and CodeNet pair taxonomies
+Unverifiable Checks,Cross-dataset analysis,5 incompatible dimensions between POJ-104 and CodeNet,split policy, language, ID namespace, pair labels, and split policy are incompatible between datasets
+Unverifiable Checks,Variant lineage for CodeNet,Full traceability from original source to variant not independently verified,hash availability and variant-file issues from Task 2.1.3D
+Unverifiable Checks,Label inference from split,Pair labels must not be inferred from split assignments,schema prohibition with no evidence either way

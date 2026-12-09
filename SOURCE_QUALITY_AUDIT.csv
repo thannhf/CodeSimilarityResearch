@@ -1,0 +1,11 @@
+sample_id,dataset,quality_status,rejection_reason
+poj104_1_1001,poj104,accepted,""
+poj104_1_1002,poj104,accepted,""
+poj104_26_345,poj104,rejected,"unsupported_language:java"
+poj104_62_593,poj104,rejected,"unsupported_language:java"
+poj104_26_448,poj104,rejected,"unsupported_language:python"
+poj104_62_157,poj104,rejected,"unsupported_language:python"
+,poj104,rejected,"duplicate_content: content_sha256 match within group"
+,poj104,rejected,"invalid_utf8: file has invalid UTF-8 encoding"
+codenet_s551934034,codenet,accepted,""
+codenet_s736704340,codenet,accepted,""

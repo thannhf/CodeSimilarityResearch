@@ -1,0 +1,38 @@
+{
+  "task_2.1.2E": "Split Freeze Preflight",
+  "date": "2026-12-04",
+  "verdict": "CONDITIONALLY_READY_FOR_FREEZE",
+  
+  "acceptance_criteria": {
+    "1": "PASS",
+    "2": "PASS",
+    "3": "PASS",
+    "4": "PASS",
+    "5": "PASS",
+    "6": "PASS",
+    "7": "PASS"
+  },
+  
+  "e2_split_counts": {
+    "poj104": {"total": 52000, "train": 41600, "validation": 5200, "test": 5200, "problems": 104},
+    "codenet_batch1": {"total_samples": 12, "variants": 11, "positive_pairs": 11, "negative_pairs": 30, "total_pairs": 41, "all_train": true}
+  },
+  
+  "e3_distribution": {
+    "poj104": {"train_pct": 80.0, "val_pct": 10.0, "test_pct": 10.0, "dup_groups": 5},
+    "codenet_batch1": {"train_pct": 100.0, "val_pct": 0.0, "test_pct": 0.0, "orig": 12, "variants": 11}
+  },
+  
+  "e5_group_integrity": {
+    "duplicate_groups": {"count": 5, "all_same_split": true, "violations": 0},
+    "original_variant_lineage": {"valid": true, "violations": 0},
+    "overall_violations": 0
+  },
+  
+  "e6_freeze_readiness": {
+    "poj104": "CONDITIONALLY_READY",
+    "codenet_batch1": "CONDITIONALLY_READY",
+    "overall": "CONDITIONALLY_READY_FOR_FREEZE",
+    "recommendation": "READY_FOR_FREEZE_with_conditions"
+  }
+}

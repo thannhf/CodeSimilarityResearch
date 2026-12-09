@@ -14,6 +14,7 @@ def make_batch(
     processed=10,
     succeeded=10,
     failed=0,
+    partial=0,
     written=20,
     registered=20,
     seed=42,
@@ -25,6 +26,7 @@ def make_batch(
         samples_processed=processed,
         samples_succeeded=succeeded,
         samples_failed=failed,
+        samples_partial=partial,
         variants_written=written,
         variants_registered=registered,
         success_rate=(succeeded / processed if processed else 0.0),
@@ -43,7 +45,7 @@ def test_build_summary_from_completed_batch():
         finished_at="2026-01-01T00:01:00+00:00",
     )
 
-    assert summary.status == "COMPLETED"
+    assert summary.status == "SUCCESS"
     assert summary.samples_processed == 10
     assert summary.samples_succeeded == 10
     assert summary.samples_failed == 0
@@ -57,8 +59,9 @@ def test_build_summary_for_partial_batch():
     batch = make_batch(
         status="PARTIAL",
         processed=10,
-        succeeded=8,
+        succeeded=7,
         failed=2,
+        partial=1,
         written=15,
         registered=15,
     )
@@ -66,8 +69,57 @@ def test_build_summary_for_partial_batch():
     summary = VariantGenerationRunSummaryBuilder.build(batch)
 
     assert summary.status == "PARTIAL"
+    assert summary.samples_succeeded == 7
+    assert summary.samples_partial == 1
     assert summary.samples_failed == 2
-    assert summary.success_rate == 0.8
+    assert summary.success_rate == 0.7
+
+
+def test_summary_preserves_structured_persistence_errors():
+    failure = SimpleNamespace(
+        variant_id="sample001_v001",
+        state=SimpleNamespace(value="UNKNOWN"),
+        written=True,
+        registered=False,
+        error="OSError: registry failed",
+        error_details=SimpleNamespace(
+            error_type="OSError",
+            stage=SimpleNamespace(value="registry"),
+            transaction_id="txn-123",
+            artifact_path="variants/1/sample001_v001.txt",
+            message="registry failed",
+            cause=PermissionError("access denied"),
+        ),
+    )
+    run_error = SimpleNamespace(
+        sample_id="sample001",
+        error_type="OSError",
+        message="sample has persistence failures",
+        persistence_failures=(failure,),
+    )
+
+    summary = VariantGenerationRunSummaryBuilder.build(
+        make_batch(
+            status="FAILED",
+            processed=1,
+            succeeded=0,
+            failed=1,
+            partial=0,
+            written=1,
+            registered=0,
+            errors=[run_error],
+        )
+    )
+
+    persistence_error = summary.errors[0]["persistence_failures"][0]
+    assert persistence_error["variant_id"] == "sample001_v001"
+    assert persistence_error["state"] == "UNKNOWN"
+    assert persistence_error["written"] is True
+    assert persistence_error["registered"] is False
+    assert persistence_error["error_details"]["transaction_id"] == "txn-123"
+    assert persistence_error["error_details"]["stage"] == "registry"
+    assert persistence_error["error_details"]["cause_type"] == "PermissionError"
+    assert persistence_error["error_details"]["cause_message"] == "access denied"
 
 
 def test_build_summary_for_failed_batch():
@@ -177,7 +229,7 @@ def test_export_json_content(tmp_path):
 
     assert payload["dataset"] == "poj104"
     assert payload["split"] == "test"
-    assert payload["status"] == "COMPLETED"
+    assert payload["status"] == "SUCCESS"
     assert payload["variants_written"] == 20
     assert payload["error_count"] == 0
 

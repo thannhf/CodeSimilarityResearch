@@ -1,0 +1,48 @@
+{
+  "output_files": [
+    "CLASS_DISTRIBUTION.json",
+    "DATASET_STATISTICS_REPORT.md",
+    "DUPLICATE_STATISTICS.json",
+    "LANGUAGE_STATISTICS.csv",
+    "ORIGINAL_VARIANT_STATISTICS.json",
+    "PAIR_STATISTICS.json",
+    "PROBLEM_STATISTICS.csv",
+    "QUALITY_METRICS.json",
+    "SAMPLE_STATISTICS.json",
+    "SPLIT_DISTRIBUTION.json",
+    "summary.json"
+  ],
+  "sha256_output_manifest": {
+    "CLASS_DISTRIBUTION.json": "d555d5b60b342e517ffb15a22ed847da8e3bd0165ae4ed60616ffb8364b4b5cb",
+    "DATASET_STATISTICS_REPORT.md": "6c4330bf4f442ec9ff1c916ff49df480c0a561c406072ec4b6c4f7064e5eaa42",
+    "DUPLICATE_STATISTICS.json": "73c86a965d2fc71d20728819f23b898c13f7ef7c94b5d609886b32c2b2adfd51",
+    "LANGUAGE_STATISTICS.csv": "63953d34301b59b634a84c4689f350a24cbd94dba669cae083c0d8bc414e6450",
+    "ORIGINAL_VARIANT_STATISTICS.json": "ad39c0d528c08146e55de87c4c0b5fdd7748bef85a835c7f50fba60fc0efbbcf",
+    "PAIR_STATISTICS.json": "1d67cba2d36028b01220d7bd5e3502c247ad8e595e2c0360bfd90158d5047586",
+    "PROBLEM_STATISTICS.csv": "be020d7961f40e7d296e833ab40e6f7806ad1deb8afbfc7cd71e8eff6efc61e1",
+    "QUALITY_METRICS.json": "cba62d25cc32340473bfba61f72dfcfc8329fea54b49395b4d74ca89df7d0f92",
+    "SAMPLE_STATISTICS.json": "9e88228a78a967cbcd0179671357d31a33dca7b4ff8c3730cb11894282efbf86",
+    "SPLIT_DISTRIBUTION.json": "92adb50aecc81774d6732abada79e29db609a254b83533189405032bf4781d18",
+    "summary.json": "0dfb90f55eb99c4855928db19e50904dd31f06fb4536f5b3d248a8834e710048"
+  },
+  "reproducibility": {
+    "deterministic_calculations": true,
+    "stable_sorting": true,
+    "explicit_counting_units": true,
+    "explicit_denominators": true,
+    "sha256_input_manifest": "d555d5b60b342e51",
+    "sha256_output_manifest": {
+      "CLASS_DISTRIBUTION.json": "d555d5b60b342e517ffb15a22ed847da8e3bd0165ae4ed60616ffb8364b4b5cb",
+      "DATASET_STATISTICS_REPORT.md": "6c4330bf4f442ec9ff1c916ff49df480c0a561c406072ec4b6c4f7064e5eaa42",
+      "DUPLICATE_STATISTICS.json": "73c86a965d2fc71d20728819f23b898c13f7ef7c94b5d609886b32c2b2adfd51",
+      "LANGUAGE_STATISTICS.csv": "63953d34301b59b634a84c4689f350a24cbd94dba669cae083c0d8bc414e6450",
+      "ORIGINAL_VARIANT_STATISTICS.json": "ad39c0d528c08146e55de87c4c0b5fdd7748bef85a835c7f50fba60fc0efbbcf",
+      "PAIR_STATISTICS.json": "1d67cba2d36028b01220d7bd5e3502c247ad8e595e2c0360bfd90158d5047586",
+      "PROBLEM_STATISTICS.csv": "be020d7961f40e7d296e833ab40e6f7806ad1deb8afbfc7cd71e8eff6efc61e1",
+      "QUALITY_METRICS.json": "cba62d25cc32340473bfba61f72dfcfc8329fea54b49395b4d74ca89df7d0f92",
+      "SAMPLE_STATISTICS.json": "9e88228a78a967cbcd0179671357d31a33dca7b4ff8c3730cb11894282efbf86",
+      "SPLIT_DISTRIBUTION.json": "92adb50aecc81774d6732abada79e29db609a254b83533189405032bf4781d18",
+      "summary.json": "0dfb90f55eb99c4855928db19e50904dd31f06fb4536f5b3d248a8834e710048"
+    }
+  }
+}

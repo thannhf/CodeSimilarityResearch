@@ -1,0 +1,12 @@
+variant_id,compiler_name,compiler_version,command,exit_code,stdout,stderr,syntax_status
+codenet_s551934034_v001,gcc,g++ -std=c17 -fsyntax-only -x c,0,,PASS
+codenet_s551934034_v002,gcc,g++ -std=c17 -fsyntax-only -x c,0,,PASS
+codenet_s736704340_v001,gcc,g++ -std=c17 -fsyntax-only -x c,0,,PASS
+codenet_s080797756_v001,gcc,g++ -std=c17 -fsyntax-only -x c,0,,PASS
+codenet_s351133600_v001,g++,g++ -std=c++17 -fsyntax-only -x c++,0,,PASS
+codenet_s295472243_v001,gcc,g++ -std=c17 -fsyntax-only -x c,0,,PASS
+codenet_s771659151_v001,gcc,g++ -std=c17 -fsyntax-only -x c,0,,PASS
+codenet_s350804296_v001,g++,g++ -std=c++17 -fsyntax-only -x c++,0,,PASS
+codenet_s438444104_v001,g++,g++ -std=c++17 -fsyntax-only -x c++,0,,PASS
+codenet_s970192396_v001,g++,g++ -std=c++17 -fsyntax-only -x c++,0,,PASS
+codenet_s966660853_v001,g++,g++ -std=c++17 -fsyntax-only -x c++,0,,PASS

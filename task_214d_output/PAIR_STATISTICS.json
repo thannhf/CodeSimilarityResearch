@@ -1,0 +1,35 @@
+{
+  "total_pairs": 41,
+  "positive_pairs": 11,
+  "negative_pairs": 30,
+  "positive_negative_ratio": 0.36666666666666664,
+  "pairs_by_split": {
+    "tr": 41
+  },
+  "positive_by_split": {},
+  "negative_by_split": {},
+  "positive_by_dataset": {
+    "codenet": 11
+  },
+  "negative_by_dataset": {
+    "codenet": 30
+  },
+  "unique_endpoints": 23,
+  "average_endpoint_degree": 3.5652173913043477,
+  "minimum_endpoint_degree": 1,
+  "maximum_endpoint_degree": 6,
+  "isolated_samples": 52000,
+  "endpoint_incidence_distribution": {
+    "6": 2,
+    "3": 5,
+    "2": 6,
+    "5": 6,
+    "4": 3,
+    "1": 1
+  },
+  "provenance_status": {
+    "positive_pairs": "AUTHORITATIVE (Task 2.1.3D verified)",
+    "negative_pairs": "PROVENANCE_UNRESOLVED (independent audit skipped Task 2.1.3E)"
+  },
+  "structurally_valid": 41
+}

@@ -1,0 +1,59 @@
+{
+  "generated_files": {
+    "POSITIVE_PAIRS.csv": {
+      "path": "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213d_rebuilt_output\\POSITIVE_PAIRS.csv",
+      "size_bytes": 2076,
+      "sha256": "b888cb953be52a9319c7cf9cc48a98f1717ab4fc0dc2707182b499493ff21413"
+    },
+    "VARIANT_MANIFEST.csv": {
+      "path": "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213d_rebuilt_output\\VARIANT_MANIFEST.csv",
+      "size_bytes": 2533,
+      "sha256": "6021388bc7dbad691ebc347cd962568556f065fbe86738d59e955b3d198945de"
+    },
+    "VARIANT_LINEAGE_AUDIT.csv": {
+      "path": "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213d_rebuilt_output\\VARIANT_LINEAGE_AUDIT.csv",
+      "size_bytes": 2641,
+      "sha256": "d666c3f1efc7dbbd0a86f28734382967d116002a702d6344933b5e2e06dd57e8"
+    },
+    "POSITIVE_PAIR_DISTRIBUTION.json": {
+      "path": "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213d_rebuilt_output\\POSITIVE_PAIR_DISTRIBUTION.json",
+      "size_bytes": 3576,
+      "sha256": "688bdb686803c94a46a67a75d02e103b3ea37da8130c3a212da60a41c9584df0"
+    },
+    "POSITIVE_PAIR_GENERATION_REPORT.md": {
+      "path": "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213d_rebuilt_output\\POSITIVE_PAIR_GENERATION_REPORT.md",
+      "size_bytes": 3542,
+      "sha256": "f291574cdc758d0cfa165b45b6a15330ccbd4e02b556a3ddc0ee2b3b34b24a1d"
+    },
+    "PAIR_ID_VERIFICATION.csv": {
+      "path": "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213d_rebuilt_output\\PAIR_ID_VERIFICATION.csv",
+      "size_bytes": 2501,
+      "sha256": "0955f60b915ab4b0c899e49a7c166a125c45570212d088b8a5baf88ccc8d1538"
+    },
+    "INPUT_PROVENANCE_REPORT.md": {
+      "path": "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213d_rebuilt_output\\INPUT_PROVENANCE_REPORT.md",
+      "size_bytes": 4461,
+      "sha256": "2d81c2c0d7495e7550b6379b330f3984e7f2a2da302bc1778e226ea46e7f6c14"
+    },
+    "REBUILD_PREFLIGHT_REPORT.md": {
+      "path": "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213d_rebuilt_output\\REBUILD_PREFLIGHT_REPORT.md",
+      "size_bytes": 3491,
+      "sha256": "548d118bcc5662615afb8f9d25652ae2bd8d54780c9ed81109cbeb50e2245018"
+    }
+  },
+  "report_hashes": {
+    "POSITIVE_PAIRS.csv": "b888cb953be52a9319c7cf9cc48a98f1717ab4fc0dc2707182b499493ff21413",
+    "VARIANT_MANIFEST.csv": "6021388bc7dbad691ebc347cd962568556f065fbe86738d59e955b3d198945de",
+    "VARIANT_LINEAGE_AUDIT.csv": "d666c3f1efc7dbbd0a86f28734382967d116002a702d6344933b5e2e06dd57e8",
+    "POSITIVE_PAIR_DISTRIBUTION.json": "688bdb686803c94a46a67a75d02e103b3ea37da8130c3a212da60a41c9584df0",
+    "POSITIVE_PAIR_GENERATION_REPORT.md": "f291574cdc758d0cfa165b45b6a15330ccbd4e02b556a3ddc0ee2b3b34b24a1d",
+    "PAIR_ID_VERIFICATION.csv": "0955f60b915ab4b0c899e49a7c166a125c45570212d088b8a5baf88ccc8d1538",
+    "INPUT_PROVENANCE_REPORT.md": "2d81c2c0d7495e7550b6379b330f3984e7f2a2da302bc1778e226ea46e7f6c14",
+    "REBUILD_PREFLIGHT_REPORT.md": "548d118bcc5662615afb8f9d25652ae2bd8d54780c9ed81109cbeb50e2245018"
+  },
+  "verdict": "PASS",
+  "valid_variant_input": true,
+  "pair_id_derivation_unresolved": false,
+  "hash_mismatches": {},
+  "blockers": []
+}

@@ -1,0 +1,537 @@
+{
+  "unified_schema_spec": {
+    "schema_version": "1.0.0",
+    "description": "Unified schema for POJ-104 and CodeNet Batch1",
+    "datasets_covered": [
+      {
+        "name": "POJ-104",
+        "total_samples": 52000,
+        "problems": 104,
+        "split_policy": "80/10/10 train/validation/test per problem"
+      },
+      {
+        "name": "CodeNet Batch1",
+        "original_samples": 12,
+        "accepted_variants": 11,
+        "target_variants": 24,
+        "split_policy": "train only (100% train)"
+      }
+    ],
+    "sample_schema": {
+      "name": "unified_sample_schema",
+      "schema_version": "1.0.0",
+      "core_fields": [
+        {
+          "name": "sample_id",
+          "type": "string",
+          "description": "Unified sample identifier; preserve the original dataset-local identifier.",
+          "required": true,
+          "identity_qualification": "{dataset_id}:{local_id}"
+        },
+        {
+          "name": "dataset_id",
+          "type": "string",
+          "description": "Dataset namespace qualifier.",
+          "required": true,
+          "allowed_values": [
+            "poj104",
+            "codenet"
+          ]
+        },
+        {
+          "name": "problem_id",
+          "type": "string",
+          "description": "Problem identity from each dataset; preserve its source value and representation.",
+          "required": true,
+          "source_representations": {
+            "POJ-104": "integer 1-104",
+            "CodeNet Batch1": "string p{number}, including source zero-padding"
+          }
+        },
+        {
+          "name": "language",
+          "type": "string",
+          "description": "Programming language designation preserved from the source.",
+          "required": true,
+          "source_representations": {
+            "POJ-104": "cpp predominantly; other languages sparse",
+            "CodeNet Batch1": "C or CPP"
+          }
+        },
+        {
+          "name": "source_path",
+          "type": "string",
+          "description": "Relative source file path within its dataset.",
+          "required": true
+        },
+        {
+          "name": "source_sha256",
+          "type": "string",
+          "description": "Per-file SHA-256 field; its purpose is determined by the dataset and source field, not by the algorithm alone.",
+          "required": false,
+          "hash_purpose_annotations": [
+            "duplicate-detection (POJ-104 source content hash)",
+            "source-integrity (CodeNet source_sha256)",
+            "variant-integrity (CodeNet variant_sha256)",
+            "pair-integrity (CodeNet pair metadata context)"
+          ]
+        },
+        {
+          "name": "original_sample_id",
+          "type": "string",
+          "description": "CodeNet variant lineage reference to its original sample; not applicable to POJ-104.",
+          "required": false
+        },
+        {
+          "name": "variant_id",
+          "type": "string",
+          "description": "Explicit CodeNet variant identifier; not applicable to POJ-104.",
+          "required": false
+        },
+        {
+          "name": "content_sha256",
+          "type": "string",
+          "description": "Source content hash metadata, retaining its dataset-specific purpose.",
+          "required": false,
+          "hash_purpose_annotations": [
+            "duplicate-detection (POJ-104)",
+            "variant-integrity (CodeNet variant content)",
+            "pair-integrity (CodeNet pair metadata context)"
+          ]
+        },
+        {
+          "name": "split",
+          "type": "string",
+          "description": "Dataset split assignment, distinct from any pair label.",
+          "required": true,
+          "allowed_values": [
+            "train",
+            "validation",
+            "test"
+          ],
+          "dataset_constraints": {
+            "POJ-104": "Preserve the recorded 80/10/10 per-problem split.",
+            "CodeNet Batch1": "Preserve train only; validation/test assignments are forbidden."
+          }
+        },
+        {
+          "name": "split_source",
+          "type": "string",
+          "description": "Provenance of the split assignment.",
+          "required": false
+        },
+        {
+          "name": "pair_label",
+          "type": "string",
+          "description": "Explicit pair label only; never infer it from split.",
+          "required": false,
+          "dataset_values": {
+            "POJ-104": null,
+            "CodeNet Batch1": [
+              "0",
+              "1"
+            ]
+          },
+          "must_not_be_inferred_from": [
+            "split"
+          ]
+        },
+        {
+          "name": "pair_type",
+          "type": "string",
+          "description": "Explicit pair type only; POJ-104 has no pair_type concept.",
+          "required": false,
+          "dataset_values": {
+            "POJ-104": null,
+            "CodeNet Batch1": [
+              "positive",
+              "negative"
+            ]
+          },
+          "must_not_be_inferred_from_integers": true
+        }
+      ],
+      "identity": {
+        "canonical_dataset_identifiers": {
+          "POJ-104": "poj104",
+          "CodeNet Batch1": "codenet"
+        },
+        "qualification_format": "{dataset_id}:{local_id}",
+        "local_id_formats": {
+          "POJ-104": "poj104_{problem_id}_{sequential_number}",
+          "CodeNet Batch1": "codenet_s{number}"
+        },
+        "preservation_rule": "Preserve original sample IDs exactly; use dataset_id to qualify identity without rewriting the source ID.",
+        "canonical_to_original": "Remove the exact dataset_id: qualification prefix from a full_qualified_id.",
+        "problem_mapping": "No automatic mapping between POJ-104 integer problem IDs and CodeNet p-prefixed problem IDs is defined."
+      }
+    },
+    "pair_schema": {
+      "name": "unified_pair_schema",
+      "schema_version": "1.0.0",
+      "core_fields": [
+        {
+          "name": "pair_id",
+          "type": "string",
+          "description": "Pair identifier. Preserve CodeNet's explicit pair_id; POJ-104 has no native pair_id.",
+          "required": true,
+          "dataset_constraints": {
+            "POJ-104": "A pair ID derived from duplicate groups is unresolved and must not be invented by the loader.",
+            "CodeNet Batch1": "Preserve the pair_{hash} value from the pair source."
+          }
+        },
+        {
+          "name": "sample_a_id",
+          "type": "string",
+          "description": "First pair endpoint; preserve the source endpoint ID.",
+          "required": true
+        },
+        {
+          "name": "sample_b_id",
+          "type": "string",
+          "description": "Second pair endpoint; preserve the source endpoint ID.",
+          "required": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Explicit pair label, separate from split.",
+          "required": true,
+          "nullable_for": [
+            "POJ-104"
+          ],
+          "dataset_values": {
+            "POJ-104": null,
+            "CodeNet Batch1": [
+              "0",
+              "1"
+            ]
+          },
+          "must_not_be_inferred_from": [
+            "split",
+            "pair_type"
+          ]
+        },
+        {
+          "name": "pair_type",
+          "type": "string",
+          "description": "Explicit pair type; POJ-104 has no native pair_type.",
+          "required": true,
+          "nullable_for": [
+            "POJ-104"
+          ],
+          "dataset_values": {
+            "POJ-104": null,
+            "CodeNet Batch1": [
+              "positive",
+              "negative"
+            ]
+          }
+        },
+        {
+          "name": "dataset_id",
+          "type": "string",
+          "description": "Dataset namespace qualifier.",
+          "required": true,
+          "allowed_values": [
+            "poj104",
+            "codenet"
+          ]
+        },
+        {
+          "name": "split",
+          "type": "string",
+          "description": "Dataset split assignment; not a pair label.",
+          "required": true,
+          "dataset_constraints": {
+            "POJ-104": "Use the recorded split for the duplicate-group endpoints; do not infer a label.",
+            "CodeNet Batch1": "Preserve train only; do not assign validation or test."
+          }
+        },
+        {
+          "name": "split_source",
+          "type": "string",
+          "description": "Provenance of the pair split assignment.",
+          "required": false
+        },
+        {
+          "name": "pair_metadata",
+          "type": "string",
+          "description": "Optional JSON-serialized pair-specific source metadata.",
+          "required": false
+        }
+      ],
+      "pair_label_split_separation": "Pair labels describe pair similarity where explicitly present; split describes dataset partition. They are separate semantic domains."
+    },
+    "dataset_specific_fields": [
+      {
+        "name": "original_path",
+        "description": "POJ-104 ProgramData/{problem}/{filename} reference; preserve as source-path provenance, not as an original sample ID.",
+        "dataset": "POJ-104",
+        "optional": true
+      },
+      {
+        "name": "variant_id",
+        "description": "CodeNet codenet_s{number}_v{XXX}; not applicable for POJ-104.",
+        "dataset": "CodeNet Batch1",
+        "optional": true
+      },
+      {
+        "name": "variant_target_count",
+        "description": "CodeNet target: 2 variants per original sample.",
+        "dataset": "CodeNet Batch1",
+        "optional": true
+      },
+      {
+        "name": "variant_accepted_count",
+        "description": "CodeNet evidence: 11 accepted out of 24 target.",
+        "dataset": "CodeNet Batch1",
+        "optional": true
+      },
+      {
+        "name": "duplicate_group_id",
+        "description": "POJ-104: 5 groups of 2 samples with identical content_sha256.",
+        "dataset": "POJ-104",
+        "optional": true
+      },
+      {
+        "name": "split_version",
+        "description": "POJ-104 split_version 1.0.0 from source_splits.csv.",
+        "dataset": "POJ-104",
+        "optional": true
+      },
+      {
+        "name": "freeze_record",
+        "description": "CodeNet freeze record 1.0 and phase 2.0.8 metadata.",
+        "dataset": "CodeNet Batch1",
+        "optional": true
+      }
+    ],
+    "hash_purpose_distinctions": [
+      {
+        "purpose": "duplicate-detection",
+        "dataset": "POJ-104",
+        "source_field": "content_sha256",
+        "meaning": "Identify identical-content duplicate groups; not a pair label or pair ID."
+      },
+      {
+        "purpose": "source-integrity",
+        "dataset": "CodeNet Batch1",
+        "source_field": "source_sha256",
+        "meaning": "Verify source-file integrity."
+      },
+      {
+        "purpose": "variant-integrity",
+        "dataset": "CodeNet Batch1",
+        "source_field": "variant_sha256",
+        "meaning": "Verify generated variant-file integrity."
+      },
+      {
+        "purpose": "pair-integrity",
+        "dataset": "CodeNet Batch1",
+        "source_field": "pair metadata / pair identity hash context",
+        "meaning": "Preserve pair-level integrity purpose; do not conflate it with source or variant content hashes."
+      }
+    ],
+    "lineage_fields": [
+      {
+        "name": "lineage",
+        "description": "Dataset-specific provenance chain.",
+        "required": false,
+        "dataset_specific": true,
+        "POJ-104": "sample_id -> source_splits.csv content_sha256 -> duplicate_group_id -> recorded split assignment",
+        "CodeNet Batch1": "selection_manifest.sample_id -> variant_registry.original_sample_id -> variant_registry.variant_id -> variant_files (relative path and SHA-256) -> positive_pairs.csv / negative_pairs.csv endpoints"
+      },
+      {
+        "name": "original_sample_id",
+        "description": "Base sample ID from which a CodeNet variant derives; POJ-104 has no variant lineage.",
+        "required": false,
+        "dataset_specific": true
+      },
+      {
+        "name": "hash_purpose",
+        "description": "Purpose annotation for each hash field.",
+        "required": false,
+        "allowed_values": [
+          "duplicate-detection",
+          "source-integrity",
+          "variant-integrity",
+          "pair-integrity"
+        ]
+      },
+      {
+        "name": "duplicate_detection_metadata",
+        "description": "POJ-104 duplicate-group information; CodeNet Batch1 has no equivalent duplicate-group concept.",
+        "required": false
+      }
+    ],
+    "mapping_documentation": {
+      "poj104_to_unified": {
+        "fields_mapped": 28,
+        "fields_null_or_null_applicable": 7,
+        "notes": [
+          "pair_id derivation from content_sha256 duplicate groups is application-level logic and remains unresolved.",
+          "pair_type has no POJ-104 concept; represent its absence explicitly.",
+          "label is null/no_explicit_pair_label for POJ-104; never infer it from split.",
+          "hash_purpose for content_sha256 is duplicate-detection."
+        ]
+      },
+      "codenet_to_unified": {
+        "fields_mapped": 28,
+        "fields_null_or_null_applicable": 4,
+        "notes": [
+          "pair_type is preserved from positive_pairs.csv / negative_pairs.csv.",
+          "label is preserved from positive_pairs.csv / negative_pairs.csv.",
+          "source_sha256 is source-integrity; variant_sha256 is variant-integrity.",
+          "split_source is freeze_record_phase_2.0.8; all pairs are in train."
+        ]
+      }
+    },
+    "compatibility_dimensions": [
+      {
+        "dimension": "Sample IDs and ID namespace",
+        "poj104_representation": "poj104_{problem_id}_{sequential_number}",
+        "codenet_representation": "codenet_s{number}",
+        "compatibility": "Incompatible",
+        "required_transformation": "Prefix mapping + namespace registration",
+        "information_loss_risk": "High",
+        "evidence": "POJ: samples.csv; CodeNet: selection_manifest.csv"
+      },
+      {
+        "dimension": "Pair IDs and pair representation",
+        "poj104_representation": "Inferred from content_sha256 duplicate groups",
+        "codenet_representation": "pair_id explicit column",
+        "compatibility": "Incompatible",
+        "required_transformation": "Derive pair_id for POJ-104 from content_sha256",
+        "information_loss_risk": "Medium",
+        "evidence": "POJ: duplicate_groups.csv; CodeNet: positive_pairs.csv"
+      },
+      {
+        "dimension": "Problem IDs",
+        "poj104_representation": "Integer (1-104)",
+        "codenet_representation": "String with p prefix + zero-padded (p00040)",
+        "compatibility": "Partially compatible",
+        "required_transformation": "Strip p prefix + convert to integer",
+        "information_loss_risk": "Low",
+        "evidence": "POJ: problem_id column; CodeNet: problem_id column"
+      },
+      {
+        "dimension": "Dataset/source namespace",
+        "poj104_representation": "source/ + ProgramData/",
+        "codenet_representation": "C/pXXX/ + CPP/pXXX/ + variants/",
+        "compatibility": "Incompatible",
+        "required_transformation": "Path mapping table",
+        "information_loss_risk": "High",
+        "evidence": "POJ: source_path; CodeNet: source_path"
+      },
+      {
+        "dimension": "Language normalization",
+        "poj104_representation": "cpp predominantly",
+        "codenet_representation": "C or CPP explicitly",
+        "compatibility": "Partially compatible",
+        "required_transformation": "Map cpp -> CPP",
+        "information_loss_risk": "Medium",
+        "evidence": "POJ: language column; CodeNet: language column"
+      },
+      {
+        "dimension": "Pair labels and label semantics",
+        "poj104_representation": "Split-based (train/val/test)",
+        "codenet_representation": "label: 0 / 1 explicit pair label",
+        "compatibility": "Incompatible",
+        "required_transformation": "Map split vs pair similarity domains",
+        "information_loss_risk": "High",
+        "evidence": "POJ: split column; CodeNet: label column"
+      },
+      {
+        "dimension": "Train/validation/test split",
+        "poj104_representation": "80/10/10 exact per problem",
+        "codenet_representation": "train only (100% train)",
+        "compatibility": "Incompatible",
+        "required_transformation": "Map POJ splits to CodeNet train-only",
+        "information_loss_risk": "High",
+        "evidence": "POJ: source_splits.csv; CodeNet: train split"
+      },
+      {
+        "dimension": "Original/variant lineage",
+        "poj104_representation": "content_sha256-based dedup groups",
+        "codenet_representation": "variant_id -> original_sample_id explicit mapping",
+        "compatibility": "Partially compatible",
+        "required_transformation": "SHA-256 match -> original_sample_id lookup",
+        "information_loss_risk": "Medium",
+        "evidence": "POJ: duplicate_groups.csv; CodeNet: variant_registry.csv"
+      },
+      {
+        "dimension": "Source metadata and source hashes",
+        "poj104_representation": "content_sha256 in source_splits.csv",
+        "codenet_representation": "source_sha256 + variant_sha256 in variant_registry.csv",
+        "compatibility": "Compatible",
+        "required_transformation": "None (both SHA-256)",
+        "information_loss_risk": "Low",
+        "evidence": "POJ: source_splits.csv; CodeNet: variant_registry.csv"
+      },
+      {
+        "dimension": "Schema versions, missing metadata, and transformation types",
+        "poj104_representation": "Version 1.0.0",
+        "codenet_representation": "Freeze record 1.0 + phase 2.0.8",
+        "compatibility": "Partially compatible",
+        "required_transformation": "Schema mapping + metadata documentation",
+        "information_loss_risk": "Medium",
+        "evidence": "POJ: POJ104_SCHEMA_RECONNAISSANCE.md; CodeNet: CODENET_BATCH1_ARTIFACT_INVENTORY.md"
+      }
+    ],
+    "compatibility_summary": {
+      "incompatible_dimensions": 5,
+      "partially_compatible_dimensions": 4,
+      "compatible_dimensions": 1,
+      "incompatible": [
+        "Sample IDs and ID namespace",
+        "Pair IDs and pair representation",
+        "Dataset/source namespace",
+        "Pair labels and label semantics",
+        "Train/validation/test split"
+      ],
+      "partially_compatible": [
+        "Problem IDs",
+        "Language normalization",
+        "Original/variant lineage",
+        "Schema versions, missing metadata, and transformation types"
+      ],
+      "compatible": [
+        "Source metadata and source hashes; hash purposes are not interchangeable"
+      ]
+    },
+    "compatibility_evidence_guardrails": [
+      "The compatibility matrix required_transformation values are preserved as recorded analysis evidence, not authorized loader actions.",
+      "Never infer a POJ-104 pair label from split; never synthesize CodeNet validation/test assignments.",
+      "Never infer variant lineage from a hash match or equate hashes with different purposes.",
+      "Strategy B keeps datasets separate; any proposed cross-dataset transformation requires explicit approval and provenance."
+    ],
+    "integration_strategy": {
+      "strategy_selected": "B",
+      "strategy_name": "Unified schema, separate datasets",
+      "behavior": "Keep datasets separate; enable cross-dataset analysis only through explicit, evidence-backed mappings. Do not merge or claim semantic equivalence."
+    },
+    "unresolved_gaps": [
+      "POJ-104 has no native pair_id; derivation from content_sha256 matching requires application-level logic.",
+      "POJ-104 has no pair label concept; any treatment as labeled pairs requires external mapping.",
+      "POJ-104 80/10/10 split vs CodeNet train-only cannot be reconciled without information loss.",
+      "POJ-104 has no pair_type concept; CodeNet uses positive/negative; no canonical mapping defined.",
+      "POJ-104 duplicate groups (5 groups of 2) have no CodeNet equivalent.",
+      "Inferring POJ-104 pair labels from split metadata is explicitly prohibited.",
+      "No automatic pair_id derivation for POJ-104 without content_sha256 matching infrastructure.",
+      "Split policy cannot be replicated from CodeNet train-only constraint.",
+      "Language case normalization (cpp -> CPP) is case-based, not semantic; other POJ-104 languages lack CodeNet equivalents.",
+      "Acceptance rate 12.9% (11/85) is CodeNet pipeline-specific; not transferable to POJ-104.",
+      "5 duplicate groups in POJ-104 vs 11/24 accepted variants in CodeNet are different dedup abstractions.",
+      "The sample, pair, and mapping Markdown evidence files are physically truncated; their missing text was not reconstructed."
+    ],
+    "revision_history": [
+      {
+        "version": "1.0.0",
+        "date": "2026-12-03",
+        "changes": "Recovered the schema definitions from the existing JSON content and supporting schema, namespace, compatibility, and integration-strategy evidence.",
+        "author": "Recovery"
+      }
+    ]
+  }
+}

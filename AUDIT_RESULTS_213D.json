@@ -1,0 +1,44 @@
+{
+  "audit_task": "2.1.3D",
+  "timestamp": "2026-12-04T15:22:00Z",
+  "overall_verdict": "PARTIAL",
+  "language_consistency": {
+    "discrepancies": 0,
+    "details": "All 11 pair languages in POSITIVE_PAIRS.csv match the variant registry and selection manifest"
+  },
+  "transformation_metadata": {
+    "discrepancies": 1,
+    "discrepant_pairs": [6],
+    "details": "Pair 6 (codenet_s295472243_v001): Pair CSV has 'whitespace', authoritative has 'formatting'. 10 pairs match."
+  },
+  "distribution_reconciliation": {
+    "match": false,
+    "d1_recovery": {"languages": {"C": 6, "CPP": 5}, "tt": {"whitespace": 4, "comments": 6, "formatting": 1}},
+    "d2_manifest": {"languages": {"C": 7, "CPP": 4}, "tt": {"whitespace": 3, "comments": 6, "formatting": 2}},
+    "d3_pair_csv": {"languages": {"C": 6, "CPP": 5}, "tt": {"whitespace": 4, "comments": 6, "formatting": 1}},
+    "dpjson_output": {"languages": {"C": 10, "CPP": 1}, "tt": {"whitespace": 4, "formatting": 1, "comments": 6}},
+    "dpjson_backup": {"languages": {"C": 10, "CPP": 1}, "tt": {"whitespace": 3, "formatting": 1, "comments": 7}},
+    "critical": "DP.json languages (C:10, CPP:1) do NOT match actual CSV data (C:6, CPP:5)"
+  },
+  "provenance_integrity": {
+    "pair_id_format": "WRONG - all use pair_codenet_..._v001 format (variant-derived)",
+    "adopted_policy": "pair_ + SHA256(codenet|positive|<original_sample_id>|<variant_id>)",
+    "recovery_run": "Has correct SHA256-derived pair IDs",
+    "valid_variant_input": false,
+    "variant_files_stub": true,
+    "stub_hash": "6b1724892ffa5b258476f6a93ca1a04c3abcab47ed827d8b57564c7f13fb7db0",
+    "details": "All 11 variant files in task_213c_output/variants are 16-byte stub files with identical SHA-256 hash. Expected hashes from VARIANT_MANIFEST.csv differ."
+  },
+  "backup_immutability": {
+    "differs": true,
+    "details": "task_213d_output_backup/POSITIVE_PAIRS.csv has all C languages and 'training' transformation type, differs from main output"
+  },
+  "discrepancies_summary": {
+    "language": "0/11 pairs - PASS",
+    "transformation_type": "1/11 pairs - Pair 6: whitespace vs formatting - PARTIAL",
+    "distribution": "DO NOT MATCH - DP.json contradicts CSV data - BLOCKED",
+    "provenance": "Pair IDs wrong format; valid_variant_input=false; variants are stubs - BLOCKED",
+    "backup": "Backup differs from main output - BLOCKED"
+  },
+  "verdict": "PARTIAL - Critical integrity and distribution discrepancies exist. PASS only if every check passes with file-level evidence. PARTIAL due to 1 transformation type discrepancy plus critical provenance/integrity failures (stub variants, wrong pair IDs, distribution mismatches)."
+}

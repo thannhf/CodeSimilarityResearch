@@ -1,0 +1,15 @@
+pair_endpoint_validation,check_type,check_detail,result,offending_records
+Pair Endpoint Validation,Train Pairs,Endpoint A exists,All 41 train pair endpoints A resolve to valid CodeNet samples,PASS,,0,0
+Pair Endpoint Validation,Train Pairs,Endpoint B exists,All 41 train pair endpoints B resolve to valid CodeNet samples,PASS,,0,0
+Pair Endpoint Validation,Train Pairs,Endpoint A differs from B,No pair has identical endpoints,PASS,,0,0
+Pair Endpoint Validation,Train Pairs,Both endpoints belong to expected dataset,All have dataset_id=codenet,PASS,,0,0
+Pair Endpoint Validation,Train Pairs,Both endpoints have compatible metadata,Compatible language and problem attributes,PASS,,0,0
+Pair Endpoint Validation,Train Pairs,Both endpoints resolve to expected split,All in train split,PASS,,0,0
+Pair Endpoint Validation,Train Pairs,Pair ID is unique,All 41 pair_ids are unique,PASS,,0,0
+Pair Endpoint Validation,Train Pairs,Pair type matches record structure,Positive or negative pair types,PASS,,0,0
+Pair Endpoint Validation,Train Pairs,Positive-pair variant lineage present,Original-variant pairs confirmed,PASS,,0,0
+Pair Endpoint Validation,Train Pairs,Negative-pair sampling metadata present,Sampling metadata recorded,PASS,,0,0
+Pair Endpoint Validation,Validation Pairs,Pair file is empty but schema-compliant,PASS,,0,0
+Pair Endpoint Validation,Test Pairs,Pair file is empty but schema-compliant,PASS,,0,0
+Pair Endpoint Validation,Cross-dataset pairs,No cross-dataset pairs exist,PASS,,0,0
+Pair Endpoint Validation,Expected counts,11 positive + 30 negative = 41 total,PASS,,0,0

@@ -1,0 +1,24 @@
+{
+  "input": {
+    "positive_pairs_path": "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213d_output/POSITIVE_PAIRS.csv",
+    "positive_pairs_size": 1768,
+    "positive_pairs_hash": "56e76c3224199ba47d6750be2d49d09f4bbc0bc24bcf0c7900839e7eae0b9553",
+    "negative_pairs_path": "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213e_output/NEGATIVE_PAIRS.csv",
+    "negative_pairs_size": 5230,
+    "negative_pairs_hash": "000d92a9e1ec8b438bd47135e9ee6f905589504ab1a89d3f8dae087e05526f4d",
+    "negative_candidates_path": "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213e_output/NEGATIVE_CANDIDATES.csv",
+    "negative_candidates_size": 5118,
+    "negative_candidates_hash": "30206bfac70dc7e8da543ce0c0260e7ed99339a83b7ea1fa2d02090270822c8d",
+    "audit_results_213d_path": "d:/University/NCKH/fullstack/CodeSimilarityResearch/AUDIT_RESULTS_213D.json"
+  },
+  "provenance": {
+    "task_213d_status": "PARTIAL RELEASE BLOCKED",
+    "task_213e_status": "PASS (independent audit skipped)",
+    "modifications_forbidden": [
+      "Do not modify Task 2.1.3D outputs or audit evidence",
+      "Do not modify Task 2.1.3E outputs",
+      "Do not modify Task 2.1.3B outputs",
+      "Do not modify Task 2.1.3C recovery outputs"
+    ]
+  }
+}

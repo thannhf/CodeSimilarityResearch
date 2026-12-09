@@ -1,0 +1,35 @@
+{
+  "input": {
+    "input_files": {
+      "task_213b_output/SELECTED_SAMPLES.csv": "a96ae6f17f8abf748777c89d09790b653ee846ae9548f30c8238cafab8a01cf8",
+      "task_213b_output/SOURCE_SELECTION_RESULTS.json": "52c38bfc30414fbc2516ef6f128edbcca87a038ce3c770a21cfc6770b0103178",
+      "task_213e_output/NEGATIVE_PAIRS.csv": "000d92a9e1ec8b438bd47135e9ee6f905589504ab1a89d3f8dae087e05526f4d"
+    }
+  },
+  "output": {
+    "output_dir": "task_213g_output",
+    "output_files": {
+      "BALANCE_AUDIT.json": "1cba6eda51c74053b549293cc100b76d4b1c0fe1540bd0f9dcf2f33cc100594b",
+      "DUPLICATE_AUDIT.csv": "287bba3c9a2cd79877d8686c3a6dc0f6821fe1d497f7cb6e4617ea3ec20d4680",
+      "INPUT_ARTIFACT_INVENTORY.csv": "1d0ee2c464a8c4732dbac0c2bd89a63f6e4d83f8a35d2d6315ddf6ca8538bf1a",
+      "INTEGRITY_AUDIT.csv": "249c7b8b1026dd66b0366f0e60cb55c97a5332652c2055ca38cfe0fdb59b842d",
+      "NEGATIVE_QUALITY_AUDIT.csv": "6c6979fff5a05a872f04b207aed990982d299e518e70de930a938263363eead3",
+      "PAIR_QUALITY_AUDIT.csv": "1b0d8f4b0feaff31abfb17c98cd924ee411bb17a02c02a89fddb095dc6b26595",
+      "QUALITY_METRICS_SUMMARY.json": "b911d294f6a3ac5e9337851a5000dcc14e7d5cfc4730a579322f5ae7d11fb2a1",
+      "REPRODUCIBILITY_AUDIT.md": "cbe9a58f2abcf812565ffa45cb75aee657919aaf06e689b052bda30228b0a878",
+      "SPLIT_LEAKAGE_AUDIT.csv": "75aff276d0fffe6be8e49729a57022e8c170a98f7cf074b71f6efda23d934db0",
+      "TASK_213G_FINAL_REPORT.md": "002038de3c3f6344d99b3e609bdd84df3c9da59d1d37a3974c8e78af1fc7b183",
+      "TRACEABILITY_AUDIT.csv": "90078173fc7bfa55230acaecab867591f40e291660a975bb180ad5dfe8c20d2c",
+      "VARIANT_QUALITY_AUDIT.csv": "28307eaefa8861c07a8787a78325a57fd99acd7ea0e8a769ca8e78a6bfdee7f0"
+    }
+  },
+  "validation": {
+    "total_checks": 59,
+    "pass_checks": 47,
+    "partial_checks": 3,
+    "unverifiable_checks": 9,
+    "verdict": "PARTIAL"
+  },
+  "generated_on": "2026-12-04T11:56:35Z",
+  "audit_task": "2.1.3G"
+}

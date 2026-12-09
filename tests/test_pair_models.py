@@ -54,6 +54,21 @@ def test_valid_positive_pair():
     assert pair.split == PairSplit.TRAIN
 
 
+@pytest.mark.parametrize(
+    ("language", "expected"),
+    [("c", "C"), ("CPP", "CPP"), ("CXX", "CPP")],
+)
+def test_pair_language_is_canonicalized(language, expected):
+    pair = make_positive(language=language)
+
+    assert pair.language == expected
+
+
+def test_pair_rejects_unsupported_language():
+    with pytest.raises(ValueError, match="Invalid pair language"):
+        make_positive(language="Java")
+
+
 def test_valid_negative_pair():
     pair = make_negative()
 

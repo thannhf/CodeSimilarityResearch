@@ -1,0 +1,12 @@
+pair_id,var_id,location_213c_out_subdir,exists_213c_out,size_213c_out,sha256_16_213c_out,is_stub_213c_out,content_type_213c_out,location_213c_rec1_subdir,exists_213c_rec1,size_213c_rec1,sha256_16_213c_rec1,is_stub_213c_rec1,content_type_213c_rec1,location_213c_rec2_subdir,exists_213c_rec2,size_213c_rec2,sha256_16_213c_rec2,is_stub_213c_rec2,content_type_213c_rec2,location_data_batch1_subdir,exists_data_batch1,size_data_batch1,sha256_16_data_batch1,is_stub_data_batch1,content_type_data_batch1,referenced_by_D213D
+pair_codenet_1,s551934034_v001,N/A,False,0,N/A,True,missing,C/N/A,False,0,N/A,True,missing,C/N/A,False,0,N/A,True,missing,C/p00040,codenet_s551934034_v001.c,True,588,genuine_source,yes
+pair_codenet_2,s551934034_v002,N/A,False,0,N/A,True,missing,C/N/A,False,0,N/A,True,missing,C/N/A,False,0,N/A,True,missing,C/p00040,codenet_s551934034_v002.c,True,576,genuine_source,yes
+pair_codenet_3,s080797756_v001,N/A,False,0,N/A,True,missing,C/N/A,False,0,N/A,True,missing,C/N/A,False,0,N/A,True,missing,C/p00312,codenet_s080797756_v001.c,True,555,genuine_source,yes
+pair_codenet_4,s351133600_v001,N/A,False,0,N/A,True,missing,C/N/A,False,0,N/A,True,missing,C/N/A,False,0,N/A,True,missing,C/p02525,codenet_s351133600_v001.c,True,588,genuine_source,yes
+pair_codenet_5,s438444104_v001,N/A,False,0,N/A,True,missing,C/N/A,False,0,N/A,True,missing,C/p01993,codenet_s438444104_v001.cpp,True,552,genuine_source,yes
+pair_codenet_6,s295472243_v001,N/A,False,0,N/A,True,missing,C/N/A,False,0,N/A,True,missing,C/p02619,codenet_s295472243_v001.c,True,564,genuine_source,yes
+pair_codenet_7,s771659151_v001,N/A,False,0,N/A,True,missing,C/N/A,False,0,N/A,True,missing,C/p03107,codenet_s771659151_v001.c,True,587,genuine_source,yes
+pair_codenet_8,s350804296_v001,N/A,False,0,N/A,True,missing,C/N/A,False,0,N/A,True,missing,C/p00899,codenet_s350804296_v001.cpp,True,515,genuine_source,yes
+pair_codenet_9,s970192396_v001,N/A,False,0,N/A,True,missing,C/N/A,False,0,N/A,True,missing,C/p02448,codenet_s970192396_v001.cpp,True,576,genuine_source,yes
+pair_codenet_10,s966660853_v001,N/A,False,0,N/A,True,missing,C/N/A,False,0,N/A,True,missing,C/p02776,codenet_s966660853_v001.cpp,True,553,genuine_source,yes
+pair_codenet_11,s757445145_v001,N/A,False,0,N/A,True,missing,C/N/A,False,0,N/A,True,missing,C/p03221,codenet_s757445145_v001.cpp,True,576,genuine_source,yes

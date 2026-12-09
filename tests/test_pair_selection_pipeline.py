@@ -9,7 +9,14 @@ from src.data.pair_final_selector import PairFinalSelector
 from src.data.pair_selection_result_assembler import PairSelectionResultAssembler
 
 
-def make_pair(pair_id, pair_type, split, problem_a="problem_1", problem_b=None):
+def make_pair(
+    pair_id,
+    pair_type,
+    split,
+    problem_a="problem_1",
+    problem_b=None,
+    language="CPP",
+):
     positive = pair_type == PairType.POSITIVE
 
     if problem_b is None:
@@ -22,6 +29,7 @@ def make_pair(pair_id, pair_type, split, problem_a="problem_1", problem_b=None):
         label=1 if positive else 0,
         pair_type=pair_type,
         split=split,
+        language=language,
         source_a_id=f"{pair_id}_src_a",
         source_b_id=f"{pair_id}_src_a" if positive else f"{pair_id}_src_b",
         problem_a_id=problem_a,
@@ -33,14 +41,18 @@ def make_pair(pair_id, pair_type, split, problem_a="problem_1", problem_b=None):
 
 def make_candidates():
     return (
-        make_pair("tr_p1", PairType.POSITIVE, PairSplit.TRAIN),
-        make_pair("tr_p2", PairType.POSITIVE, PairSplit.TRAIN),
-        make_pair("tr_n1", PairType.NEGATIVE, PairSplit.TRAIN),
-        make_pair("tr_n2", PairType.NEGATIVE, PairSplit.TRAIN),
-        make_pair("va_p1", PairType.POSITIVE, PairSplit.VALIDATION),
-        make_pair("va_n1", PairType.NEGATIVE, PairSplit.VALIDATION),
-        make_pair("te_p1", PairType.POSITIVE, PairSplit.TEST),
-        make_pair("te_n1", PairType.NEGATIVE, PairSplit.TEST),
+        make_pair("tr_p1", PairType.POSITIVE, PairSplit.TRAIN, language="C"),
+        make_pair("tr_p2", PairType.POSITIVE, PairSplit.TRAIN, language="CPP"),
+        make_pair("tr_n1", PairType.NEGATIVE, PairSplit.TRAIN, language="C"),
+        make_pair("tr_n2", PairType.NEGATIVE, PairSplit.TRAIN, language="CPP"),
+        make_pair(
+            "va_p1", PairType.POSITIVE, PairSplit.VALIDATION, language="C"
+        ),
+        make_pair(
+            "va_n1", PairType.NEGATIVE, PairSplit.VALIDATION, language="CPP"
+        ),
+        make_pair("te_p1", PairType.POSITIVE, PairSplit.TEST, language="C"),
+        make_pair("te_n1", PairType.NEGATIVE, PairSplit.TEST, language="CPP"),
     )
 
 
@@ -179,6 +191,26 @@ def test_pipeline_preserves_split_assignments():
     assert all(
         pair.split == PairSplit.TEST
         for pair in selected_by_split["test"]
+    )
+
+
+def test_pipeline_preserves_pair_languages():
+    candidates = make_candidates()
+
+    _, _, result, _ = run_selection_pipeline(candidates)
+
+    selected_languages = {
+        pair.language for pair in result.selected_pairs
+    }
+
+    assert selected_languages == {"C", "CPP"}
+    assert all(
+        pair.language == next(
+            candidate.language
+            for candidate in candidates
+            if candidate.pair_id == pair.pair_id
+        )
+        for pair in result.selected_pairs
     )
 
 
@@ -442,7 +474,7 @@ def test_pipeline_uses_config_selector_version():
 
     assert report.selector_version == "audit-test-2.0.0"
 
-def test_pipeline_uses_config_selector_version():
+def test_pipeline_uses_config_selector_version_short_version():
     config = PairSelectionConfig(
         selector_version="audit-test-2.0"
     )

@@ -23,10 +23,14 @@ def make_sample(
     )
 
 
-def make_result(written=2, registered=2):
+def make_result(written=2, registered=2, failed_count=None, results=None):
+    if failed_count is None:
+        failed_count = max(written - registered, 0)
     return SimpleNamespace(
         written_count=written,
         registered_count=registered,
+        failed_count=failed_count,
+        persistence_results=results or [],
     )
 
 
@@ -100,8 +104,9 @@ def test_run_empty_samples():
     assert result.samples_processed == 0
     assert result.samples_succeeded == 0
     assert result.samples_failed == 0
+    assert result.samples_partial == 0
     assert result.success_rate == 0.0
-    assert result.status == "COMPLETED"
+    assert result.status == "SUCCESS"
 
 
 def test_run_single_sample_success():
@@ -122,10 +127,11 @@ def test_run_single_sample_success():
     assert result.samples_processed == 1
     assert result.samples_succeeded == 1
     assert result.samples_failed == 0
+    assert result.samples_partial == 0
     assert result.variants_written == 2
     assert result.variants_registered == 2
     assert result.success_rate == 1.0
-    assert result.status == "COMPLETED"
+    assert result.status == "SUCCESS"
 
     orchestrator.process_sample.assert_called_once_with(
         sample_id=sample.sample_id,
@@ -162,6 +168,7 @@ def test_runner_isolates_sample_failure():
     assert result.variants_written == 1
     assert result.variants_registered == 1
     assert result.status == "PARTIAL"
+    assert result.success_rate == 0.5
 
     assert len(result.errors) == 1
     assert result.errors[0].sample_id == "sample001"
@@ -191,14 +198,37 @@ def test_runner_all_samples_failed():
     assert result.samples_succeeded == 0
     assert result.samples_failed == 2
     assert result.status == "FAILED"
+    assert result.success_rate == 0.0
     assert len(result.errors) == 2
 
 
 def test_runner_preserves_partial_variant_persistence():
+    failure_details = SimpleNamespace(
+        error_type="OSError",
+        stage=SimpleNamespace(value="registry"),
+        transaction_id="txn-1",
+        artifact_path="variants/1/sample001_v002.txt",
+        message="Registry write failed",
+        cause=None,
+    )
+    failed_variant = SimpleNamespace(
+        variant_id="sample001_v002",
+        success=False,
+        error="OSError: Registry write failed",
+        error_details=failure_details,
+    )
+    successful_variant = SimpleNamespace(
+        variant_id="sample001_v001",
+        success=True,
+        error=None,
+        error_details=None,
+    )
     orchestrator = Mock()
     orchestrator.process_sample.return_value = make_result(
         written=2,
         registered=1,
+        failed_count=1,
+        results=[successful_variant, failed_variant],
     )
 
     runner = VariantGenerationRunner(
@@ -208,6 +238,106 @@ def test_runner_preserves_partial_variant_persistence():
 
     result = runner.run([make_sample()])
 
-    assert result.samples_succeeded == 1
+    assert result.samples_succeeded == 0
+    assert result.samples_partial == 1
+    assert result.samples_failed == 0
     assert result.variants_written == 2
     assert result.variants_registered == 1
+    assert result.status == "PARTIAL"
+    assert result.errors[0].persistence_failures == (failed_variant,)
+    assert result.errors[0].error_type == "OSError"
+    assert "sample001_v002" in result.errors[0].message
+    assert len(result.persistence_failures) == 1
+    assert result.persistence_failures[0].sample_id == "sample001"
+    assert result.persistence_failures[0].persistence_result is failed_variant
+
+
+def test_runner_counts_total_variant_failures_as_failed_sample():
+    failed_results = [
+        SimpleNamespace(
+            variant_id=f"sample001_v00{index}",
+            success=False,
+            error=f"write failed {index}",
+            error_details=None,
+        )
+        for index in (1, 2)
+    ]
+    orchestrator = Mock()
+    orchestrator.process_sample.return_value = make_result(
+        written=1,
+        registered=0,
+        failed_count=2,
+        results=failed_results,
+    )
+
+    result = VariantGenerationRunner(orchestrator=orchestrator).run(
+        [make_sample()]
+    )
+
+    assert result.samples_succeeded == 0
+    assert result.samples_partial == 0
+    assert result.samples_failed == 1
+    assert result.variants_written == 1
+    assert result.variants_registered == 0
+    assert result.status == "FAILED"
+    assert result.errors[0].persistence_failures == tuple(failed_results)
+
+
+def test_runner_counts_unknown_persistence_as_failure():
+    unknown_details = SimpleNamespace(
+        error_type="RuntimeError",
+        stage=SimpleNamespace(value="reconciliation"),
+        transaction_id="txn-unknown",
+        artifact_path="variants/1/sample001_v001.txt",
+        message="Artifact outcome is unknown.",
+        cause=None,
+    )
+    unknown_variant = SimpleNamespace(
+        variant_id="sample001_v001",
+        success=False,
+        error="RuntimeError: Artifact outcome is unknown.",
+        error_details=unknown_details,
+        state="UNKNOWN",
+        written=True,
+        registered=True,
+    )
+    orchestrator = Mock()
+    orchestrator.process_sample.return_value = make_result(
+        written=1,
+        registered=1,
+        failed_count=1,
+        results=[unknown_variant],
+    )
+
+    result = VariantGenerationRunner(orchestrator=orchestrator).run(
+        [make_sample()]
+    )
+
+    assert result.samples_succeeded == 0
+    assert result.samples_partial == 0
+    assert result.samples_failed == 1
+    assert result.variants_written == 1
+    assert result.variants_registered == 1
+    assert result.status == "FAILED"
+    assert result.errors[0].persistence_failures[0].state == "UNKNOWN"
+    assert result.persistence_failures[0].persistence_result is unknown_variant
+
+
+def test_runner_treats_unexpected_exception_as_failed_sample():
+    orchestrator = Mock()
+    orchestrator.process_sample.side_effect = RuntimeError(
+        "unexpected orchestration failure"
+    )
+
+    result = VariantGenerationRunner(orchestrator=orchestrator).run(
+        [make_sample()]
+    )
+
+    assert result.samples_processed == 1
+    assert result.samples_succeeded == 0
+    assert result.samples_failed == 1
+    assert result.samples_partial == 0
+    assert result.success_rate == 0.0
+    assert result.status == "FAILED"
+    assert result.errors[0].error_type == "RuntimeError"
+    assert result.errors[0].message == "unexpected orchestration failure"

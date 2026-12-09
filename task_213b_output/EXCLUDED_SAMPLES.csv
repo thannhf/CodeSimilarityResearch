@@ -1,0 +1,11 @@
+sample_id,dataset_id,problem_id,language,split,exclusion_reason,eligible
+poj104_26_345,poj104,26,cpp,unknown,duplicate_content: identical content to another sample,False
+poj104_62_593,poj104,62,cpp,unknown,duplicate_content: identical content to another sample,False
+poj104_26_448,poj104,26,cpp,unknown,duplicate_content: identical content to another sample,False
+poj104_62_157,poj104,62,cpp,unknown,duplicate_content: identical content to another sample,False
+poj104_26_413,poj104,26,cpp,unknown,duplicate_content: identical content to another sample,False
+poj104_62_70,poj104,62,cpp,unknown,duplicate_content: identical content to another sample,False
+poj104_26_459,poj104,26,cpp,unknown,duplicate_content: identical content to another sample,False
+poj104_62_1,poj104,62,cpp,unknown,duplicate_content: identical content to another sample,False
+poj104_26_607,poj104,26,cpp,unknown,duplicate_content: identical content to another sample,False
+poj104_62_202,poj104,62,cpp,unknown,duplicate_content: identical content to another sample,False

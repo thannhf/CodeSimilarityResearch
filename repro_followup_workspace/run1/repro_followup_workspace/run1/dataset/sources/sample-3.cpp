@@ -1,0 +1,1 @@
+int compute_3(int a, int b) { return a + b + 3; }

@@ -1,16 +1,12 @@
-
 from __future__ import annotations
-
 from dataclasses import dataclass
 from typing import Any, Iterable, Mapping
-
 from src.data.pair_validation_models import (
     PairValidationIssue,
     PairValidationReport,
     PairValidationResult,
     ValidationSeverity,
 )
-
 
 @dataclass(frozen=True)
 class PairIntegrityValidationConfig:

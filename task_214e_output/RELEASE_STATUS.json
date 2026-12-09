@@ -1,0 +1,38 @@
+{
+  "dataset_id": "code-similarity-2.1.4e",
+  "version": "1.0.0",
+  "release_status": "BLOCKED",
+  "block_reason": "Upstream provenance blockers remain unresolved",
+  "blocker_details": [
+    "Negative pair provenance: Task 2.1.3E independent audit was skipped; negative pair origins cannot be fully verified",
+    "Transformation distribution discrepancy: Historical adjudicated reference (formatting: 2) differs from current export statistics (formatting: 1); root cause undetermined without altering pair/variant records",
+    "12 CodeNet sample dataset field collision: previously incorrect (marked as `poj104` instead of `codenet`); corrected via policy but provenance chain not fully verified",
+    "Duplicate group methodology: content_sha256-based; cross-dataset groups require namespace qualification; 1 group involves CodeNet samples from different expansions",
+    "POJ-104 native pair_id derivation: infrastructure does not exist; must not be fabricated"
+  ],
+  "provenance_status": {
+    "task_213d": "PARTIAL",
+    "task_213e": "independent audit skipped",
+    "task_213f": "PARTIAL",
+    "task_213g": "PARTIAL",
+    "task_214a": "PARTIAL",
+    "task_214b": "PARTIAL",
+    "task_214c": "PARTIAL",
+    "task_214d": "PARTIAL"
+  },
+  "production_release_eligible": false,
+  "can_proceed_to_214f": false,
+  "reason_cannot_proceed_214f": "Provenance blockers must be resolved before advancing to next task; negative pair audit must be performed and transformation discrepancy must be resolved",
+  "frozen_artifacts": [
+    "task_214a_output/ASSEMBLED_SAMPLES.csv",
+    "task_214a_output/ASSEMBLED_VARIANTS.csv",
+    "task_214a_output/FINAL_PAIR_TABLE.csv",
+    "task_214b_output/SPLIT_METADATA.json",
+    "task_214c_output/CROSS_ARTIFACT_CONSISTENCY.json",
+    "task_214d_output/STATISTICS_RECONCILIATION.json"
+  ],
+  "last_audit": "2026-01-05",
+  "audit_conducted_by": "Task 2.1.4E automated remediation",
+  "notes": "Production release MUST remain BLOCKED while upstream provenance blockers remain. Do not proceed to Task 2.1.4F.",
+  "generated": "2026-01-05"
+}

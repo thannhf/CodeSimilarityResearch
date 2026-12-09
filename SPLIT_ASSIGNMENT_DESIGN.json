@@ -1,0 +1,42 @@
+{
+  "verdict": "PASS",
+  "evidence": "Design consistent with RESEARCH_SPLIT_POLICY.md and DATASET_PROBLEM_ISOLATION_AUDIT.md",
+  "assignment_unit": {
+    "dataset_namespace": {
+      "identifier": "poj104",
+      "description": "poj104 and codenet prefixes prevent collision"
+    },
+    "problem_group": {
+      "poj104": "integer 1-104, all samples from same problem_id in one split"
+    },
+    "exact_duplicate_group": {
+      "poj104": "5 groups of 2 samples, both in same split"
+    },
+    "original_variant_lineage_group": {
+      "codenet": "12 originals -> 11 variants, all in train"
+    }
+  },
+  "split_assignment_strategy": {
+    "deterministic_algorithm": "Per-problem greedy algorithm with fixed seed 42",
+    "target_proportions": {
+      "poj104": {
+        "train": "400 per problem (80%)",
+        "validation": "50 per problem (10%)",
+        "test": "50 per problem (10%)"
+      }
+    }
+  },
+  "problem_isolation": {
+    "required": true,
+    "rules": [
+      "All samples from same problem in one split",
+      "Problem IDs remain dataset-qualified"
+    ]
+  },
+  "acceptance_criteria": {
+    "assignment_unit_unambiguous": true,
+    "algorithm_deterministic": true,
+    "problem_duplicate_lineage_isolation_preserved": true,
+    "markdown_json_consistent": true
+  }
+}

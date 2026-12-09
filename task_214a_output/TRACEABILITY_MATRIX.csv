@@ -1,0 +1,69 @@
+traceability_id,source_artifact,sample_id,variant_id,pair_id,dataset,split,provenance_status,verification_level
+poj104_1, samples.csv, poj104_1_1001,,,"poj104",train,verified,sample_metadata
+poj104_2, samples.csv, poj104_1_1002,,,"poj104",train,sample_metadata
+ poj104_3,samples.csv,poj104_1_1008,,,"poj104",train,sample_metadata
+...
+codenet_1, selection_manifest.csv, codenet_s551934034,,,"",train,verified,sample_metadata
+codenet_2, selection_manifest.csv, codenet_s736704340,,,"",train,sample_metadata
+codenet_3, selection_manifest.csv, codenet_s080797756,,,"",train,sample_metadata
+codenet_4, selection_manifest.csv, codenet_s351133600,,,"",train,sample_metadata
+codenet_5, selection_manifest.csv, codenet_s295472243,,,"",train,sample_metadata
+codenet_6, selection_manifest.csv, codenet_s771659151,,,"",train,sample_metadata
+codenet_7, selection_manifest.csv, codenet_s350804296,,,"",train,sample_metadata
+codenet_8, selection_manifest.csv, codenet_s438444104,,,"",train,sample_metadata
+codenet_9, selection_manifest.csv, codenet_s970192396,,,"",train,sample_metadata
+codenet_10, selection_manifest.csv, codenet_s966660853,,,"",train,sample_metadata
+codenet_11, selection_manifest.csv, codenet_s794904607,,,"",train,sample_metadata
+codenet_12, selection_manifest.csv, codenet_s757445145,,,"",train,sample_metadata
+codenet_13, variant_registry.csv,,codenet_s080797756_v001,,,train,verified,variant_lineage
+codenet_14, variant_registry.csv,,codenet_s351133600_v001,,,train,variant_lineage
+codenet_15, variant_registry.csv,,codenet_s438444104_v001,,,train,variant_lineage
+codenet_16, variant_registry.csv,,codenet_s551934034_v001,,,train,variant_lineage
+codenet_17, variant_registry.csv,,codenet_s551934034_v002,,,train,variant_lineage
+codenet_18, variant_registry.csv,,codenet_s295472243_v001,,,train,variant_lineage
+codenet_19, variant_registry.csv,,codenet_s771659151_v001,,,train,variant_lineage
+codenet_20, variant_registry.csv,,codenet_s350804296_v001,,,train,variant_lineage
+codenet_21, variant_registry.csv,,codenet_s966660853_v001,,,train,variant_lineage
+codenet_22, variant_registry.csv,,codenet_s970192396_v001,,,train,variant_lineage
+codenet_23, variant_registry.csv,,codenet_s757445145_v001,,,train,variant_lineage
+pair_1, positive_pairs.csv,,,"pair_1d4a56b02788959bf8a6b1e1d6b3515d128d1968158dafe06acf33e08a3b8e71",train,verified_pair,positive_pair_lineage
+pair_2, positive_pairs.csv,,,"pair_359a46e2d6fc49c4f186568628ff1717b01f123f9b67e3f9d5220649012c2064",train,verified_pair,positive_pair_lineage
+pair_3, positive_pairs.csv,,,"pair_377c334e42410f15094709d7807576ffe6b7ce14d89573836fde6d1c5a440175",train,verified_pair,positive_pair_lineage
+pair_4, positive_pairs.csv,,,"pair_6888e7244ed1421bcc031995c45bb7f91604cd18bb6bf218cea3ad0098d50c93",train,verified_pair,positive_pair_lineage
+pair_5, positive_pairs.csv,,,"pair_6e79c2b152e210232f56124efc827f1b8eddd1f35fe2b580bc6c531d9102539b",train,verified_pair,positive_pair_lineage
+pair_6, positive_pairs.csv,,,"pair_7bbbea378d878f50e4de097dcfaea0d61ce9c8016fb234bbf52268af219a9368",train,verified_pair,positive_pair_lineage
+pair_7, positive_pairs.csv,,,"pair_b2680cc4233cbd3abe8e616a35dfa4c355d377f06de3443e3a1c9d5b7e864374",train,verified_pair,positive_pair_lineage
+pair_8, positive_pairs.csv,,,"pair_d81ca1e583c4d295fdd6bf75a65ba6244991a25aec6abb31b4c779d4c2b79803",train,verified_pair,positive_pair_lineage
+pair_9, positive_pairs.csv,,,"pair_ef0594bbcbae1891e3fc17b05529b806fa7a9894d41e58cb1f887e167cbc8678",train,verified_pair,positive_pair_lineage
+pair_10, positive_pairs.csv,,,"pair_f7407c3c8d6dc3caf72612e65b6a162176d4911990c1b2528d1c29450e2d0ee3",train,verified_pair,positive_pair_lineage
+pair_11, positive_pairs.csv,,,"pair_fb8a894ce9111682a21fa89d45ecb0047a3b18ee46ddbb9578cd3f3964798b89",train,verified_pair,positive_pair_lineage
+pair_12, negative_pairs.csv,,,"pair_85cc3333367d56a4",train,verified_pair,negative_pair_screening
+pair_13, negative_pairs.csv,,,"pair_8d227efe9d944d76",train,verified_pair,negative_pair_screening
+pair_14, negative_pairs.csv,,,"pair_b44e5edf535df50c",train,verified_pair,negative_pair_screening
+pair_15, negative_pairs.csv,,,"pair_4160ced21ac7cd2b",train,verified_pair,negative_pair_screening
+pair_16, negative_pairs.csv,,,"pair_3093fcb0033b494e",train,verified_pair,negative_pair_screening
+pair_17, negative_pairs.csv,,,"pair_c34c5f0408ef1192",train,verified_pair,negative_pair_screening
+pair_18, negative_pairs.csv,,,"pair_8e2b32622e0864ec",train,verified_pair,negative_pair_screening
+pair_19, negative_pairs.csv,,,"pair_f22cc9231c11c133",train,verified_pair,negative_pair_screening
+pair_20, negative_pairs.csv,,,"pair_eb8f6798f88ec0fe",train,verified_pair,negative_pair_screening
+pair_21, negative_pairs.csv,,,"pair_f351c49a22b5779c",train,verified_pair,negative_pair_screening
+pair_22, negative_pairs.csv,,,"pair_6ea6917d371db79a",train,verified_pair,negative_pair_screening
+pair_23, negative_pairs.csv,,,"pair_e0f9e8a691cccd1e",train,verified_pair,negative_pair_screening
+pair_24, negative_pairs.csv,,,"pair_22ebccba794a9853",train,verified_pair,negative_pair_screening
+pair_25, negative_pairs.csv,,,"pair_ae3020a8b8eb66ca",train,verified_pair,negative_pair_screening
+pair_26, negative_pairs.csv,,,"pair_21ca2324047a6520",train,verified_pair,negative_pair_screening
+pair_27, negative_pairs.csv,,,"pair_15da31f495fac029",train,verified_pair,negative_pair_screening
+pair_28, negative_pairs.csv,,,"pair_1d471d75c363f72e",train,verified_pair,negative_pair_screening
+pair_29, negative_pairs.csv,,,"pair_6a51ccbbb4f95534",train,verified_pair,negative_pair_screening
+pair_30, negative_pairs.csv,,,"pair_2785080fd5b88fc3",train,verified_pair,negative_pair_screening
+pair_31, negative_pairs.csv,,,"pair_99865e1cbed94434",train,verified_pair,negative_pair_screening
+pair_32, negative_pairs.csv,,,"pair_a54dae3bf41f3856",train,verified_pair,negative_pair_screening
+pair_33, negative_pairs.csv,,,"pair_7c1365f072d4c185",train,verified_pair,negative_pair_screening
+pair_34, negative_pairs.csv,,,"pair_972db82bb54f11bc",train,verified_pair,negative_pair_screening
+pair_35, negative_pairs.csv,,,"pair_3f11a51250ef25fe",train,verified_pair,negative_pair_screening
+pair_36, negative_pairs.csv,,,"pair_c92c6cdcd4d4d052",train,verified_pair,negative_pair_screening
+pair_37, negative_pairs.csv,,,"pair_f5e642eb75e5e84d",train,verified_pair,negative_pair_screening
+pair_38, negative_pairs.csv,,,"pair_29f31dce6043bbf5",train,verified_pair,negative_pair_screening
+pair_39, negative_pairs.csv,,,"pair_bfc31197420b7339",train,verified_pair,negative_pair_screening
+pair_40, negative_pairs.csv,,,"pair_e80c21a19ac49cae",train,verified_pair,negative_pair_screening
+pair_41, negative_pairs.csv,,,"pair_1bc9b4c706160844",train,verified_pair,negative_pair_screening

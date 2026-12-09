@@ -1,0 +1,3 @@
+dataset,total_samples,unique_problems,train_samples,validation_samples,test_samples,train_pct,validation_pct,test_pct,duplicate_groups,duplicate_group_samples,all_dup_groups_same_split,split_counts_train,split_counts_validation,split_counts_test,notes
+poj104,52000,104,41600,5200,5200,80.0,10.0,10.0,5,10,true,"41600,5200,5200","Per-problem 80/10/10 split: 400 train / 50 validation / 50 test per problem x 104 problems; 5 duplicate groups (10 samples) all within same split
+codenet_batch1,23,12,23,0,0,100.0,0.0,0.0,0,0,true,"41,0,0","12 original samples + 11 accepted variants; all 41 pairs (11 positive + 30 negative) in train only; no validation or test splits fabricated; frozen constraint preserved

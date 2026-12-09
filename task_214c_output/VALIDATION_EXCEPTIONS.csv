@@ -1,0 +1,9 @@
+validation_exception,dimension,description,severity
+Validation Exceptions,Task 2.1.3D,Provenance not independently verified,EXCEPTIONAL
+Validation Exceptions,Task 2.1.3F,Provenance PARTIAL,PARTIAL
+Validation Exceptions,Task 2.1.3G,Provenance PARTIAL,PARTIAL
+Validation Exceptions,Task 2.1.4A,Provenance PARTIAL,PARTIAL
+Validation Exceptions,Task 2.1.4B,Provenance PARTIAL,PARTIAL
+Validation Exceptions,Production Release,Blocked due to provenance,EXCEPTIONAL
+Validation Exceptions,Lineage,Negative pairs PROVENANCE_UNRESOLVED,EXCEPTIONAL
+Validation Exceptions,Schema,Some POJ-104 fields unset,MODERATE

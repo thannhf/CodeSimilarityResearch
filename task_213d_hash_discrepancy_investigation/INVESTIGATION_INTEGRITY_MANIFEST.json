@@ -1,0 +1,12 @@
+{
+  "investigation_id": "task_213d_hash_discrepancy_investigation",
+  "task_version": "2.1.3D",
+  "verdict": "UNRESOLVED — INSUFFICIENT EVIDENCE",
+  "source_endpoints": 11,
+  "variant_endpoints": 11,
+  "source_files_existing": 11,
+  "source_hash_matches_lineage": 0,
+  "variant_files_existing": 0,
+  "variant_files_referenced": 11,
+  "modified_paths": []
+}

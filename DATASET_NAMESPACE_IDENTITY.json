@@ -1,0 +1,99 @@
+{
+  "dataset_namespace_identity": {
+    "schema_version": "1.0.0",
+    "datasets": [
+      {
+        "name": "POJ-104",
+        "identifier": "poj104",
+        "sample_id_format": "poj104_{problem_id}_{sequential_number}",
+        "problem_id_format": "integer 1-104",
+        "variant_concept": "no variant concept",
+        "split_policy": "80/10/10 train/validation/test per problem",
+        "audit_checks": [
+          "sample_id uniqueness within dataset",
+          "full_qualified_id uniqueness across datasets"
+        ]
+      },
+      {
+        "name": "CodeNet Batch1",
+        "identifier": "codenet",
+        "sample_id_format": "codenet_s{number}",
+        "problem_id_format": "string p{number}",
+        "variant_concept": "explicit variant_id (codenet_s{number}_v{XXX}) -> original_sample_id",
+        "split_policy": "train only (100% train)",
+        "audit_checks": [
+          "sample_id uniqueness within dataset",
+          "pair_id uniqueness within dataset"
+        ]
+      }
+    ],
+    "sample_identity": {
+      "qualification_format": "{dataset_id}:{local_id}",
+      "prevention_collision": "dataset_id prefix prevents cross-dataset collision",
+      "original_id_preservation": "original sample IDs preserved exactly; no silent changes"
+    },
+    "problem_identity": {
+      "poj104": {
+        "format": "integer 1-104",
+        "mapping_to_codenet": "not defined",
+        "notes": "POJ-104 uses integer IDs 1-104; CodeNet uses string IDs p00040-p03221; non-overlapping spaces"
+      },
+      "codenet": {
+        "format": "string p{number}",
+        "mapping_to_poj104": "not defined",
+        "notes": "CodeNet uses string IDs p00040-p03221; POJ-104 uses integer IDs 1-104; non-overlapping spaces"
+      }
+    },
+    "variant_lineage": {
+      "poj104": {
+        "concept": "no variant concept",
+        "notes": "POJ-104 has no variant concept; original_path preserves historical reference"
+      },
+      "codenet": {
+        "concept": "explicit variant_id -> original_sample_id mapping",
+        "format": "codenet_s{number}_v{XXX} -> original_sample_id",
+        "notes": "Lineage: selection_manifest.sample_id -> variant_registry.original_sample_id -> variant_registry.variant_id -> variant_files"
+      }
+    },
+    "pair_identity": {
+      "poj104": {
+        "pair_id_format": "poj104:dup_{content_sha256_hash}",
+        "pair_type": "no_pair_type (explicit statement)",
+        "sample_endpoints": "inferred from content_sha256 duplicate groups",
+        "label": "no explicit pair label; null / no_explicit_pair_label",
+        "notes": "No native pair_id concept; derived from content_sha256 duplicate groups"
+      },
+      "codenet": {
+        "pair_id_format": "pair_{hash}",
+        "pair_type": "positive / negative",
+        "sample_endpoints": "from positive_pairs.csv / negative_pairs.csv",
+        "label": "0 (negative) / 1 (positive)",
+        "notes": "Preserved from positive_pairs.csv / negative_pairs.csv"
+      }
+    },
+    "pair_identity_separation": {
+      "principle": "pair labels and dataset splits are separate concepts",
+      "split": "dataset split assignment (train/val/test)",
+      "label": "pair similarity label (0=negative, 1=positive)",
+      "notes": "Never infer pair labels from split metadata"
+    },
+    "reversibility": {
+      "canonical_to_original": "strip dataset_id prefix from full_qualified_id",
+      "original_to_canonical": "prepend dataset_id prefix for cross-dataset systems",
+      "collision_handling": "never silently overwrite or merge colliding identities",
+      "duplicate_ids": "preserve original uniqueness within dataset",
+      "missing_ids": "reject and log",
+      "malformed_ids": "reject and log",
+      "ambiguous_mappings": "explicitly refuse"
+    },
+    "audit_checks": [
+      "sample_id uniqueness within each dataset",
+      "pair_id uniqueness within each dataset",
+      "pair endpoint validity (sample_a_id and sample_b_id reference valid samples)",
+      "dataset namespace consistency (all samples have dataset_id set to either poj104 or codenet)",
+      "original/variant lineage integrity (CodeNet only; POJ-104 documented as having no variant concept)",
+      "problem mapping reversibility (not defined across datasets)",
+      "cross-dataset collision prevention (dataset_id prefix prevents collisions)"
+    ]
+  }
+}

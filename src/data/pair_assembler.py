@@ -66,6 +66,7 @@ class PairAssembler:
             str(cls._label(pair)),
             cls._pair_type(pair),
             cls._value(cls._get(pair, "split", "")),
+            str(cls._get(pair, "language", "")),
             str(cls._get(pair, "source_a_id", "")),
             str(cls._get(pair, "source_b_id", "")),
             str(cls._get(pair, "problem_a_id", "")),
@@ -128,6 +129,7 @@ class PairAssembler:
         retained: list[Any] = []
         pair_id_to_key: dict[str, tuple[str, str]] = {}
         pair_key_to_label: dict[tuple[str, str], int] = {}
+        pair_key_to_language: dict[tuple[str, str], str | None] = {}
 
         duplicate_count = 0
 
@@ -143,6 +145,15 @@ class PairAssembler:
                 raise ValueError(
                     "Conflicting labels for sample pair "
                     f"{pair_key}: {existing_label} vs {label}."
+                )
+
+            pair_language = self._get(pair, "language")
+            if (
+                pair_key in pair_key_to_language
+                and pair_key_to_language[pair_key] != pair_language
+            ):
+                raise ValueError(
+                    f"Conflicting languages for sample pair {pair_key}."
                 )
 
             # A Pair ID cannot point to different sample pairs.

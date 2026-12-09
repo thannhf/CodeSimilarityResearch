@@ -1,0 +1,2 @@
+sample_id,pair_id,dataset,label,pair_type,split,exclusion_reason
+,invalid_utf8_poj104,poj104,,,,~1200+ invalid UTF-8 files; documented data quality issues; valid files exported as-is

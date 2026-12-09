@@ -1,0 +1,35 @@
+{
+  "generated_files": {
+    "POSITIVE_PAIR_GENERATION_REPORT.md": "ed845f41f4659cfb7de7e220dd4b2dacf698a91e197de2988b2bcd7bbee4a163",
+    "POSITIVE_PAIRS.csv": "6b29e2a6677eb59d62a4fa300f35b957a9bff2b844b8b7c4a0f6a07ee57c0425",
+    "POSITIVE_PAIR_LINEAGE_AUDIT.csv": "04ba88fdc13132bd096d945319b6bf6de8ae9d90953e33af8beb1eecba195a80",
+    "POSITIVE_PAIR_LABEL_AUDIT.csv": "3b13b8a85deceb5ca2a689411f65a84dcbecfdbebf0ca467780bf03fd5da7cd0",
+    "POSITIVE_PAIR_UNIQUENESS_AUDIT.csv": "0f2097694c174d617b4c99fe3fde3d6c2853e4159eb88a0ce135ca4d1a36cc1e",
+    "POSITIVE_PAIR_ENDPOINT_AUDIT.csv": "0014559838df6ecc5df094939576519f5cc47c5dcd0be35746bc7198eba22026",
+    "POSITIVE_PAIR_DISTRIBUTION.json": "04e955659dea13c0af68e9adfa7db032477601f75778fb8d398ba0aaaf1b0232",
+    "OUTPUT_INTEGRITY_MANIFEST.json": "5a7efea7b71f5aaf770df680b34d9c27f0e3188f95598b34803c69f5319460bb"
+  },
+  "report_hashes": {
+    "POSITIVE_PAIR_GENERATION_REPORT.md": "ed845f41f4659cfb7de7e220dd4b2dacf698a91e197de2988b2bcd7bbee4a163",
+    "POSITIVE_PAIRS.csv": "6b29e2a6677eb59d62a4fa300f35b957a9bff2b844b8b7c4a0f6a07ee57c0425",
+    "POSITIVE_PAIR_LINEAGE_AUDIT.csv": "04ba88fdc13132bd096d945319b6bf6de8ae9d90953e33af8beb1eecba195a80",
+    "POSITIVE_PAIR_LABEL_AUDIT.csv": "3b13b8a85deceb5ca2a689411f65a84dcbecfdbebf0ca467780bf03fd5da7cd0",
+    "POSITIVE_PAIR_UNIQUENESS_AUDIT.csv": "0f2097694c174d617b4c99fe3fde3d6c2853e4159eb88a0ce135ca4d1a36cc1e",
+    "POSITIVE_PAIR_ENDPOINT_AUDIT.csv": "0014559838df6ecc5df094939576519f5cc47c5dcd0be35746bc7198eba22026",
+    "POSITIVE_PAIR_DISTRIBUTION.json": "04e955659dea13c0af68e9adfa7db032477601f75778fb8d398ba0aaaf1b0232",
+    "OUTPUT_INTEGRITY_MANIFEST.json": "5a7efea7b71f5aaf770df680b34d9c27f0e3188f95598b34803c69f5319460bb"
+  },
+  "verdict": "BLOCKED",
+  "valid_variant_input": false,
+  "pair_id_derivation_unresolved": true,
+  "hash_mismatches": {
+    "variant_manifest_against_files": true,
+    "source_manifest_against_files": true
+  },
+  "blockers": [
+    "Valid variant input unavailable - all 11 variants are stub files",
+    "SHA-256 hash mismatches between manifest and actual files",
+    "Pair ID derivation policy unresolved",
+    "Invalid transformation types - variants are not approved transformations"
+  ]
+}

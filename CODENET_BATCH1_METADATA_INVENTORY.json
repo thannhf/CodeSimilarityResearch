@@ -1,0 +1,197 @@
+{
+  "dataset": "CodeNet Variant Batch1",
+  "reconnaissance_version": "1.0.0",
+  "safety_readonly": true,
+  "freeze_record": {
+    "freeze_id": "CODENET_VARIANT_BATCH1",
+    "record_version": "1.0",
+    "phase": "2.0.8",
+    "status": "FROZEN",
+    "freeze_type": "artifact_hash_snapshot",
+    "created_at": "2026-11-28T23:39:39.460142+07:00",
+    "git": {
+      "commit": "e524f904f2b0a1aecc48ed3eec8cfb4750ac96a4",
+      "working_tree": "dirty",
+      "status_at_freeze": ["M config/pair_generation_config.json", " M src/data/source_compile_audit_exporter.py", " M src/data/variant_generation_cli.py", " M tests/test_pair_assembler.py", " M tests/test_pair_generation_config.py", "?? docs/Phase_2.0.3_CodeNet_Checkpoint_Remediation_Plan.md", "?? docs/added_codenet_project_dataset", "?? src/data/codenet_metadata_adapter.py", "?? src/data/expansion_runner_codenet.py", "?? src/data/pilot_diagnostic_codenet6.py", "?? src/data/pilot_runner_codenet6.py", "?? src/data/pilot_runner_codenet6_corrective.py"]
+    },
+    "configuration": {"master_seed": 42, "target_variants_per_sample": 2, "max_attempts_per_variant": 5},
+    "dataset_summary": {"original_samples": 12, "original_languages": {"C": 6, "CPP": 6}, "variants": 11, "variant_languages": {"C": 6, "CPP": 5}, "positive_pairs": 11, "negative_pairs": 30, "total_pairs": 41, "unique_pair_ids": 41, "unique_canonical_pairs": 41, "files_before_freeze_record": 19, "total_bytes_before_freeze_record": 69188},
+    "audit_verdict": "CONDITIONAL_PASS",
+    "audit_gates": {"2.0.7A": "PASS", "2.0.7B": "PASS", "2.0.7C": "CONDITIONAL_PASS", "2.0.7D": "PASS", "2.0.7E": "CONDITIONAL_PASS", "2.0.7F": "CONDITIONAL_PASS", "2.0.7G.1": "PASS", "2.0.7G.2": "PASS", "2.0.7G.3": "PASS", "2.0.7G.4": "PASS"},
+    "limitations": ["Pilot-scale dataset", "Similarity threshold 0.85 not calibrated with near-duplicate controls", "Independent byte-identical rerun not performed", "One original C source fails strict compile due to missing math.h declaration for floor", "All pair records currently belong to train split", "Negative endpoint degree imbalance", "Only three transformation types represented"],
+    "post_freeze_verification": "PENDING",
+    "integrity_algorithm": "SHA256"
+  },
+  "variant_registry": {
+    "file": "metadata/variant_registry.csv",
+    "row_count": 11,
+    "fields": ["variant_id", "original_sample_id", "problem_id", "language", "transformation", "seed", "source_sha256", "variant_sha256", "relative_path"],
+    "evidence": "11 variants accepted out of 24 target (12 samples x 2 each)",
+    "variants": [
+      {"variant_id": "codenet_s080797756_v001", "original_sample_id": "codenet_s080797756", "problem_id": "p00312", "language": "C", "transformation": "whitespace", "seed": 12605139316322026417, "source_sha256": "9339ea0e1bc45c81b4aad35999bf08833092a7531c7d6f302a3e4de56e5ab2a4", "variant_sha256": "d3c5d6d60914ea4861ee62b2b10915d91af6244da1ceb9a8cb590c06b45c12dc", "relative_path": "variants/C/p00312/codenet_s080797756_v001.c"},
+      {"variant_id": "codenet_s295472243_v001", "original_sample_id": "codenet_s295472243", "problem_id": "p02619", "language": "C", "transformation": "formatting", "seed": 16656691110587533656, "source_sha256": "bdbe371908f82911f609f08dd212d872ad43342b4d9ce9817e78018f0541012a", "variant_sha256": "0005898c09e8e5b25a3a5a178e7b14951ef474af6052f013ef8777e8da8bc5b8", "relative_path": "variants/C/p02619/codenet_s295472243_v001.c"},
+      {"variant_id": "codenet_s350804296_v001", "original_sample_id": "codenet_s350804296", "problem_id": "p00899", "language": "CPP", "transformation": "whitespace", "seed": 9379105330528510116, "source_sha256": "6114d70bc4acc3926dfb5ee76ebf3c4a07db285c15242660160b3b353285505d", "variant_sha256": "b46fb338473aa29a6d011c1874c554c56cade5591f12440c0320c306e8d8829f", "relative_path": "variants/CPP/p00899/codenet_s350804296_v001.cpp"},
+      {"variant_id": "codenet_s351133600_v001", "original_sample_id": "codenet_s351133600", "problem_id": "p02525", "language": "C", "transformation": "formatting", "seed": 12752403015563388466, "source_sha256": "287456371f9ec4621f06d07316cd092ce8d9c2fddaadde9239675a03700e1acb", "variant_sha256": "bb317cc29ff8010e6dbba5ea771a5456c5bf66b0ea7a08fce52f5f1dfe636320", "relative_path": "variants/C/p02525/codenet_s351133600_v001.c"},
+      {"variant_id": "codenet_s438444104_v001", "original_sample_id": "codenet_s438444104", "problem_id": "p01993", "language": "CPP", "transformation": "comments", "seed": 9443722306741227028, "source_sha256": "b986bea550ee759b0a4ac60534d8470b1cc8943471f4e92a550151ac21d54aef", "variant_sha256": "88440407f26a88c7c182e652b0b7528040aa57863cb1ba032f3a95fb09375a7d", "relative_path": "variants/CPP/p01993/codenet_s438444104_v001.cpp"},
+      {"variant_id": "codenet_s551934034_v001", "original_sample_id": "codenet_s551934034", "problem_id": "p00040", "language": "C", "transformation": "whitespace", "seed": 676519651819159589, "source_sha256": "f20d10ab4d1cd00b31d822e22653ea41cb08d32e3d10ffb832fab21db1914e25", "variant_sha256": "92258c75ed8bff1ae0e1c3b90f77e9583d563d80268b497804f5e56a4894c532", "relative_path": "variants/C/p00040/codenet_s551934034_v001.c"},
+      {"variant_id": "codenet_s551934034_v002", "original_sample_id": "codenet_s551934034", "problem_id": "p00040", "language": "C", "transformation": "comments", "seed": 2606728902375486707, "source_sha256": "f20d10ab4d1cd00b31d822e22653ea41cb08d32e3d10ffb832fab21db1914e25", "variant_sha256": "b5fe778c1d3c157514a5f7e356f5519b6ca64598d67e503ae892c5e8635ec25e", "relative_path": "variants/C/p00040/codenet_s551934034_v002.c"},
+      {"variant_id": "codenet_s757445145_v001", "original_sample_id": "codenet_s757445145", "problem_id": "p03221", "language": "CPP", "transformation": "comments", "seed": 15693410117717009865, "source_sha256": "2159990ec14f09f43b4f1d99118bb6f14251d6ff6ac004591a9935edf4960675", "variant_sha256": "ed24cd02a19b629cf3bb7ff823060efdb28f3f1797d880eadaa47cfae1e33df3", "relative_path": "variants/CPP/p03221/codenet_s757445145_v001.cpp"},
+      {"variant_id": "codenet_s771659151_v001", "original_sample_id": "codenet_s771659151", "problem_id": "p03107", "language": "C", "transformation": "comments", "seed": 481599263974866867, "source_sha256": "eb26634599cc4e6fc3dec813099600d12069f242f0ec6e532b1c01bd26cbc58b", "variant_sha256": "9acfcfed8b1291355cede6fce73bf0e2e920d3904e17526f98380a4e4a98b468", "relative_path": "variants/C/p03107/codenet_s771659151_v001.c"},
+      {"variant_id": "codenet_s966660853_v001", "original_sample_id": "codenet_s966660853", "problem_id": "p02776", "language": "CPP", "transformation": "comments", "seed": 17723840220383765351, "source_sha256": "755d0b18ebddd189b4d57633215cf65277a273d1f0a3aa2da7bdf9ce326e89d8", "variant_sha256": "59cb7da970c43d3bc7dd48d53f6ecce830b1a43b6c70506199bf004f96d4bfcd", "relative_path": "variants/CPP/p02776/codenet_s966660853_v001.cpp"},
+      {"variant_id": "codenet_s970192396_v001", "original_sample_id": "codenet_s970192396", "problem_id": "p02448", "language": "CPP", "transformation": "comments", "seed": 649589175477462872, "source_sha256": "62c84c7099733caf3e0799b46755a7a84ba4e8f5659e9efbb112ab65043ccf23", "variant_sha256": "c26c8a16e4166c6256b491f691d4050ca2a25409ca87877ea5c8162abad9dd72", "relative_path": "variants/CPP/p02448/codenet_s970192396_v001.cpp"}
+    ]
+  },
+  "positive_pairs": {
+    "file": "pairs/metadata/positive_pairs.csv",
+    "row_count": 11,
+    "fields": ["pair_id", "sample_a_id", "sample_b_id", "label", "pair_type", "split", "source_a_id", "source_b_id", "problem_a_id", "problem_b_id", "generation_method", "created_seed"],
+    "evidence": "11 positive pairs from positive_pairs.csv; all label=1, all pair_type=positive, all split=train",
+    "pairs": [
+      {"pair_id": "pair_1d4a56b02788959bf8a6b1e1d6b3515d128d1968158dafe06acf33e08a3b8e71", "sample_a_id": "codenet_s551934034", "sample_b_id": "codenet_s551934034_v001", "label": 1, "pair_type": "positive", "split": "train", "source_a_id": "codenet_s551934034", "source_b_id": "codenet_s551934034", "problem_a_id": "p00040", "problem_b_id": "p00040", "generation_method": "transformation:whitespace", "created_seed": 676519651819159589},
+      {"pair_id": "pair_359a46e2d6fc49c4f186568628ff1717b01f123f9b67e3f9d5220649012c2064", "sample_a_id": "codenet_s970192396", "sample_b_id": "codenet_s970192396_v001", "label": 1, "pair_type": "positive", "split": "train", "source_a_id": "codenet_s970192396", "source_b_id": "codenet_s970192396", "problem_a_id": "p02448", "problem_b_id": "p02448", "generation_method": "transformation:comments", "created_seed": 649589175477462872},
+      {"pair_id": "pair_377c334e42410f15094709d7807576ffe6b7ce14d89573836fde6d1c5a440175", "sample_a_id": "codenet_s080797756", "sample_b_id": "codenet_s080797756_v001", "label": 1, "pair_type": "positive", "split": "train", "source_a_id": "codenet_s080797756", "source_b_id": "codenet_s080797756", "problem_a_id": "p00312", "problem_b_id": "p00312", "generation_method": "transformation:whitespace", "created_seed": 12605139316322026417},
+      {"pair_id": "pair_6888e7244ed1421bcc031995c45bb7f91604cd18bb6bf218cea3ad0098d50c93", "sample_a_id": "codenet_s551934034", "sample_b_id": "codenet_s551934034_v002", "label": 1, "pair_type": "positive", "split": "train", "source_a_id": "codenet_s551934034", "source_b_id": "codenet_s551934034", "problem_a_id": "p00040", "problem_b_id": "p00040", "generation_method": "transformation:comments", "created_seed": 2606728902375486707},
+      {"pair_id": "pair_6e79c2b152e210232f56124efc827f1b8eddd1f35fe2b580bc6c531d9102539b", "sample_a_id": "codenet_s295472243", "sample_b_id": "codenet_s295472243_v001", "label": 1, "pair_type": "positive", "split": "train", "source_a_id": "codenet_s295472243", "source_b_id": "codenet_s295472243", "problem_a_id": "p02619", "problem_b_id": "p02619", "generation_method": "transformation:formatting", "created_seed": 16656691110587533656},
+      {"pair_id": "pair_7bbbea378d878f50e4de097dcfaea0d61ce9c8016fb234bbf52268af219a9368", "sample_a_id": "codenet_s966660853", "sample_b_id": "codenet_s966660853_v001", "label": 1, "pair_type": "positive", "split": "train", "source_a_id": "codenet_s966660853", "source_b_id": "codenet_s966660853", "problem_a_id": "p02776", "problem_b_id": "p02776", "generation_method": "transformation:comments", "created_seed": 17723840220383765351},
+      {"pair_id": "pair_b2680cc4233cbd3abe8e616a35dfa4c355d377f06de3443e3a1c9d5b7e864374", "sample_a_id": "codenet_s771659151", "sample_b_id": "codenet_s771659151_v001", "label": 1, "pair_type": "positive", "split": "train", "source_a_id": "codenet_s771659151", "source_b_id": "codenet_s771659151", "problem_a_id": "p03107", "problem_b_id": "p03107", "generation_method": "transformation:comments", "created_seed": 481599263974866867},
+      {"pair_id": "pair_d81ca1e583c4d295fdd6bf75a65ba6244991a25aec6abb31b4c779d4c2b79803", "sample_a_id": "codenet_s350804296", "sample_b_id": "codenet_s350804296_v001", "label": 1, "pair_type": "positive", "split": "train", "source_a_id": "codenet_s350804296", "source_b_id": "codenet_s350804296", "problem_a_id": "p00899", "problem_b_id": "p00899", "generation_method": "transformation:whitespace", "created_seed": 9379105330528510116},
+      {"pair_id": "pair_ef0594bbcbae1891e3fc17b05529b806fa7a9894d41e58cb1f887e167cbc8678", "sample_a_id": "codenet_s351133600", "sample_b_id": "codenet_s351133600_v001", "label": 1, "pair_type": "positive", "split": "train", "source_a_id": "codenet_s351133600", "source_b_id": "codenet_s351133600", "problem_a_id": "p02525", "problem_b_id": "p02525", "generation_method": "transformation:formatting", "created_seed": 12752403015563388466},
+      {"pair_id": "pair_f7407c3c8d6dc3caf72612e65b6a162176d4911990c1b2528d1c29450e2d0ee3", "sample_a_id": "codenet_s757445145", "sample_b_id": "codenet_s757445145_v001", "label": 1, "pair_type": "positive", "split": "train", "source_a_id": "codenet_s757445145", "source_b_id": "codenet_s757445145", "problem_a_id": "p03221", "problem_b_id": "p03221", "generation_method": "transformation:comments", "created_seed": 15693410117717009865},
+      {"pair_id": "pair_fb8a894ce9111682a21fa89d45ecb0047a3b18ee46ddbb9578cd3f3964798b89", "sample_a_id": "codenet_s438444104", "sample_b_id": "codenet_s438444104_v001", "label": 1, "pair_type": "positive", "split": "train", "source_a_id": "codenet_s438444104", "source_b_id": "codenet_s438444104", "problem_a_id": "p01993", "problem_b_id": "p01993", "generation_method": "transformation:comments", "created_seed": 9443722306741227028}
+    ]
+  },
+  "negative_pairs": {
+    "file": "pairs/metadata/negative_pairs.csv",
+    "row_count": 30,
+    "fields": ["pair_id", "sample_a_id", "sample_b_id", "label", "pair_type", "split", "source_a_id", "source_b_id", "problem_a_id", "problem_b_id", "generation_method", "created_seed"],
+    "evidence": "30 negative pairs from negative_pairs.csv; all label=0, all pair_type=negative, all split=train",
+    "pairs": [
+      {"pair_id": "pair_ac24fd068932796360a800560ff2b16d05f0bd47f89d70721dd56bd7f52d94a3", "sample_a_id": "codenet_s551934034", "sample_b_id": "codenet_s966660853", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s551934034", "source_b_id": "codenet_s966660853", "problem_a_id": "p00040", "problem_b_id": "p02776", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_6cfc0e583fd62d38011cbe3eb87bb898d95b4b406335db62cc897680c4aad2d9", "sample_a_id": "codenet_s438444104", "sample_b_id": "codenet_s551934034", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s438444104", "source_b_id": "codenet_s551934034", "problem_a_id": "p01993", "problem_b_id": "p00040", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_33e7a8ec7a15e17c4d9741d2d1ef4408d1b477f52a1418606308f1dfef2afb3c", "sample_a_id": "codenet_s350804296", "sample_b_id": "codenet_s551934034", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s350804296", "source_b_id": "codenet_s551934034", "problem_a_id": "p00899", "problem_b_id": "p00040", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_f26695a5661a943883c9777455afe93f9ae6d6a624d0d931df77523f1a1b6da7", "sample_a_id": "codenet_s736704340", "sample_b_id": "codenet_s966660853", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s736704340", "source_b_id": "codenet_s966660853", "problem_a_id": "p00045", "problem_b_id": "p02776", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_bae7a0071d636b924b6712e9a2c7725cb3b6ebbbd7e52b30b8e342aeb3b5c633", "sample_a_id": "codenet_s438444104", "sample_b_id": "codenet_s736704340", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s438444104", "source_b_id": "codenet_s736704340", "problem_a_id": "p01993", "problem_b_id": "p00045", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_48d1a4efd9e61bcfa81ec067366476eea3b986329f542b3ac74e53b27b7d86f5", "sample_a_id": "codenet_s350804296", "sample_b_id": "codenet_s736704340", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s350804296", "source_b_id": "codenet_s736704340", "problem_a_id": "p00899", "problem_b_id": "p00045", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_c1c5a0568531f1fd0d219adb2dd501e181adaa452141a373a36ef9b7a50dcd6b", "sample_a_id": "codenet_s080797756", "sample_b_id": "codenet_s966660853", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s080797756", "source_b_id": "codenet_s966660853", "problem_a_id": "p00312", "problem_b_id": "p02776", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_faeace40e542d7a728fbcb194c34868c0657308a71af93647720401456d8d2ae", "sample_a_id": "codenet_s080797756", "sample_b_id": "codenet_s438444104", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s080797756", "source_b_id": "codenet_s438444104", "problem_a_id": "p00312", "problem_b_id": "p01993", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_4b2946dc6168e71e9ad1e4a1027142f12df05b7dbb5c74330bde83a3b41299ee", "sample_a_id": "codenet_s080797756", "sample_b_id": "codenet_s350804296", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s080797756", "source_b_id": "codenet_s350804296", "problem_a_id": "p00312", "problem_b_id": "p00899", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_0d824115bad0e4acd3b2c187772d9bea5c92006b93d897fa58cb7dd7617b7215", "sample_a_id": "codenet_s351133600", "sample_b_id": "codenet_s966660853", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s351133600", "source_b_id": "codenet_s966660853", "problem_a_id": "p02525", "problem_b_id": "p02776", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_63b00dbab37461a707679946507f5837f7cfca78da1f3c070cb403d9fca6b805", "sample_a_id": "codenet_s350804296", "sample_b_id": "codenet_s351133600", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s350804296", "source_b_id": "codenet_s351133600", "problem_a_id": "p00899", "problem_b_id": "p02525", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_44bf4954df4b5d5e24cd5584075abe48bbb532b77c346fcceaafc79ce5c3f489", "sample_a_id": "codenet_s080797756", "sample_b_id": "codenet_s351133600", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s080797756", "source_b_id": "codenet_s351133600", "problem_a_id": "p00312", "problem_b_id": "p02525", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_d48132e31052a9137c3b7f0a12f468cca84270847a0d9fa058e994dae0362ca8", "sample_a_id": "codenet_s295472243", "sample_b_id": "codenet_s966660853", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s295472243", "source_b_id": "codenet_s966660853", "problem_a_id": "p02619", "problem_b_id": "p02776", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_76ab88ef01a1f07a182ec09505acc490b4f53f8127013f26eb8c0bf9851396bc", "sample_a_id": "codenet_s295472243", "sample_b_id": "codenet_s350804296", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s295472243", "source_b_id": "codenet_s350804296", "problem_a_id": "p02619", "problem_b_id": "p00899", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_0448a9e1d6e2e507a68ab61d48c5e87e4851c5c4f938ebf78f781741bb51aa7d", "sample_a_id": "codenet_s080797756", "sample_b_id": "codenet_s295472243", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s080797756", "source_b_id": "codenet_s295472243", "problem_a_id": "p00312", "problem_b_id": "p02619", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_179cea912f3e694d6e4296714a269ab6b3894d39c3634918aed402c474bf01d6", "sample_a_id": "codenet_s295472243", "sample_b_id": "codenet_s771659151", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s295472243", "source_b_id": "codenet_s771659151", "problem_a_id": "p02619", "problem_b_id": "p03107", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_b3f678ebf5a5e136ff2ba4cb6fa47ab05bd2a6cd6b8048a6f622439f31018fc0", "sample_a_id": "codenet_s350804296", "sample_b_id": "codenet_s771659151", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s350804296", "source_b_id": "codenet_s771659151", "problem_a_id": "p00899", "problem_b_id": "p03107", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_bbaca7f482c814c34fb73d5cc2732f99ce2271215b1169ee15a7305f04ac582d", "sample_a_id": "codenet_s080797756", "sample_b_id": "codenet_s771659151", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s080797756", "source_b_id": "codenet_s771659151", "problem_a_id": "p00312", "problem_b_id": "p03107", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_12fdb644055b6ff39c78d1c2628c7557ffe7ce5de119f676a02758953cd91581", "sample_a_id": "codenet_s350804296", "sample_b_id": "codenet_s966660853", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s350804296", "source_b_id": "codenet_s966660853", "problem_a_id": "p00899", "problem_b_id": "p02776", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_ac0092983d9d6e8d7633f540a9a88acba042e3e3ef38981e8bbb3875f3456b8e", "sample_a_id": "codenet_s350804296", "sample_b_id": "codenet_s438444104", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s350804296", "source_b_id": "codenet_s438444104", "problem_a_id": "p00899", "problem_b_id": "p01993", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_2d902129b996399267e7bcb70816acc3de922977ef9a10db05d5fc84db1139df", "sample_a_id": "codenet_s438444104", "sample_b_id": "codenet_s966660853", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s438444104", "source_b_id": "codenet_s966660853", "problem_a_id": "p01993", "problem_b_id": "p02776", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_0368bcce4e6ec266502b06451e207c1d209d011f03eaa028de79f23863b6be7b", "sample_a_id": "codenet_s966660853", "sample_b_id": "codenet_s970192396", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s966660853", "source_b_id": "codenet_s970192396", "problem_a_id": "p02776", "problem_b_id": "p02448", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_7a74877e594b0662f41c0f8cd93e56b9a52b7e62cbba19fa6b361769289ae57b", "sample_a_id": "codenet_s350804296", "sample_b_id": "codenet_s970192396", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s350804296", "source_b_id": "codenet_s970192396", "problem_a_id": "p00899", "problem_b_id": "p02448", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_dd07cece913f0ab8821c37de795c34c65f341cb2e4f4c00f11e33707578409fa", "sample_a_id": "codenet_s080797756", "sample_b_id": "codenet_s970192396", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s080797756", "source_b_id": "codenet_s970192396", "problem_a_id": "p00312", "problem_b_id": "p02448", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_d1c246bb78940880b8a4c6c2f1c293f77463f32985ad1b86ea9cd0a2ca2c4f03", "sample_a_id": "codenet_s295472243", "sample_b_id": "codenet_s794904607", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s295472243", "source_b_id": "codenet_s794904607", "problem_a_id": "p02619", "problem_b_id": "p03103", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_8c0a5adb72a8f5eb748bb7caf9f5407d5b3010ea6d283486236b782c4a04cab4", "sample_a_id": "codenet_s350804296", "sample_b_id": "codenet_s794904607", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s350804296", "source_b_id": "codenet_s794904607", "problem_a_id": "p00899", "problem_b_id": "p03103", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_d5c763260089e7c3ada78be15e5287b9c84c86b643afb79a67f7d0627d95fba5", "sample_a_id": "codenet_s080797756", "sample_b_id": "codenet_s794904607", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s080797756", "source_b_id": "codenet_s794904607", "problem_a_id": "p00312", "problem_b_id": "p03103", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_cca6f91e194e7f89f327cea4d512d205e842dbf80d517684e53e825c3db36b8f", "sample_a_id": "codenet_s295472243", "sample_b_id": "codenet_s757445145", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s295472243", "source_b_id": "codenet_s757445145", "problem_a_id": "p02619", "problem_b_id": "p03221", "generation_method": "cross_problem_sampling", "created_seed": 42},
+      {"pair_id": "pair_13a2740e060a7aeff61e423b6500bf1ec2b4841ab806c053c284852848d27768", "sample_a_id": "codenet_s350804296", "sample_b_id": "codenet_s757445145", "label": 0, "pair_type": "negative", "split": "train", "source_a_id": "codenet_s350804296", "source_b_id": "codenet_s757445145", "problem_a_id": "p00899", "problem_b_id": "p03221", "generation_method": "cross_problem_sampling", "created_seed": 42}
+    ]
+  },
+  "selection_manifest": {
+    "file": "selection_manifest.csv",
+    "row_count": 12,
+    "fields": ["sample_id", "problem_id", "language", "source_path", "split", "selection_seed", "batch"],
+    "evidence": "12 samples from selection_manifest.csv; all split=train, all selection_seed=42, all batch=batch1",
+    "samples": [
+      {"sample_id": "codenet_s551934034", "problem_id": "p00040", "language": "C", "source_path": "C/p00040/s551934034.c", "split": "train", "selection_seed": 42, "batch": "batch1"},
+      {"sample_id": "codenet_s736704340", "problem_id": "p00045", "language": "C", "source_path": "C/p00045/s736704340.c", "split": "train", "selection_seed": 42, "batch": "batch1"},
+      {"sample_id": "codenet_s080797756", "problem_id": "p00312", "language": "C", "source_path": "C/p00312/s080797756.c", "split": "train", "selection_seed": 42, "batch": "batch1"},
+      {"sample_id": "codenet_s351133600", "problem_id": "p02525", "language": "C", "source_path": "C/p02525/s351133600.c", "split": "train", "selection_seed": 42, "batch": "batch1"},
+      {"sample_id": "codenet_s295472243", "problem_id": "p02619", "language": "C", "source_path": "C/p02619/s295472243.c", "split": "train", "selection_seed": 42, "batch": "batch1"},
+      {"sample_id": "codenet_s771659151", "problem_id": "p03107", "language": "C", "source_path": "C/p03107/s771659151.c", "split": "train", "selection_seed": 42, "batch": "batch1"},
+      {"sample_id": "codenet_s350804296", "problem_id": "p00899", "language": "CPP", "source_path": "CPP/p00899/s350804296.cpp", "split": "train", "selection_seed": 42, "batch": "batch1"},
+      {"sample_id": "codenet_s438444104", "problem_id": "p01993", "language": "CPP", "source_path": "CPP/p01993/s438444104.cpp", "split": "train", "selection_seed": 42, "batch": "batch1"},
+      {"sample_id": "codenet_s970192396", "problem_id": "p02448", "language": "CPP", "source_path": "CPP/p02448/s970192396.cpp", "split": "train", "selection_seed": 42, "batch": "batch1"},
+      {"sample_id": "codenet_s966660853", "problem_id": "p02776", "language": "CPP", "source_path": "CPP/p02776/s966660853.cpp", "split": "train", "selection_seed": 42, "batch": "batch1"},
+      {"sample_id": "codenet_s794904607", "problem_id": "p03103", "language": "CPP", "source_path": "CPP/p03103/s794904607.cpp", "split": "train", "selection_seed": 42, "batch": "batch1"},
+      {"sample_id": "codenet_s757445145", "problem_id": "p03221", "language": "CPP", "source_path": "CPP/p03221/s757445145.cpp", "split": "train", "selection_seed": 42, "batch": "batch1"}
+    ]
+  },
+  "variant_files_artifacts": {
+    "total_variant_files": 11,
+    "C_language": 6,
+    "CPP_language": 5,
+    "evidence": "11 variant source files with individual SHA-256 hashes and sizes from freeze record artifact list",
+    "files": [
+      {"path": "variants/C/p00040/codenet_s551934034_v001.c", "size_bytes": 588, "sha256": "92258c75ed8bff1ae0e1c3b90f77e9583d563d80268b497804f5e56a4894c532"},
+      {"path": "variants/C/p00040/codenet_s551934034_v002.c", "size_bytes": 576, "sha256": "b5fe778c1d3c157514a5f7e356f5519b6ca64598d67e503ae892c5e8635ec25e"},
+      {"path": "variants/C/p00312/codenet_s080797756_v001.c", "size_bytes": 151, "sha256": "d3c5d6d60914ea4861ee62b2b10915d91af6244da1ceb9a8cb590c06b45c12dc"},
+      {"path": "variants/C/p02525/codenet_s351133600_v001.c", "size_bytes": 423, "sha256": "bb317cc29ff8010e6dbba5ea771a5456c5bf66b0ea7a08fce52f5f1dfe636320"},
+      {"path": "variants/C/p02619/codenet_s295472243_v001.c", "size_bytes": 597, "sha256": "0005898c09e8e5b25a3a5a178e7b14951ef474af6052f013ef8777e8da8bc5b8"},
+      {"path": "variants/C/p03107/codenet_s771659151_v001.c", "size_bytes": 1397, "sha256": "9acfcfed8b1291355cede6fce73bf0e2e920d3904e17526f98380a4e4a98b468"},
+      {"path": "variants/CPP/p00899/codenet_s350804296_v001.cpp", "size_bytes": 2090, "sha256": "b46fb338473aa29a6d011c1874c554c56cade5591f12440c0320c306e8d8829f"},
+      {"path": "variants/CPP/p01993/codenet_s438444104_v001.cpp", "size_bytes": 4081, "sha256": "88440407f26a88c7c182e652b0b7528040aa57863cb1ba032f3a95fb09375a7d"},
+      {"path": "variants/CPP/p02448/codenet_s970192396_v001.cpp", "size_bytes": 1355, "sha256": "c26c8a16e4166c6256b491f691d4050ca2a25409ca87877ea5c8162abad9dd72"},
+      {"path": "variants/CPP/p02776/codenet_s966660853_v001.cpp", "size_bytes": 3436, "sha256": "59cb7da970c43d3bc7dd48d53f6ecce830b1a43b6c70506199bf004f96d4bfcd"},
+      {"path": "variants/CPP/p03221/codenet_s757445145_v001.cpp", "size_bytes": 2580, "sha256": "ed24cd02a19b629cf3bb7ff823060efdb28f3f1797d880eadaa47cfae1e33df3"}
+    ]
+  },
+  "split_and_pair_analysis": {
+    "split_distribution": {"train": 41, "validation": 0, "test": 0},
+    "all_pairs_in_train": true,
+    "variant_acceptance": {"total_target": 24, "total_accepted": 11, "acceptance_rate": 0.12941176470588237},
+    "rejection_breakdown": {"NO_CHANGE": 63, "DUPLICATE_CONTENT": 7, "VALIDATION_FAIL": 4},
+    "sample_statuses": {
+      "codenet_s551934034": {"status": "COMPLETED", "accepted_variants": 2, "target_variants": 2},
+      "codenet_s736704340": {"status": "FAILED", "accepted_variants": 0, "target_variants": 2},
+      "codenet_s080797756": {"status": "PARTIAL", "accepted_variants": 1, "target_variants": 2},
+      "codenet_s351133600": {"status": "PARTIAL", "accepted_variants": 1, "target_variants": 2},
+      "codenet_s295472243": {"status": "PARTIAL", "accepted_variants": 1, "target_variants": 2},
+      "codenet_s771659151": {"status": "PARTIAL", "accepted_variants": 1, "target_variants": 2},
+      "codenet_s350804296": {"status": "PARTIAL", "accepted_variants": 1, "target_variants": 2},
+      "codenet_s438444104": {"status": "PARTIAL", "accepted_variants": 1, "target_variants": 2},
+      "codenet_s970192396": {"status": "PARTIAL", "accepted_variants": 1, "target_variants": 2},
+      "codenet_s966660853": {"status": "PARTIAL", "accepted_variants": 1, "target_variants": 2},
+      "codenet_s794904607": {"status": "PARTIAL", "accepted_variants": 1, "target_variants": 2},
+      "codenet_s757445145": {"status": "PARTIAL", "accepted_variants": 1, "target_variants": 2}
+    }
+  },
+  "id_lineage": {
+    "sample_id_format": "codenet_s{number}",
+    "variant_id_format": "codenet_s{number}_v{XXX}",
+    "problem_id_format": "p{number}",
+    "pair_id_format": "pair_{hash}",
+    "lineage": "selection_manifest.sample_id -> variant_registry.original_sample_id -> variant_registry.variant_id -> variant_files (relative_path + SHA-256) -> positive_pairs/negative_pairs (sample_a_id/sample_b_id)",
+    "original_sample_id": "Base sample ID from selection manifest; maps to variant_registry.original_sample_id",
+    "source_id": "Derived from relative_path and problem_id; SHA-256 stored in variant_registry source_sha256/variant_sha256",
+    "unique_ids": "41 unique pair IDs (11 positive + 30 negative)"
+  },
+  "language_distribution": {
+    "original_samples": {"C": 6, "CPP": 6},
+    "accepted_variants": {"C": 6, "CPP": 5},
+    "variant_files": {"C": 6, "CPP": 5}
+  },
+  "transformation_types": {
+    "types_observed": ["whitespace", "formatting", "comments"],
+    "counts": {"whitespace": 4, "formatting": 3, "comments": 4}
+  },
+  "metadata_gaps_and_anomalies": [
+    "All 41 pairs assigned to train split only - no validation or test pairs",
+    "Negative endpoint degree imbalance",
+    "Only 11/24 variants accepted (acceptance rate ~12.9%)",
+    "63 NO_CHANGE rejections suggest transformation pipeline produces mostly no-change outputs",
+    "7 DUPLICATE_CONTENT rejections indicate generated variants byte-identical to original",
+    "4 VALIDATION_FAIL rejections (syntax errors)",
+    "One C source fails strict compile due to missing math.h declaration for floor",
+    "One original C sample (s736704340, p00045) has 0/2 variants accepted - FAILED status",
+    "No split information beyond 'train' in pair metadata",
+    "Negative pairs use cross-problem sampling but no explicit negative sampling strategy documented"
+  ],
+  "compatibility_risks": [
+    "Downstream systems expecting train/val/test split distribution will not find validation/test pairs",
+    "External pipelines expecting pair_id must use the pair_{hash} format from pair metadata",
+    "Models treating each sample_id as independent may overcount equivalent code",
+    "SHA-256 integrity verification required for artifact hash snapshot validation",
+    "Variant acceptance rate ~12.9% indicates high rejection rate in generation pipeline"
+  ]
+}

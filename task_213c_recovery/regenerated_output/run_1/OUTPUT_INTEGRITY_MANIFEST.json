@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "run_directory": "D:\\University\\NCKH\\fullstack\\CodeSimilarityResearch\\task_213c_recovery\\regenerated_output\\run_1",
+  "generated_at": "2026-12-04T06:17:03Z",
+  "files": {
+    "variant_manifest": {
+      "path": "D:\\University\\NCKH\\fullstack\\CodeSimilarityResearch\\task_213c_recovery\\regenerated_output\\run_1\\VARIANT_MANIFEST.csv",
+      "size_bytes": 3250,
+      "sha256": "08d713dc36f75e42a4a5444f108e1e4e53fa0c3e0bf7acc9ad6addc75aa621f2"
+    },
+    "attempt_log": {
+      "path": "D:\\University\\NCKH\\fullstack\\CodeSimilarityResearch\\task_213c_recovery\\regenerated_output\\run_1\\TRANSFORMATION_ATTEMPT_LOG.csv",
+      "size_bytes": 22090,
+      "sha256": "9de236f911aba8eb2a528f8be42600fcbbb98bdd5e8be782bc8423331a24c070"
+    },
+    "distribution": {
+      "path": "D:\\University\\NCKH\\fullstack\\CodeSimilarityResearch\\task_213c_recovery\\regenerated_output\\run_1\\TRANSFORMATION_DISTRIBUTION.json",
+      "size_bytes": 550,
+      "sha256": "23912f6e363dc38b9453952bd79986281fd75c79a40ddc6eb3e14137aa96ae51"
+    },
+    "lineage_audit": {
+      "path": "D:\\University\\NCKH\\fullstack\\CodeSimilarityResearch\\task_213c_recovery\\regenerated_output\\run_1\\VARIANT_LINEAGE_AUDIT.csv",
+      "size_bytes": 3358,
+      "sha256": "968148e2b978e72f6476ea5989c60f49a5bb659a1a7ac4b6173d396ac143b364"
+    },
+    "hash_audit": {
+      "path": "D:\\University\\NCKH\\fullstack\\CodeSimilarityResearch\\task_213c_recovery\\regenerated_output\\run_1\\VARIANT_HASH_AUDIT.csv",
+      "size_bytes": 2639,
+      "sha256": "443636908776b886bde28524686df693704ffe2a4fb2d31c03fed3d80ae9c825"
+    },
+    "duplicate_audit": {
+      "path": "D:\\University\\NCKH\\fullstack\\CodeSimilarityResearch\\task_213c_recovery\\regenerated_output\\run_1\\DUPLICATE_VARIANT_AUDIT.csv",
+      "size_bytes": 76,
+      "sha256": "8e2513b6d38b793c6f9b873552e52dc0b2ae45ff9a625bcaec02475a17e97892"
+    },
+    "unchanged_audit": {
+      "path": "D:\\University\\NCKH\\fullstack\\CodeSimilarityResearch\\task_213c_recovery\\regenerated_output\\run_1\\UNCHANGED_VARIANT_AUDIT.csv",
+      "size_bytes": 123,
+      "sha256": "993dd97347d2033937540a398bc0d90daed7c116550b865a00addaecf212d9ea"
+    },
+    "syntax_report": {
+      "path": "D:\\University\\NCKH\\fullstack\\CodeSimilarityResearch\\task_213c_recovery\\regenerated_output\\run_1\\SYNTAX_VALIDATION_REPORT.csv",
+      "size_bytes": 1621,
+      "sha256": "fc1f272b2e19e2ac253a2ac50c98accf27bd13773dc8b94373f77e0536a0da94"
+    }
+  }
+}

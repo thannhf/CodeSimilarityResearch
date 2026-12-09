@@ -1,0 +1,21 @@
+total 6457
+drwxr-xr-x 1 Thinkbook 14 197121       0 Dec  4 20:01 .
+drwxr-xr-x 1 Thinkbook 14 197121       0 Dec  4 20:08 ..
+-rw-r--r-- 1 Thinkbook 14 197121     185 Dec  4 19:59 EXCLUDED_RECORDS.csv
+-rw-r--r-- 1 Thinkbook 14 197121     735 Dec  4 19:58 GROUP_ISOLATION_AUDIT.csv
+-rw-r--r-- 1 Thinkbook 14 197121    1839 Dec  4 20:01 INPUT_PROVENANCE_MANIFEST.json
+-rw-r--r-- 1 Thinkbook 14 197121    3383 Dec  4 20:01 OUTPUT_INTEGRITY_MANIFEST.json
+-rw-r--r-- 1 Thinkbook 14 197121    1434 Dec  4 20:00 REPRODUCIBILITY_REPORT.md
+-rw-r--r-- 1 Thinkbook 14 197121    3778 Dec  4 19:58 SPLIT_COUNTS_REPORT.md
+-rw-r--r-- 1 Thinkbook 14 197121     790 Dec  4 19:58 SPLIT_LEAKAGE_AUDIT.csv
+-rw-r--r-- 1 Thinkbook 14 197121    4525 Dec  4 19:56 SPLIT_METADATA.json
+-rw-r--r-- 1 Thinkbook 14 197121    1719 Dec  4 19:59 SPLIT_RECONCILIATION.json
+-rw-r--r-- 1 Thinkbook 14 197121    3377 Dec  4 20:00 TASK_214B_FINAL_REPORT.md
+-rw-r--r-- 1 Thinkbook 14 197121     351 Dec  4 19:59 UNRESOLVED_RECORDS.csv
+-rw-r--r-- 1 Thinkbook 14 197121     476 Dec  4 19:55 generate_metadata.py
+-rw-r--r-- 1 Thinkbook 14 197121     111 Dec  4 19:55 test_pairs.csv
+-rw-r--r-- 1 Thinkbook 14 197121  643888 Dec  4 19:55 test_samples.csv
+-rw-r--r-- 1 Thinkbook 14 197121    6069 Dec  4 19:55 train_pairs.csv
+-rw-r--r-- 1 Thinkbook 14 197121 5195313 Dec  4 19:55 train_samples.csv
+-rw-r--r-- 1 Thinkbook 14 197121     111 Dec  4 19:55 validation_pairs.csv
+-rw-r--r-- 1 Thinkbook 14 197121  675193 Dec  4 19:55 validation_samples.csv

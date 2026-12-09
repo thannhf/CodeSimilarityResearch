@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0.0",
+  "generation_timestamp": "2026-12-04T13:01:16.620709+00:00",
+  "export_directory": "task_214b_output/",
+  "output_artifact_manifest": [
+    {
+      "file": "train_samples.csv",
+      "record_count": 23,
+      "field_count": 10,
+      "description": "Train split samples",
+      "file_hash": "eade1a38f8e6b76f817cdc77e114700ea9249aab06f3aa890065094bdef188ab"
+    },
+    {
+      "file": "validation_samples.csv",
+      "record_count": 5200,
+      "field_count": 10,
+      "description": "Validation split samples",
+      "file_hash": "4dc61802a110bf615941fe577bfd0ab26f9074a81f919f317496aa6e0020c9bc"
+    },
+    {
+      "file": "test_samples.csv",
+      "record_count": 5200,
+      "field_count": 10,
+      "description": "Test split samples",
+      "file_hash": "03c45c29b82e53e78fc7c9be4118bc93dcdd8331112452263505fb31682b8faf"
+    },
+    {
+      "file": "train_pairs.csv",
+      "record_count": 41,
+      "field_count": 11,
+      "description": "Train pairs",
+      "file_hash": "d03473b85938ffd61faf6ca01e203dc734bd3141d913bae28d536a64bc1c2507"
+    },
+    {
+      "file": "validation_pairs.csv",
+      "record_count": 0,
+      "field_count": 11,
+      "description": "Validation pairs (CodeNet train-only)"
+    },
+    {
+      "file": "test_pairs.csv",
+      "record_count": 0,
+      "field_count": 11,
+      "description": "Test pairs (CodeNet train-only)"
+    },
+    {
+      "file": "SPLIT_METADATA.json",
+      "record_count": 1,
+      "field_count": null,
+      "description": "Split metadata",
+      "file_hash": "2dcf28eda85ea331f6582342983269b597e64bb96481e4bfca9cc309e23211d4"
+    },
+    {
+      "file": "SPLIT_COUNTS_REPORT.md",
+      "record_count": 1,
+      "field_count": null,
+      "description": "Split counts report",
+      "file_hash": "b55de243eb9dd20be7464b515e81e75f12835064598192ddd4fe580438205403"
+    },
+    {
+      "file": "GROUP_ISOLATION_AUDIT.csv",
+      "record_count": 14,
+      "field_count": 3,
+      "description": "Group isolation audit",
+      "file_hash": "5e5e19d32079efed6ca26ec95c6626c887b378b9b17799a51eca03beedabf8f0"
+    },
+    {
+      "file": "SPLIT_LEAKAGE_AUDIT.csv",
+      "record_count": 9,
+      "field_count": 4,
+      "description": "Split leakage audit",
+      "file_hash": "afacc4c9d17f5299bb55499f7673a4add35fec10d22c3b23a3c1e3e114304336"
+    },
+    {
+      "file": "SPLIT_RECONCILIATION.json",
+      "record_count": 1,
+      "field_count": null,
+      "description": "Split reconciliation",
+      "file_hash": "fe1948af57c24d219a575b8e9c94441a5f0e3bcbe7132d5c79f8811aca662949"
+    },
+    {
+      "file": "EXCLUDED_RECORDS.csv",
+      "record_count": 1,
+      "field_count": 7,
+      "description": "Excluded records",
+      "file_hash": "2d01e6d773b4444e0cf8edbbe0539629e496e82955b46bb5198628bc48dfb248"
+    },
+    {
+      "file": "UNRESOLVED_RECORDS.csv",
+      "record_count": 3,
+      "field_count": 3,
+      "description": "Unresolved records",
+      "file_hash": "6220288f78f149f5e4b31c106c6418a4c553ad617545788040aa120181506292"
+    },
+    {
+      "file": "INPUT_PROVENANCE_MANIFEST.json",
+      "record_count": 1,
+      "field_count": null,
+      "description": "Input provenance manifest",
+      "file_hash": "25f23dfc2f33b3dce7f3f91cb522fdc8f48260aacb1ea994fa45f83715499743"
+    }
+  ]
+}

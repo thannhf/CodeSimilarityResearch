@@ -1,0 +1,43 @@
+{
+  "train": {
+    "sample_count": 41623,
+    "sample_percentage": 80.00884224285412,
+    "pair_count": 0,
+    "pair_percentage": 0.0,
+    "dataset_breakdown": {
+      "poj104": 41600,
+      "codenet": 23
+    },
+    "language_breakdown": {
+      "cpp": 41600,
+      "C": 12,
+      "CPP": 11
+    }
+  },
+  "validation": {
+    "sample_count": 5200,
+    "sample_percentage": 9.995578878572939,
+    "pair_count": 0,
+    "pair_percentage": 0.0,
+    "dataset_breakdown": {
+      "poj104": 5200,
+      "codenet": 0
+    },
+    "language_breakdown": {
+      "cpp": 5200
+    }
+  },
+  "test": {
+    "sample_count": 5200,
+    "sample_percentage": 9.995578878572939,
+    "pair_count": 0,
+    "pair_percentage": 0.0,
+    "dataset_breakdown": {
+      "poj104": 5200,
+      "codenet": 0
+    },
+    "language_breakdown": {
+      "cpp": 5200
+    }
+  }
+}

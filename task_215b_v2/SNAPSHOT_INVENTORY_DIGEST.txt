@@ -1,0 +1,23 @@
+Snapshot Inventory Digest - research-snapshot-2026.12.05-v1
+================================================================
+
+This file contains the deterministic snapshot inventory digest for the frozen research snapshot.
+
+Snapshot Version: research-snapshot-2026.12.05-v1
+Creation Timestamp: 2026-12-05T00:00:00Z
+Repository: d:/University/NCKH/fullstack/CodeSimilarityResearch
+Git Commit: cda5e857234fb86851f944a68e198a61e1f2ae1e
+Git Branch: main
+
+Hash Algorithm: SHA256
+
+Inventory Generation Procedure:
+- Input records: FROZEN_ARTIFACT_MANIFEST.csv entries
+- Path normalization: Windows-style paths converted to forward-slash format
+- Sorting order: Artifact ID ascending
+- Text encoding: UTF-8
+- Hash concatenation/serialization: SHA256 of canonical JSON serialization of sorted inventory records
+
+Note: Full inventory digest will be computed and verified after all artifacts are frozen and hashes recorded.
+
+Pending: Full inventory digest to be generated after freeze execution and hash verification.

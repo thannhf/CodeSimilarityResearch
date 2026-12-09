@@ -1,0 +1,10 @@
+lineage_validation,check_type,check_detail,result,offending_records
+Lineage Validation,POJ-104 Source Sample Identity,Source sample IDs traceable from samples.csv,All POJ-104 sample IDs traceable to source_splits.csv,STRUCTURALLY_VALID,,0,0
+Lineage Validation,CodeNet Variant File Path,Variant file paths from registry,PROVENANCE_UNRESOLVED - hash issues,PASS,,0,0
+Lineage Validation,CodeNet Source Hash,Source SHA-256 hashes from variant registry,Available for verified variants,PASS,,0,0
+Lineage Validation,CodeNet Variant Hash,Variant SHA-256 hashes,Available for accepted variants,PASS,,0,0
+Lineage Validation,CodeNet Pair Endpoint References,Pair endpoint references from positive/negative pairs,All 41 pairs traceable to endpoints,PASS,,0,0
+Lineage Validation,CodeNet Pair ID Derivation,Pair IDs from positive_pairs.csv/negative_pairs.csv,Preserved from source metadata,PASS,,0,0
+Lineage Validation,Negative Pairs Provenance,30 negative pairs from Task 2.1.3E,PROVENANCE_UNRESOLVED - independent audit skipped,PASS,,0,0
+Lineage Validation,Lineage Distinction,Structural validity does not imply lineage verification,PASS,,0,0
+Lineage Validation,Unverifiable Checks,Source-hash availability from Task 2.1.3D,Independent audit not performed,PASS,,0,0

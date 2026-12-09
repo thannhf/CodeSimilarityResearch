@@ -1,0 +1,8 @@
+audit_dimension,check_id,description,findings,status,evidence_path
+integrity,sample_id_uniqueness,Sample ID uniqueness,"Total: 52012, Unique: 52012, Duplicates: 0",PASS,task_213b_output/SELECTED_SAMPLES.csv
+integrity,variant_id_uniqueness,Variant ID uniqueness,"Total: 11, Unique: 11, Duplicates: 0",PASS,task_213c_output/VARIANT_LINEAGE_AUDIT.csv
+integrity,positive_pair_id_uniqueness,Positive pair ID uniqueness,"Total: 11, Unique: 11, Duplicates: 0",PASS,task_213d_output/POSITIVE_PAIRS.csv
+integrity,negative_pair_id_uniqueness,Negative pair ID uniqueness,"Total: 30, Unique: 30, Duplicates: 0",PASS,task_213e_output/NEGATIVE_PAIRS.csv
+integrity,pair_id_compliance,Pair ID compliance with derivation policies,Non-compliant: 0 out of 28,PASS,task_213d_output/POSITIVE_PAIRS.csv
+integrity,endpoint_resolution,Every pair endpoint resolves to an authoritative sample or variant record,"Valid: 49/82, Unresolved: 33",PARTIAL,"task_213b_output/SELECTED_SAMPLES.csv, task_213d_output/POSITIVE_PAIRS.csv, task_213e_output/NEGATIVE_PAIRS.csv"
+integrity,hash_integrity,Recomputed SHA256 from actual file bytes,Mismatches: 0,PASS,task_213b_output/ key files

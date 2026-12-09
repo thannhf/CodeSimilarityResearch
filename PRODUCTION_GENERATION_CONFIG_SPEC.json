@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Machine-readable configuration specification for production data generation",
+  "required_parameters": [
+    {
+      "name": "seed",
+      "type": "integer",
+      "description": "Top-level random seed for deterministic generation",
+      "default": 42
+    },
+    {
+      "name": "target_proportions",
+      "type": "object",
+      "description": "Per-dataset split proportions",
+      "default": {
+        "poj104": {
+          "train": 0.8,
+          "validation": 0.1,
+          "test": 0.1
+        }
+      }
+    },
+    {
+      "name": "algorithm",
+      "type": "string",
+      "description": "Generation algorithm version",
+      "default": "v1.0.0"
+    },
+    {
+      "name": "max_variants_per_original",
+      "type": "integer",
+      "description": "Maximum accepted variants per original sample",
+      "default": 2
+    },
+    {
+      "name": "max_retries",
+      "type": "integer",
+      "description": "Maximum retry attempts per item",
+      "default": 5
+    },
+    {
+      "name": "max_samples_per_batch",
+      "type": "integer",
+      "description": "Maximum samples per batch processing cycle",
+      "default": 5200
+    },
+    {
+      "name": "max_variants_per_batch",
+      "type": "integer",
+      "description": "Maximum variants per batch",
+      "default": 11
+    },
+    {
+      "name": "max_positive_pairs_per_batch",
+      "type": "integer",
+      "description": "Maximum positive pairs per batch",
+      "default": 11
+    },
+    {
+      "name": "max_negative_pairs_per_batch",
+      "type": "integer",
+      "description": "Maximum negative pairs per batch",
+      "default": 30
+    },
+    {
+      "name": "max_processing_time_per_batch",
+      "type": "number",
+      "description": "Maximum wall time per batch in minutes",
+      "default": 60
+    },
+    {
+      "name": "memory_limit_per_batch_mb",
+      "type": "integer",
+      "description": "Soft memory limit per batch in MB",
+      "default": 512
+    },
+    {
+      "name": "configuration_fingerprint",
+      "type": "string",
+      "description": "Hash binding output to specific configuration",
+      "default": "seed:42;target_proportions:...;algorithm:v1.0.0"
+    }
+  ],
+  "optional_parameters": [
+    {
+      "name": "batch_name_prefix",
+      "type": "string",
+      "description": "Prefix for batch naming",
+      "default": "batch"
+    },
+    {
+      "name": "checkpoint_interval",
+      "type": "integer",
+      "description": "Checkpoint frequency (samples processed between checkpoints)",
+      "default": 10
+    },
+    {
+      "name": "retry_backoff",
+      "type": "boolean",
+      "description": "Whether to use exponential backoff between retries",
+      "default": false
+    }
+  ],
+  "enumerated_values": {
+    "algorithm": [
+      "v1.0.0"
+    ]
+  },
+  "approval_required": [
+    "Pair ID derivation for POJ-104 (unresolved: must not be fabricated)",
+    "Cross-dataset pair construction (prohibited under Strategy B)",
+    "Language case normalization policy (cpp \u2192 CPP: case-based, not semantic)",
+    "Positive pair quotas for POJ-104 (unresolved: depends on research objective)",
+    "Negative pair class balance targets for POJ-104 (unresolved)"
+  ]
+}

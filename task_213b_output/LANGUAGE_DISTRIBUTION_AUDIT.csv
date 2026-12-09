@@ -1,0 +1,9 @@
+population,raw_language_value,normalized_language_value,count_raw,count_normalized,percentage_raw,percentage_normalized
+eligible_source,cpp,cpp,52000,52000,99.98,99.98
+eligible_source,C,c,6,6,0.01,0.01
+eligible_source,CPP,cpp,6,6,0.01,0.01
+selected_samples,cpp,cpp,52000,52000,99.98,99.98
+selected_samples,C,c,6,6,0.01,0.01
+selected_samples,CPP,cpp,6,6,0.01,0.01
+rejected_samples,invalid_utf8,invalid_utf8,1200,1200,2.31,2.31
+rejected_samples,duplicate_content,duplicate_content,10,10,0.02,0.02

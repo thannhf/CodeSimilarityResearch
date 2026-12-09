@@ -2293,9 +2293,7 @@ The pipeline must:
 - Preserve intermediate artifacts for auditing.
 - Produce a final dataset and pipeline run report.
 
-This checkpoint focuses exclusively on pipeline integration and orchestration design.
-
-It does not implement the pipeline or modify the algorithms defined in previous checkpoints.
+This part defines the pipeline integration and orchestration design. Its production implementation is documented in Section 12 and reuses the generators, validators, persistence layer, and artifact contracts defined elsewhere.
 
 ---
 
@@ -2392,6 +2390,19 @@ Defines the conditions under which a stage is considered unsuccessful.
 
 A failed stage must not be treated as a successful stage merely because some intermediate files were created.
 
+#### 5.5 Pair Pipeline Stage Contracts
+
+| Stage | Required input | Output and acceptance contract |
+|---|---|---|
+| Pair generation | Canonical endpoint metadata with explicit language, split, problem, and lineage; negative generation also requires its screening and duplicate-group context. | `PairRecord` values. Positive pairs contain one original and its variant with shared lineage, language, and split. Negative pairs contain originals from different problems and lineages with matching language and split. |
+| Cross-validation | Candidate pairs plus canonical sample metadata; variant, screening, and duplicate-group records where the semantic rules require them. | A structured `PairValidationReport`. Any schema, reference, semantic, integrity, or language error rejects the affected pair. |
+| Candidate partition | `PairRecord` candidates with valid split values. | `PairCandidatePartition`; each pair is in its declared split, counts match contents, and pair IDs and sample pairs are unique. |
+| Selection | A valid candidate partition and quotas covering train, validation, and test. | `PairSelectionResult` and selection report; selected records must be candidates, unique, and within quotas, with counts matching the selected records. |
+| Final validation | The actual final pair sequence and canonical metadata for all referenced originals and variants; include the `PairSelectionResult` when produced. | `FinalDatasetValidationReport`; schema, labels, canonical language, endpoint references, lineage, problem-level split isolation, and (when supplied) final-versus-selected identity must pass before export. Missing canonical metadata fails closed. |
+| Export | The final pair sequence and a passing validation report (or warnings explicitly allowed). | CSV persisted and verified by `SafePersistence`; failed validation, unresolved commits, and failed verification prohibit successful export. |
+
+These contracts apply to the final selected records, not only to candidate or intermediate records. Pair model and stage result constructors enforce structural invariants; final validation repeats reference-dependent checks against canonical metadata.
+
 ---
 
 ### 6. Failure Handling Strategy
@@ -2440,14 +2451,13 @@ Each run must record:
 
 #### 7.2 Run Status
 
-The pipeline uses the following run states:
+The production pipeline uses the following run states:
 
 | Status | Description |
 |---|---|
-| `PENDING` | Run initialized but not started |
-| `RUNNING` | Pipeline stages are executing |
-| `COMPLETED` | All required stages completed successfully and final artifacts passed validation |
-| `FAILED` | Pipeline terminated due to a critical failure |
+| `SUCCESS` | All required stages completed successfully and final artifacts passed validation |
+| `PARTIAL` | The pipeline completed with a reported shortfall; it is not full success |
+| `FAILED` | A required stage failed, validation failed, or finalization was not verified |
 
 A run must not be marked `COMPLETED` if required stages failed, final validation failed, or final artifacts were not successfully produced.
 
@@ -2595,6 +2605,26 @@ The complete pipeline follows this workflow:
 12. Mark the run as completed only if all required stages succeed.
 
 If a critical stage fails, the pipeline must stop the dependent stages and mark the run as failed.
+
+### 12. Production E2E Orchestrator
+
+The production entrypoint is `src.data.e2e_pipeline_orchestrator`. Run it with:
+
+```powershell
+python -m src.data.e2e_pipeline_orchestrator --config config/pair_generation_config.json
+```
+
+It executes the verified artifact chain in this order:
+
+`source_split → sample_loading → variant_generation → pair_generation → pair_assembly → selection → validation → export → manifest`
+
+Each downstream stage verifies its registered predecessor artifacts before processing. A failed stage stops dependent execution; export requires a passing validation report. The current unified configuration is fail-closed and disallows validation warnings. The pipeline report records actual stage status, duration, counts, errors, and artifact references. Failed-run reports use a run-specific filename so they cannot overwrite a previously registered release report.
+
+At startup, the orchestrator invokes SafePersistence journal recovery for its output directories before any stage writer runs. Any corrupt journal, failed recovery, or unresolved transaction blocks the run. Completed stages are resumed only after their checkpoint, input/output identities, provenance, schemas, and live hashes verify. Orphan outputs without a checkpoint are preserved and cause a fail-closed error.
+
+The deterministic release manifest records the dataset and schema versions, config fingerprint and seed, stage counts and artifact references, input/output SHA-256 values, and the validation report fingerprint. Its release state is `READY`, `PARTIAL`, or `FAILED`; `READY` is allowed only when all required stages succeed, validation is `PASS`, the exported bytes match the validation fingerprint, and recovery/integrity checks are clear. A failed run before a validated export records `release_state: FAILED` in its run report and does not issue a releasable dataset manifest.
+
+The pipeline run status remains `SUCCESS`, `PARTIAL`, or `FAILED`. `PARTIAL` records completed work with a quota, variant, or durability shortfall and is not reported as full success. E2E tests use isolated temporary datasets and do not run against frozen dataset roots.
 
 Candidate-level rejection does not necessarily invalidate the entire pipeline run if the candidate processing stage completes successfully and the resulting pool satisfies the required integrity conditions.
 

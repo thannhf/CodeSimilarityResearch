@@ -1,0 +1,10 @@
+Leakage_Type,Split_Pair,Finding,Affected_Count
+POJ-104 cross-split problem leakage,train/val,YES - expected per within-problem 80/10/10 policy,104
+POJ-104 cross-split problem leakage,train/test,YES - expected per within-problem 80/10/10 policy,104
+POJ-104 cross-split problem leakage,val/test,YES - expected per within-problem 80/10/10 policy,104
+CodeNet cross-split leakage,train/val,N/A - train only,N/A
+CodeNet cross-split leakage,train/test,N/A - train only,N/A
+CodeNet cross-split leakage,val/test,N/A - train only,N/A
+Language leakage train/val,N/A,Preserved per-source distribution,3/1
+Sample ID leakage across splits,none detected,All sample IDs unique to their split,0
+Pair endpoint split mismatch,none detected,All pair endpoints within same split,41 pairs all in train

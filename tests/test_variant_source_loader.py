@@ -1,5 +1,6 @@
 
 import csv
+import hashlib
 
 import pytest
 
@@ -118,7 +119,13 @@ def test_load_successful_sample(dataset):
     assert sample.sample_id == "sample001"
     assert sample.problem_id == "1"
     assert sample.split == "train"
-    assert sample.language == "cpp"
+    assert sample.language == "CPP"
+    assert sample.source_id == "ProgramData/1/1001.txt"
+    assert sample.original_sample_id is None
+    assert sample.sha256 == hashlib.sha256(
+        dataset["source_file"].read_bytes()
+    ).hexdigest()
+    assert sample.schema_version == "1.0.0"
     assert sample.source_text == "int main() { return 0; }"
     assert sample.source_path == dataset["source_file"].resolve()
 
@@ -227,5 +234,89 @@ def test_source_path_traversal_rejected(dataset):
         [make_metadata("sample001", "../outside.txt")],
     )
 
-    with pytest.raises(SourceFileLoadError, match="escapes"):
+    with pytest.raises(SourceMetadataError, match="traversal"):
         dataset["loader"].load()
+
+
+def test_load_canonical_metadata_without_legacy_split_file(dataset):
+    source_bytes = dataset["source_file"].read_bytes()
+    write_csv(
+        dataset["metadata_path"],
+        [
+            "sample_id",
+            "problem_id",
+            "source_id",
+            "original_sample_id",
+            "language",
+            "split",
+            "source_path",
+            "status",
+            "sha256",
+            "schema_version",
+        ],
+        [
+            {
+                "sample_id": "sample001",
+                "problem_id": "1",
+                "source_id": "source-001",
+                "original_sample_id": "",
+                "language": "CPP",
+                "split": "train",
+                "source_path": "source/1/1001.txt",
+                "status": "success",
+                "sha256": hashlib.sha256(source_bytes).hexdigest(),
+                "schema_version": "1.0.0",
+            }
+        ],
+    )
+    loader = VariantSourceLoader(
+        metadata_path=dataset["metadata_path"],
+        splits_path=None,
+        source_root=dataset["metadata_path"].parents[1],
+    )
+
+    [sample] = loader.load()
+
+    assert sample.source_id == "source-001"
+    assert sample.split == "train"
+    assert sample.sha256 == hashlib.sha256(source_bytes).hexdigest()
+
+
+def test_canonical_loader_rejects_source_hash_mismatch(dataset):
+    write_csv(
+        dataset["metadata_path"],
+        [
+            "sample_id",
+            "problem_id",
+            "source_id",
+            "original_sample_id",
+            "language",
+            "split",
+            "source_path",
+            "status",
+            "sha256",
+            "schema_version",
+        ],
+        [
+            {
+                "sample_id": "sample001",
+                "problem_id": "1",
+                "source_id": "source-001",
+                "original_sample_id": "",
+                "language": "CPP",
+                "split": "train",
+                "source_path": "source/1/1001.txt",
+                "status": "success",
+                "sha256": "0" * 64,
+                "schema_version": "1.0.0",
+            }
+        ],
+    )
+    loader = VariantSourceLoader(
+        metadata_path=dataset["metadata_path"],
+        splits_path=None,
+        source_root=dataset["metadata_path"].parents[1],
+    )
+
+    with pytest.raises(SourceFileLoadError, match="SHA-256 mismatch"):
+        loader.load()

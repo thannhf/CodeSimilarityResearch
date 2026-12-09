@@ -1,0 +1,16 @@
+Group_Type,Overlap_Direction,Count_or_Status
+EXACT_SAMPLE_ID_OVERLAP,train/val,0
+EXACT_SAMPLE_ID_OVERLAP,train/test,0
+EXACT_SAMPLE_ID_OVERLAP,val/test,0
+PROBLEM_ID_OVERLAP,train/val,104
+PROBLEM_ID_OVERLAP,train/test,104
+PROBLEM_ID_OVERLAP,val/test,104
+VARIANT_ORIGINAL_LINEAGE,train,11
+VARIANT_ORIGINAL_LINEAGE,validation,0
+VARIANT_ORIGINAL_LINEAGE,test,0
+PAIR_ENDPOINT_OVERLAP,train/val,0 - CodeNet train only
+PAIR_ENDPOINT_OVERLAP,train/test,0 - CodeNet train only
+PAIR_ENDPOINT_OVERLAP,val/test,0 - CodeNet train only
+DUPLICATE_GROUP_OVERLAP,all,"5 groups, 10 samples; all in same split"
+DATASET_LANGUAGE_CONSTRAINTS,poj104,cpp predominant; other languages sparse
+DATASET_LANGUAGE_CONSTRAINTS,codenet,C and CPP only
