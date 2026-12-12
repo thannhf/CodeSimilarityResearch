@@ -1,58 +1,58 @@
 import os
 import csv
 
-b_output_dir = "./task_214b_output"
-a_output_dir = "./task_214a_output"
+b_output_dir = "./task_214/task_214b_output"
+a_output_dir = "./task_214/task_214a_output"
 
-# task_214b_output files with their types and relevance
+# task_214/task_214b_output files with their types and relevance
 b_files_info = [
-    ("EXCLUDED_RECORDS.csv", "CSV", "Yes", "task_214b_output", "Input inventory"),
-    ("GROUP_ISOLATION_AUDIT.csv", "CSV", "Yes", "task_214b_output", "Group isolation audit"),
-    ("INPUT_PROVENANCE_MANIFEST.json", "JSON", "Yes", "task_214b_output", "Input provenance manifest"),
-    ("OUTPUT_INTEGRITY_MANIFEST.json", "JSON", "Yes", "task_214b_output", "Output integrity manifest"),
-    ("REPRODUCIBILITY_REPORT.md", "MD", "Yes", "task_214b_output", "Reproducibility report"),
-    ("SPLIT_COUNTS_REPORT.md", "MD", "Yes", "task_214b_output", "Split counts report"),
-    ("SPLIT_LEAKAGE_AUDIT.csv", "CSV", "Yes", "task_214b_output", "Split leakage audit"),
-    ("SPLIT_METADATA.json", "JSON", "Yes", "task_214b_output", "Split metadata"),
-    ("SPLIT_RECONCILIATION.json", "JSON", "Yes", "task_214b_output", "Split reconciliation"),
-    ("TASK_214B_FINAL_REPORT.md", "MD", "Yes", "task_214b_output", "Task 2.1.4B final report"),
-    ("UNRESOLVED_RECORDS.csv", "CSV", "Yes", "task_214b_output", "Unresolved records"),
-    ("generate_metadata.py", "Python script", "Yes", "task_214b_output", "Metadata generator"),
-    ("test_pairs.csv", "CSV", "Yes", "task_214b_output", "Test pairs export"),
-    ("test_samples.csv", "CSV", "Yes", "task_214b_output", "Test samples export"),
-    ("train_pairs.csv", "CSV", "Yes", "task_214b_output", "Train pairs export"),
-    ("train_samples.csv", "CSV", "Yes", "task_214b_output", "Train samples export"),
-    ("validation_pairs.csv", "CSV", "Yes", "task_214b_output", "Validation pairs export"),
-    ("validation_samples.csv", "CSV", "Yes", "task_214b_output", "Validation samples export"),
+    ("EXCLUDED_RECORDS.csv", "CSV", "Yes", "task_214/task_214b_output", "Input inventory"),
+    ("GROUP_ISOLATION_AUDIT.csv", "CSV", "Yes", "task_214/task_214b_output", "Group isolation audit"),
+    ("INPUT_PROVENANCE_MANIFEST.json", "JSON", "Yes", "task_214/task_214b_output", "Input provenance manifest"),
+    ("OUTPUT_INTEGRITY_MANIFEST.json", "JSON", "Yes", "task_214/task_214b_output", "Output integrity manifest"),
+    ("REPRODUCIBILITY_REPORT.md", "MD", "Yes", "task_214/task_214b_output", "Reproducibility report"),
+    ("SPLIT_COUNTS_REPORT.md", "MD", "Yes", "task_214/task_214b_output", "Split counts report"),
+    ("SPLIT_LEAKAGE_AUDIT.csv", "CSV", "Yes", "task_214/task_214b_output", "Split leakage audit"),
+    ("SPLIT_METADATA.json", "JSON", "Yes", "task_214/task_214b_output", "Split metadata"),
+    ("SPLIT_RECONCILIATION.json", "JSON", "Yes", "task_214/task_214b_output", "Split reconciliation"),
+    ("TASK_214B_FINAL_REPORT.md", "MD", "Yes", "task_214/task_214b_output", "Task 2.1.4B final report"),
+    ("UNRESOLVED_RECORDS.csv", "CSV", "Yes", "task_214/task_214b_output", "Unresolved records"),
+    ("generate_metadata.py", "Python script", "Yes", "task_214/task_214b_output", "Metadata generator"),
+    ("test_pairs.csv", "CSV", "Yes", "task_214/task_214b_output", "Test pairs export"),
+    ("test_samples.csv", "CSV", "Yes", "task_214/task_214b_output", "Test samples export"),
+    ("train_pairs.csv", "CSV", "Yes", "task_214/task_214b_output", "Train pairs export"),
+    ("train_samples.csv", "CSV", "Yes", "task_214/task_214b_output", "Train samples export"),
+    ("validation_pairs.csv", "CSV", "Yes", "task_214/task_214b_output", "Validation pairs export"),
+    ("validation_samples.csv", "CSV", "Yes", "task_214/task_214b_output", "Validation samples export"),
 ]
 
 a_files_info = [
-    ("ASSEMBLED_SAMPLES.csv", "CSV", "Yes", "task_214a_output", "Assembled samples"),
-    ("ASSEMBLED_VARIANTS.csv", "CSV", "Yes", "task_214a_output", "Assembled variants"),
-    ("ASSEMBLY_RECONCILIATION.json", "JSON", "Yes", "task_214a_output", "Assembly reconciliation"),
-    ("CODNET_ASSEMBLY_REPORT.md", "MD", "Yes", "task_214a_output", "CodeNet assembly report"),
-    ("DATASET_ID_MAPPING.csv", "CSV", "Yes", "task_214a_output", "Dataset ID mapping"),
-    ("FINAL_PAIR_TABLE.csv", "CSV", "Yes", "task_214a_output", "Final pair table"),
-    ("INPUT_PROVENANCE_MANIFEST.json", "JSON", "Yes", "task_214a_output", "Input provenance manifest"),
-    ("METADATA_MAPPING_REPORT.md", "MD", "Yes", "task_214a_output", "Metadata mapping report"),
-    ("NAMESPACE_MAPPING.csv", "CSV", "Yes", "task_214a_output", "Namespace mapping"),
-    ("OUTPUT_INTEGRITY_MANIFEST.json", "JSON", "Yes", "task_214a_output", "Output integrity manifest"),
-    ("PAIR_ASSEMBLY_REPORT.md", "MD", "Yes", "task_214a_output", "Pair assembly report"),
-    ("POJ104_ASSEMBLY_REPORT.md", "MD", "Yes", "task_214a_output", "POJ104 assembly report"),
-    ("REPRODUCIBILITY_REPORT.md", "MD", "Yes", "task_214a_output", "Reproducibility report"),
-    ("SCHEMA_VALIDATION_REPORT.md", "MD", "Yes", "task_214a_output", "Schema validation report"),
-    ("TASK_214A_FINAL_REPORT.md", "MD", "Yes", "task_214a_output", "Task 2.1.4A final report"),
-    ("TRACEABILITY_MATRIX.csv", "CSV", "Yes", "task_214a_output", "Traceability matrix"),
+    ("ASSEMBLED_SAMPLES.csv", "CSV", "Yes", "task_214/task_214a_output", "Assembled samples"),
+    ("ASSEMBLED_VARIANTS.csv", "CSV", "Yes", "task_214/task_214a_output", "Assembled variants"),
+    ("ASSEMBLY_RECONCILIATION.json", "JSON", "Yes", "task_214/task_214a_output", "Assembly reconciliation"),
+    ("CODNET_ASSEMBLY_REPORT.md", "MD", "Yes", "task_214/task_214a_output", "CodeNet assembly report"),
+    ("DATASET_ID_MAPPING.csv", "CSV", "Yes", "task_214/task_214a_output", "Dataset ID mapping"),
+    ("FINAL_PAIR_TABLE.csv", "CSV", "Yes", "task_214/task_214a_output", "Final pair table"),
+    ("INPUT_PROVENANCE_MANIFEST.json", "JSON", "Yes", "task_214/task_214a_output", "Input provenance manifest"),
+    ("METADATA_MAPPING_REPORT.md", "MD", "Yes", "task_214/task_214a_output", "Metadata mapping report"),
+    ("NAMESPACE_MAPPING.csv", "CSV", "Yes", "task_214/task_214a_output", "Namespace mapping"),
+    ("OUTPUT_INTEGRITY_MANIFEST.json", "JSON", "Yes", "task_214/task_214a_output", "Output integrity manifest"),
+    ("PAIR_ASSEMBLY_REPORT.md", "MD", "Yes", "task_214/task_214a_output", "Pair assembly report"),
+    ("POJ104_ASSEMBLY_REPORT.md", "MD", "Yes", "task_214/task_214a_output", "POJ104 assembly report"),
+    ("REPRODUCIBILITY_REPORT.md", "MD", "Yes", "task_214/task_214a_output", "Reproducibility report"),
+    ("SCHEMA_VALIDATION_REPORT.md", "MD", "Yes", "task_214/task_214a_output", "Schema validation report"),
+    ("TASK_214A_FINAL_REPORT.md", "MD", "Yes", "task_214/task_214a_output", "Task 2.1.4A final report"),
+    ("TRACEABILITY_MATRIX.csv", "CSV", "Yes", "task_214/task_214a_output", "Traceability matrix"),
 ]
 
 # Write the CSV
-with open("./task_214c_output/INPUT_ARTIFACT_INVENTORY.csv", "w", newline="") as f:
+with open("./task_214/task_214c_output/INPUT_ARTIFACT_INVENTORY.csv", "w", newline="") as f:
     writer = csv.writer(f)
     writer.writerow([
         "File Path", "File Size (bytes)", "SHA256", "File Type", "Readability", "Source Artifact", "Validation Relevance"
     ])
     
-    # Process task_214b_output files
+    # Process task_214/task_214b_output files
     for fname, ftype, breadable, fsource, frelevance in b_files_info:
         fpath = os.path.join(fsource, fname)
         # Read size and sha from our earlier hash computation
@@ -61,13 +61,13 @@ with open("./task_214c_output/INPUT_ARTIFACT_INVENTORY.csv", "w", newline="") as
         pass
 
 # Let me just write a simpler inventory
-with open("./task_214c_output/INPUT_ARTIFACT_INVENTORY.csv", "w", newline="") as f:
+with open("./task_214/task_214c_output/INPUT_ARTIFACT_INVENTORY.csv", "w", newline="") as f:
     writer = csv.writer(f)
     writer.writerow([
         "File Path", "File Size (bytes)", "SHA256", "File Type", "Readability", "Source Artifact", "Validation Relevance"
     ])
     
-    # task_214b_output files
+    # task_214/task_214b_output files
     b_hashes = {
         "EXCLUDED_RECORDS.csv": "2d01e6d773b4444e0cf8edbbe0539629e496e82955b46bb5198628bc48dfb248",
         "GROUP_ISOLATION_AUDIT.csv": "5e5e19d32079efed6ca26ec95c6626c887b378b9b17799a51eca03beedabf8f0",
@@ -123,7 +123,7 @@ with open("./task_214c_output/INPUT_ARTIFACT_INVENTORY.csv", "w", newline="") as
 
 print("task_214b files written")
 
-# task_214a_output files
+# task_214/task_214a_output files
 a_hashes = {
     "ASSEMBLED_SAMPLES.csv": "9dce30572fd8a6fcab6375bc3e512d567fb388c56e1218445292003931004aa9",
     "ASSEMBLED_VARIANTS.csv": "e16a920bbf314c6def973cded7e444d8030f76225268701027afc947cc872763",

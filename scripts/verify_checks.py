@@ -2,7 +2,7 @@ import csv
 import json
 
 # Check pair ID uniqueness
-with open('d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213d_output/POSITIVE_PAIRS.csv') as f:
+with open('d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213/task_213d_output/POSITIVE_PAIRS.csv') as f:
     reader = csv.DictReader(f)
     rows = list(reader)
     pair_ids = [row['pair_id'] for row in rows]

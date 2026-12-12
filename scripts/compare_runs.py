@@ -1,7 +1,7 @@
 import csv, json, hashlib
 from pathlib import Path
 
-ROOT = Path('task_213c_recovery/regenerated_output')
+ROOT = Path('task_213/task_213c_recovery/regenerated_output')
 
 def load_manifest(run_dir):
     with open(run_dir / 'VARIANT_MANIFEST.csv') as f:

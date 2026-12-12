@@ -7,7 +7,7 @@ print(f"Expected: 6b1724892ffa5b258476f6a93ca1a04c3abcab47ed827d8b57564c7f13fb7d
 print(f"Match: {hashlib.sha256(b'').hexdigest() == '6b1724892ffa5b258476f6a93ca1a04c3abcab47ed827d8b57564c7f13fb7db0'}")
 
 # Check actual variant files
-base = 'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213c_output/variants'
+base = 'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213/task_213c_output/variants'
 c_dir = os.path.join(base, 'C')
 cpp_dir = os.path.join(base, 'CPP')
 for lang, dir_path in [('C', c_dir), ('CPP', cpp_dir)]:

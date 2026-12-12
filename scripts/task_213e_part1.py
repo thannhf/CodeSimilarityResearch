@@ -13,7 +13,7 @@ from collections import defaultdict
 from datetime import datetime
 
 # Configuration
-OUTPUT_DIR = "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213e_output"
+OUTPUT_DIR = "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213/task_213e_output"
 SEED = 42
 DATASET_POJ104 = "poj104"
 DATASET_CODENET = "codenet"

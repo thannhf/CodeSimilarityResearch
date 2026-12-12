@@ -19,9 +19,9 @@
 12. codenet_s438444104 (p01993, CPP, train)
 
 **Files Inspected:**
-- `task_213b_output/SELECTED_SAMPLES.csv` — 52,012 records, 12 CodeNet samples verified
-- `task_213b_output/SAMPLE_ID_AUDIT.csv` — 69 POJ-104 records (12 CodeNet samples not in this audit file)
-- `task_213b_output/SOURCE_SELECTION_RESULTS.json` — high-level metadata consistency confirmed
+- `task_213/task_213b_output/SELECTED_SAMPLES.csv` — 52,012 records, 12 CodeNet samples verified
+- `task_213/task_213b_output/SAMPLE_ID_AUDIT.csv` — 69 POJ-104 records (12 CodeNet samples not in this audit file)
+- `task_213/task_213b_output/SOURCE_SELECTION_RESULTS.json` — high-level metadata consistency confirmed
 
 **Verification Results:**
 - ✅ All 12 affected records have `dataset=codenet`
@@ -34,7 +34,7 @@
 - ✅ Frozen source data and frozen manifests were not modified
 
 **Before/After SHA-256:**
-- `task_213b_output/SELECTED_SAMPLES.csv`: `a96ae6f17f8abf748777c89d09790b653ee846ae9548f30c8238cafab8a01cf8`
+- `task_213/task_213b_output/SELECTED_SAMPLES.csv`: `a96ae6f17f8abf748777c89d09790b653ee846ae9548f30c8238cafab8a01cf8`
 - No files were modified — corrections were already applied in SELECTED_SAMPLES.csv
 
 **Validation Command Output:**

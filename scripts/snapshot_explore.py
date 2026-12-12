@@ -3,18 +3,18 @@ import json
 
 base = "d:/University/NCKH/fullstack/CodeSimilarityResearch"
 
-# List task_214e_output
-p = os.path.join(base, "task_214e_output")
-print("task_214e_output contents:")
+# List task_214/task_214e_output
+p = os.path.join(base, "task_214/task_214e_output")
+print("task_214/task_214e_output contents:")
 if os.path.exists(p):
     for f in sorted(os.listdir(p)):
         print(f"  {f}")
 else:
     print("  [DIRECTORY NOT FOUND]")
 
-# List task_215a_output
-p2 = os.path.join(base, "task_215a_output")
-print("\ntask_215a_output contents:")
+# List task_215/task_215a_output
+p2 = os.path.join(base, "task_215/task_215a_output")
+print("\ntask_215/task_215a_output contents:")
 if os.path.exists(p2):
     for f in sorted(os.listdir(p2)):
         print(f"  {f}")

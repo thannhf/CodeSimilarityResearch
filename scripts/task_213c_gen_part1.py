@@ -12,7 +12,7 @@ from src.transformations.whitespace import WhitespaceTransformation
 SEED = 42
 MAX_VARIANTS_PER_ORIGINAL = 2
 MAX_ATTEMPTS_PER_VARIANT = 5
-OUTPUT_DIR = Path("task_213c_output")
+OUTPUT_DIR = Path("task_213/task_213c_output")
 
 CODENET_ORIGINALS = [
     {"sample_id": "codenet_s551934034", "problem_id": "p00040", "language": "C", "split": "train"},

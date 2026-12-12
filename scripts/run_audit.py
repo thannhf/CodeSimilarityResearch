@@ -2,7 +2,7 @@ import csv, os, hashlib, json
 from collections import Counter, defaultdict
 
 BASE = "/d/University/NCKH/fullstack/CodeSimilarityResearch"
-OUTPUT = os.path.join(BASE, "task_215a_output")
+OUTPUT = os.path.join(BASE, "task_215/task_215a_output")
 
 def sha256_file(path):
     h = hashlib.sha256()

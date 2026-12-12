@@ -1,8 +1,8 @@
 import shutil
 import os
 
-src_dir = 'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213d_output'
-dst_dir = 'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213d_evidence'
+src_dir = 'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213/task_213d_output'
+dst_dir = 'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213/task_213d_evidence'
 
 files = [
     'POSITIVE_PAIRS.csv',

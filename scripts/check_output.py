@@ -2,7 +2,7 @@ import csv, json, hashlib
 from pathlib import Path
 
 for run_name in ['run_1']:
-    run_dir = Path(f'task_213c_recovery/regenerated_output/{run_name}')
+    run_dir = Path(f'task_213/task_213c_recovery/regenerated_output/{run_name}')
     
     print(f"=== {run_name} ===")
     

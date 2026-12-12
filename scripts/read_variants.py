@@ -1,7 +1,7 @@
 import os
 import hashlib
 
-base = 'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213c_output/variants'
+base = 'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213/task_213c_output/variants'
 c_dir = os.path.join(base, 'C')
 cpp_dir = os.path.join(base, 'CPP')
 for lang, dir_path in [('C', c_dir), ('CPP', cpp_dir)]:

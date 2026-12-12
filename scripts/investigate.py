@@ -3,7 +3,7 @@ import hashlib
 import json
 import os
 
-base = r'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213c_output'
+base = r'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213/task_213c_output'
 
 # 1. Read VARIANT_MANIFEST.csv
 print("=== VARIANT_MANIFEST.csv ===")

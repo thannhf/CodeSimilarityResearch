@@ -4,8 +4,8 @@ import os
 
 # Calculate SHA-256 hashes for the updated files
 files_to_hash = [
-    'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213d_output/POSITIVE_PAIRS.csv',
-    'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213d_output/POSITIVE_PAIR_DISTRIBUTION.json',
+    'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213/task_213d_output/POSITIVE_PAIRS.csv',
+    'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213/task_213d_output/POSITIVE_PAIR_DISTRIBUTION.json',
 ]
 
 hashes = {}
@@ -18,7 +18,7 @@ for filepath in files_to_hash:
     print(f'{basename}: {sha256}')
 
 # Read the current OUTPUT_INTEGRITY_MANIFEST.json
-with open('d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213d_output/OUTPUT_INTEGRITY_MANIFEST.json', 'r') as f:
+with open('d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213/task_213d_output/OUTPUT_INTEGRITY_MANIFEST.json', 'r') as f:
     manifest = json.load(f)
 
 # Update the hashes
@@ -39,7 +39,7 @@ manifest['generated_files']['OUTPUT_INTEGRITY_MANIFEST.json'] = manifest_sha256
 manifest['report_hashes']['OUTPUT_INTEGRITY_MANIFEST.json'] = manifest_sha256
 
 # Write the updated manifest
-with open('d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213d_output/OUTPUT_INTEGRITY_MANIFEST.json', 'w') as f:
+with open('d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213/task_213d_output/OUTPUT_INTEGRITY_MANIFEST.json', 'w') as f:
     json.dump(manifest, f, indent=2)
     f.write('\n')
 

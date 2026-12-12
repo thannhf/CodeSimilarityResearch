@@ -3,10 +3,10 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 BASE = Path("d:/University/NCKH/fullstack/CodeSimilarityResearch")
-POS = BASE / "task_213d_output" / "POSITIVE_PAIRS.csv"
-NEG = BASE / "task_213e_output" / "NEGATIVE_PAIRS.csv"
-CAND = BASE / "task_213e_output" / "NEGATIVE_CANDIDATES.csv"
-OUT = BASE / "task_213f_output"
+POS = BASE / "task_213/task_213d_output" / "POSITIVE_PAIRS.csv"
+NEG = BASE / "task_213/task_213e_output" / "NEGATIVE_PAIRS.csv"
+CAND = BASE / "task_213/task_213e_output" / "NEGATIVE_CANDIDATES.csv"
+OUT = BASE / "task_213/task_213f_output"
 OUT.mkdir(parents=True, exist_ok=True)
 
 def read(p):

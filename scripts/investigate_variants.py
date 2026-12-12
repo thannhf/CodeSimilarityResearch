@@ -38,13 +38,13 @@ variants = [
 ]
 
 base_paths = {
-    'task_213c_output': r'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213c_output/variants',
-    'task_213c_recovery_run1': r'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213c_recovery/regenerated_output/run_1/variants',
-    'task_213c_recovery_run2': r'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213c_recovery/regenerated_output/run_2/variants',
+    'task_213/task_213c_output': r'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213/task_213c_output/variants',
+    'task_213c_recovery_run1': r'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213/task_213c_recovery/regenerated_output/run_1/variants',
+    'task_213c_recovery_run2': r'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213/task_213c_recovery/regenerated_output/run_2/variants',
     'data_batch1': r'd:/University/NCKH/fullstack/CodeSimilarityResearch/data/processed/codenet_variant_expansion/batch1/variants',
 }
 
-with open('task_213d_root_cause_reconciliation/VARIANT_PROVENANCE_MATRIX.csv', 'w') as f:
+with open('task_213/task_213d_root_cause_reconciliation/VARIANT_PROVENANCE_MATRIX.csv', 'w') as f:
     f.write('pair_id,var_id,location,subdir,problem_id,file_exists,file_size,sha256_first16,is_stub,content_type,referenced_by_D213D\n')
     
     for idx, (orig, var) in enumerate(variants, 1):

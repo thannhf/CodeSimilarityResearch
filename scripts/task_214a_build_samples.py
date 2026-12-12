@@ -5,7 +5,7 @@ Build ASSEMBLED_SAMPLES.csv for Task 2.1.4A
 import csv
 import os
 
-OUTPUT = "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_214a_output/ASSEMBLED_SAMPLES.csv"
+OUTPUT = "d:/University/NCKH/fullstack/CodeSimilarityResearch/task_214/task_214a_output/ASSEMBLED_SAMPLES.csv"
 
 # Known CodeNet 23 samples (12 originals + 11 variants)
 # From selection_manifest.csv and variant_registry.csv

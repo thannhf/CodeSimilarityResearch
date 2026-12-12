@@ -1,6 +1,6 @@
 import os
 
-path = 'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213c_recovery/ROOT_CAUSE_ANALYSIS.md'
+path = 'd:/University/NCKH/fullstack/CodeSimilarityResearch/task_213/task_213c_recovery/ROOT_CAUSE_ANALYSIS.md'
 
 # Read existing content
 with open(path, 'r') as f:
@@ -11,9 +11,9 @@ new_content = """
 
 ## Phase 1 — Evidence Preservation
 
-The existing `task_213c_output/` was treated as immutable audit evidence. File inventory and hashes are recorded in the analysis below. The directory contains 12 CSV/JSON manifest and audit files, plus a `variants/` subdirectory with 11 variant files across `C/` and `CPP/` subdirectories.
+The existing `task_213/task_213c_output/` was treated as immutable audit evidence. File inventory and hashes are recorded in the analysis below. The directory contains 12 CSV/JSON manifest and audit files, plus a `variants/` subdirectory with 11 variant files across `C/` and `CPP/` subdirectories.
 
-**Git status**: Frozen inputs confirmed unchanged. The `task_213c_output/` directory was not modified during investigation.
+**Git status**: Frozen inputs confirmed unchanged. The `task_213/task_213c_output/` directory was not modified during investigation.
 
 ## Phase 2 — Identical Variant Contents
 

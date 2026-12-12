@@ -2,7 +2,7 @@
 """
 Task 2.1.3G - Quality Audit Script
 Performs comprehensive quality audit of the generated pair dataset and production artifacts.
-Generates all required deliverable files in task_213g_output/.
+Generates all required deliverable files in task_213/task_213g_output/.
 """
 
 import hashlib
@@ -15,14 +15,14 @@ from collections import defaultdict, Counter
 
 # Configuration
 WORKSPACE = "/d/University/NCKH/fullstack/CodeSimilarityResearch"
-OUTPUT_DIR = os.path.join(WORKSPACE, "task_213g_output")
+OUTPUT_DIR = os.path.join(WORKSPACE, "task_213/task_213g_output")
 PROD_DIR = WORKSPACE
 TASKS = {
-    "213b": os.path.join(WORKSPACE, "task_213b_output"),
-    "213c": os.path.join(WORKSPACE, "task_213c_output"),
-    "213d": os.path.join(WORKSPACE, "task_213d_output"),
-    "213e": os.path.join(WORKSPACE, "task_213e_output"),
-    "213f": os.path.join(WORKSPACE, "task_213f_output"),
+    "213b": os.path.join(WORKSPACE, "task_213/task_213b_output"),
+    "213c": os.path.join(WORKSPACE, "task_213/task_213c_output"),
+    "213d": os.path.join(WORKSPACE, "task_213/task_213d_output"),
+    "213e": os.path.join(WORKSPACE, "task_213/task_213e_output"),
+    "213f": os.path.join(WORKSPACE, "task_213/task_213f_output"),
 }
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
@@ -118,7 +118,7 @@ def phase1_build_inventory():
         size = os.path.getsize(fpath) if os.path.exists(fpath) else 0
         h = sha256_file(fpath) if os.path.exists(fpath) else "unavailable"
         rows.append({
-            "artifact_path": f"task_213b_output/{fname}",
+            "artifact_path": f"task_213/task_213b_output/{fname}",
             "file_size": size,
             "sha256": h,
             "dataset_and_task_origin": "task 2.1.3B",
@@ -147,7 +147,7 @@ def phase1_build_inventory():
         size = os.path.getsize(fpath) if os.path.exists(fpath) else 0
         h = sha256_file(fpath) if os.path.exists(fpath) else "unavailable"
         rows.append({
-            "artifact_path": f"task_213c_output/{fname}",
+            "artifact_path": f"task_213/task_213c_output/{fname}",
             "file_size": size,
             "sha256": h,
             "dataset_and_task_origin": "task 2.1.3C",
@@ -171,7 +171,7 @@ def phase1_build_inventory():
         size = os.path.getsize(fpath) if os.path.exists(fpath) else 0
         h = sha256_file(fpath) if os.path.exists(fpath) else "unavailable"
         rows.append({
-            "artifact_path": f"task_213d_output/{fname}",
+            "artifact_path": f"task_213/task_213d_output/{fname}",
             "file_size": size,
             "sha256": h,
             "dataset_and_task_origin": "task 2.1.3D",

@@ -27,11 +27,11 @@
     "valid_variant_input": false,
     "variant_files_stub": true,
     "stub_hash": "6b1724892ffa5b258476f6a93ca1a04c3abcab47ed827d8b57564c7f13fb7db0",
-    "details": "All 11 variant files in task_213c_output/variants are 16-byte stub files with identical SHA-256 hash. Expected hashes from VARIANT_MANIFEST.csv differ."
+    "details": "All 11 variant files in task_213/task_213c_output/variants are 16-byte stub files with identical SHA-256 hash. Expected hashes from VARIANT_MANIFEST.csv differ."
   },
   "backup_immutability": {
     "differs": true,
-    "details": "task_213d_output_backup/POSITIVE_PAIRS.csv has all C languages and 'training' transformation type, differs from main output"
+    "details": "task_213/task_213d_output_backup/POSITIVE_PAIRS.csv has all C languages and 'training' transformation type, differs from main output"
   },
   "discrepancies_summary": {
     "language": "0/11 pairs - PASS",

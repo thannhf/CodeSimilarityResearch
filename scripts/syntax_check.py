@@ -3,7 +3,7 @@ import os
 
 # Read SYNTAX_COMPILE_REPORT.csv
 print("=== SYNTAX_COMPILE_REPORT.csv ===")
-with open('d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213c_output/SYNTAX_COMPILE_REPORT.csv', 'r') as f:
+with open('d:/University/NCKH/fullstack/CodeSimilarityResearch/task_213/task_213c_output/SYNTAX_COMPILE_REPORT.csv', 'r') as f:
     reader = csv.reader(f)
     header = next(reader)
     print(f"Header: {header}")

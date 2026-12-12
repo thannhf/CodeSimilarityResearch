@@ -52,4 +52,4 @@ There is a discrepancy between sources:
 - Updated POSITIVE_PAIR_DISTRIBUTION.json
 - Updated OUTPUT_INTEGRITY_MANIFEST.json
 
-Previous versions preserved in task_213d_evidence/ directory.
+Previous versions preserved in task_213/task_213d_evidence/ directory.
